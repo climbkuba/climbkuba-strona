@@ -8,7 +8,8 @@ import Arrow from '../components/Arrow.astro';
 import Yt from '../components/Yt.astro';
 import FbWall from '../components/FbWall.astro';
 import Icon from '../components/Icon.astro';
-import { videos, site, wiedzaTitle } from '../content/site';
+import { videos, site, wiedzaTitle, trenujmyRazem } from '../content/site';
+import { sierotki } from '../content/typo';
 import { fizjo } from '../content/fizjo';
 import { business } from '../content/schema';
 
@@ -20,8 +21,8 @@ const tiles = [
   },
   {
     n: 2, href: '/trening/#start', btn: 'Zacznij trenować', img: 'wspinanie-przewieszenie', pos: '50% 62%',
-    t: 'TRENUJMY RAZEM',
-    d: 'Chcesz trenować pod okiem kogoś, kto zna się i na treningu, i na barkach, i rozumie Twój sport? Wypełnij krótki formularz. Przeczytam go, a potem napiszę do Ciebie i pogadamy, jak mogłoby to u Ciebie wyglądać.',
+    t: trenujmyRazem.t,
+    d: trenujmyRazem.d,
   },
   {
     n: 3, href: '/kontakt/', btn: 'Napisz do mnie', img: 'test-palcow', pos: '50% 58%',
@@ -96,7 +97,7 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
             </figure>
             <div class="pick__body">
               <h3 class="pick__t">{x.t}</h3>
-              <p class="pick__d">{x.d}</p>
+              <p class="pick__d">{sierotki(x.d)}</p>
             </div>
             <a class="btn pick__btn" href={x.href}>{x.btn} <Arrow /></a>
           </li>
@@ -124,7 +125,6 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
     <div class="wrap">
       <div class="head">
         <h2 class="display">{tiles[3].t}</h2>
-        <i class="rule" style="background:var(--blue-500)"></i>
       </div>
       <p class="statement statement--s measure mt-m">{fizjo.home.yt}</p>
       <div class="yt mt-l">

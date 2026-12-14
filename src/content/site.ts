@@ -32,6 +32,11 @@ export const videos = [
 // Duży kafel z filmem na stronie Fizjoterapia (pod „Dla kogo”)
 // nagłówek sekcji z filmami (tekst właściciela: tytuł 4. kafla na stronie głównej; dodany jako nagłówek po uwagach kolegi)
 export const wiedzaTitle = 'KORZYSTAJ Z DARMOWEJ WIEDZY';
+// Kafel 2 w menu strony głównej; ten sam nagłówek i opis są w sekcji zgłoszenia na podstronie Kontakt (prośba właściciela, 15.12.2026)
+export const trenujmyRazem = {
+  t: 'TRENUJMY RAZEM',
+  d: 'Chcesz trenować pod okiem kogoś, kto zna się i na treningu, i na barkach, i rozumie Twój sport? Wypełnij krótki formularz. Przeczytam go, a potem napiszę do Ciebie i pogadamy, jak mogłoby to u Ciebie wyglądać.',
+};
 
 export const fizjoFeatureVideo = { id: '5omHGvj_VXI', title: 'Wzmocnij barki na ściance (bez siłowni)' };
 

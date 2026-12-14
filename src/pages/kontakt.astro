@@ -6,6 +6,7 @@ import Contact from '../components/Contact.astro';
 import Booking from '../components/Booking.astro';
 import JakZaczac from '../components/JakZaczac.astro';
 import { fizjo as f } from '../content/fizjo';
+import { trenujmyRazem } from '../content/site';
 import { breadcrumbs } from '../content/schema';
 const c = f.end.contact;
 // ostatni nawias trzymany w jednej linii, żeby zdanie nie łamało się w środku
@@ -27,8 +28,8 @@ const [bookMain, bookTail] = [f.book.text.slice(0, f.book.text.lastIndexOf(' (')
       </div>
     </section>
 
-    <!-- Zgłoszenie na trening: ta sama sekcja co „Jak zacząć” na stronie Trening (prośba właściciela, 15.12.2026) -->
-    <JakZaczac id="zgloszenie" />
+    <!-- Zgłoszenie na trening: układ sekcji „Jak zacząć” ze strony Trening, z nagłówkiem i opisem kafla „Trenujmy razem” (prośba właściciela, 15.12.2026) -->
+    <JakZaczac id="zgloszenie" title={trenujmyRazem.t} lead={trenujmyRazem.d} />
   </div>
 </Base>
 

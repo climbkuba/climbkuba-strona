@@ -5,8 +5,10 @@ import Arrow from './Arrow.astro';
 import VideoOpinion from './VideoOpinion.astro';
 import { videoOpinions } from '../content/opinie-wideo';
 import { trening as t, spots, site } from '../content/site';
-interface Props { id: string; matLink?: boolean }
-const { id, matLink = false } = Astro.props;
+import { sierotki } from '../content/typo';
+// title/lead: inny nagłówek i opis zamiast „Jak zacząć” i limitu miejsc (Kontakt: „Trenujmy razem” z menu strony głównej)
+interface Props { id: string; matLink?: boolean; title?: string; lead?: string }
+const { id, matLink = false, title = t.how.title, lead } = Astro.props;
 const spotOf = (k: string) => (spots as Record<string, { free: number | null; total: number }>)[k];
 ---
   <section class="section" id={id}>
@@ -14,11 +16,15 @@ const spotOf = (k: string) => (spots as Record<string, { free: number | null; to
       <div class="go">
         <div class="go__info flow" style="--flow:24px">
           <div class="head">
-            <h2 class="display" data-split>{t.how.title}</h2>
+            <h2 class="display" data-split>{title}</h2>
             <i class="rule" data-reveal="line"></i>
           </div>
-          <p class="lead" data-v="stat" data-reveal>{t.how.limitStat}</p>
-          <p class="lead" data-v="online">{t.how.limitOnline}</p>
+          {lead ? <p class="lead" data-reveal>{sierotki(lead)}</p> : (
+            <>
+              <p class="lead" data-v="stat" data-reveal>{t.how.limitStat}</p>
+              <p class="lead" data-v="online">{t.how.limitOnline}</p>
+            </>
+          )}
           <ul class="go__spots" data-reveal>
             {t.how.spots.map((sp) => {
               const s = spotOf(sp.key);
