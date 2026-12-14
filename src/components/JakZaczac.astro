@@ -1,0 +1,56 @@
+---
+// Sekcja „Jak zacząć” (teksty właściciela z trening.how): limit miejsc, licznik, opinie wideo, przycisk do formularza, pytanie + Instagram.
+// Ta sama sekcja jest na stronie Trening (#start) i na podstronie Kontakt (#zgloszenie).
+import Arrow from './Arrow.astro';
+import VideoOpinion from './VideoOpinion.astro';
+import { videoOpinions } from '../content/opinie-wideo';
+import { trening as t, spots, site } from '../content/site';
+interface Props { id: string; matLink?: boolean }
+const { id, matLink = false } = Astro.props;
+const spotOf = (k: string) => (spots as Record<string, { free: number | null; total: number }>)[k];
+---
+  <section class="section" id={id}>
+    <div class="wrap">
+      <div class="go">
+        <div class="go__info flow" style="--flow:24px">
+          <div class="head">
+            <h2 class="display" data-split>{t.how.title}</h2>
+            <i class="rule" data-reveal="line"></i>
+          </div>
+          <p class="lead" data-v="stat" data-reveal>{t.how.limitStat}</p>
+          <p class="lead" data-v="online">{t.how.limitOnline}</p>
+          <ul class="go__spots" data-reveal>
+            {t.how.spots.map((sp) => {
+              const s = spotOf(sp.key);
+              return (
+                <li data-v={sp.v}>
+                  <span class="spots"><span class="spots__dots" aria-hidden="true">{Array.from({ length: s.total }).map((_, k) => <i class={k < (s.free ?? 0) ? 'free' : ''}></i>)}</span>{sp.t} {s.free} z {s.total}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        <div class="go__form flow" style="--flow:16px">
+          <div class="vrow vrow--two" data-reveal><VideoOpinion v={videoOpinions.trening[0]} /><VideoOpinion v={videoOpinions.trening[2]} /></div>
+          <div class="gocta glow" data-reveal>
+            <a class="btn btn--xl" href="/trening/zgloszenie/">{t.how.formCta} <Arrow /></a>
+            <p class="safe">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 9.6C8 19.3 5 15.6 5 11V6l7-3z"/><path d="M9 11.8l2.2 2.2 3.8-4.2"/></svg>
+              <span data-v="stat">{t.hero.safeStat}</span>
+              <span data-v="online">{t.hero.safeOnline}</span>
+            </p>
+          </div>
+        </div>
+        <div class="go__ask flow" style="--flow:18px" data-reveal>
+          <p>{t.how.question}</p>
+          <div class="btns">
+            <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener">Instagram <Arrow /></a>
+          </div>
+        </div>
+      </div>
+      {matLink && (
+        <!-- jedyny odnośnik do Materiałów na stronie Trening: spokojny link tekstowy na samym dole (decyzja właściciela) -->
+        <p class="quiet golink mt-xl" data-reveal>{t.matLink.text} <a href={t.matLink.href}>{t.matLink.link}</a></p>
+      )}
+    </div>
+  </section>

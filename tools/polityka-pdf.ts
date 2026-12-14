@@ -1,3 +1,5 @@
+// UWAGA (15.12.2026): na stronie jest teraz FINALNY PDF od właściciela (dokumenty-ukryte/Polityka_prywatnosci_climbkuba.pdf, 5 stron).
+// Nie uruchamiaj tego skryptu, bo nadpisze ten plik starszą wersją z .md.
 // Polityka prywatności: z pliku dokumenty-ukryte/Polityka_prywatnosci_climbkuba.md robi PDF obok niego.
 // Uruchom: npx tsx tools/polityka-pdf.ts   (potrzebny Google Chrome w /Applications)
 // Tekst zmieniasz tylko w pliku .md, potem uruchamiasz to narzędzie i budujesz stronę.

@@ -16,6 +16,8 @@ import { videoOpinions } from '../content/opinie-wideo';
 import { fizjo as f, fizjoReviewsOn } from '../content/fizjo';
 import { videos, site, cookies, fizjoFeatureVideo, wiedzaTitle } from '../content/site';
 const feat = fizjoFeatureVideo;
+// ostatni nawias tekstu „Umów wizytę” trzymany w jednej linii, żeby zdanie nie łamało się w środku
+const [bookMain, bookTail] = [f.book.text.slice(0, f.book.text.lastIndexOf(' (')), f.book.text.slice(f.book.text.lastIndexOf(' (') + 1)];
 const featHref = `https://www.youtube.com/watch?v=${feat.id}`;
 // Grafika "poukładanie procesu": [wysokość w chaosie, wysokość po poukładaniu]
 // Grafika "jak pracujemy": 12 słupków obciążenia, kolor przechodzi od niebieskiego (rehabilitacja) do pomarańczowego (przygotowanie motoryczne)
@@ -249,7 +251,7 @@ const jsonld = [
         <h2 class="display" data-split>{f.book.title}</h2>
         <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
       </div>
-      <p class="lead measure mt-m" data-reveal>{f.book.text}</p>
+      <p class="lead measure mt-m" data-reveal>{bookMain} <span class="nowrap">{bookTail}</span></p>
       <Booking />
     </div>
   </section>

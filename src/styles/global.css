@@ -914,7 +914,7 @@ p,li{color:var(--text-2)}
 .places__note{margin-top:16px;max-width:80ch}
 .online{display:grid;gap:12px;align-items:start}
 /* komputer: karta Online w szerokości jednej karty miejsca, obok niej rozwijane „Ważne przed rezerwacją” (ta sama siatka co miejsca wyżej) */
-@media (min-width:800px){.online{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.online .note{grid-column:span 2}.online .place--online{height:100%}}
+@media (min-width:800px){.online{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.online .note{grid-column:span 2}}
 .nowrap{white-space:nowrap}
 .place--online{border-color:rgba(5,162,225,.3)}
 .note{border-radius:var(--r-md);border:1px solid rgba(246,168,119,.38);background:rgba(238,114,43,.06);padding:0 18px}
@@ -1189,6 +1189,9 @@ main>.kontakt:last-child{margin-bottom:0}
 .tlink .arr{width:16px;height:16px;transition:transform var(--t-base) var(--ease-out)}
 .tlink:hover{color:#fff}.tlink:hover .arr{transform:translateX(4px)}
 .quiet{max-width:60ch;color:var(--text-2);line-height:1.6}
+/* pytanie i link w jednej linii, a gdy się nie mieszczą, link przechodzi w całości do następnej (zdanie nie łamie się w środku) */
+.golink{max-width:none}
+.golink a{display:inline-block}
 .quiet a{color:var(--text);font-weight:600;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-decoration-thickness:1px;text-underline-offset:4px}
 .quiet a:hover{text-decoration-color:var(--blue-300)}
 

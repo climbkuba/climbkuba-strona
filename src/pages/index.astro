@@ -122,10 +122,11 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
   <!-- 5. DARMOWA WIEDZA (YouTube). Nagłówek = tytuł 4. kafla z menu -->
   <section class="section section--tight" id="materialy">
     <div class="wrap">
-      <div class="head wiedza__head">
-        <h2 class="sec__h">{tiles[3].t}</h2>
-        <p class="statement statement--s" style="max-width:34ch">{fizjo.home.yt}</p>
+      <div class="head">
+        <h2 class="display">{tiles[3].t}</h2>
+        <i class="rule" style="background:var(--blue-500)"></i>
       </div>
+      <p class="statement statement--s measure mt-m">{fizjo.home.yt}</p>
       <div class="yt mt-l">
         {videos.map((v) => <Yt video={v} />)}
       </div>
@@ -256,8 +257,6 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
   :global(.t-home .yt__thumb){border:0}
 
   /* ——— Darmowa wiedza ——— */
-  .wiedza__head{display:grid;gap:20px}
-  .wiedza__head .sec__h{margin:0}
   .btns :global(.btn svg:first-child){width:18px;height:18px}
 
   /* ——— odstępy: na stronie głównej sekcje bliżej siebie ——— */
