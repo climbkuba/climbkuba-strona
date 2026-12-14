@@ -9,7 +9,7 @@ export function getStaticPaths() { return [6, 7, 8, 9, 10].map((n) => ({ params:
 const n = Number(Astro.params.n);
 const arrow = '<svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg>';
 ---
-<Base title={`Propozycja hero ${n} | ClimbKuba`} description="Propozycja układu" current="home" contact={false}>
+<Base title={`Propozycja hero ${n} | ClimbKuba`} description="Propozycja układu" current="home" contact={false} cta={n === 6 ? { href: '#menu', label: 'Zacznijmy' } : undefined}>
   <section class={`hx hx--${n}`}>
     <i class="hx__light" aria-hidden="true"></i>
     <figure class="hx__person"><img src="/img/hero/kuba.webp" width="1200" height="2000" alt="Jakub Urbańczyk, fizjoterapeuta i trener" fetchpriority="high" /></figure>
@@ -150,6 +150,13 @@ const arrow = '<svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentC
   .s10-band{display:flex;flex-direction:column;gap:18px}
 
   /* ——— komputer ——— */
+  @media (min-width:1100px){
+    /* pasek u góry ma te same krawędzie co treść hero: logo nad lewym napisem, przycisk nad prawym, linki dokładnie na środku */
+    :global(.t-home .nav__bar){max-width:none;padding:0 14px 0 24px}
+    :global(.t-home .nav__cta){margin-right:10px}
+    :global(.t-home .nav__links){position:absolute;left:50%;transform:translateX(-50%)}
+    :global(.t-home .nav__cta .btn){min-height:46px;padding:0 24px;font-size:.88rem;text-transform:none;letter-spacing:0;font-weight:700}
+  }
   @media (min-width:900px){
     .hx{display:block;height:100svh;min-height:720px;max-height:1000px;padding:0}
     .hx__person{top:calc(var(--nav-h) + 24px);height:118%}
@@ -158,14 +165,13 @@ const arrow = '<svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentC
     .hx__h{font-size:clamp(1.9rem,2.6vw,2.6rem)}
 
     /* 6: dwie symetryczne grupy po bokach, przycisk na środku pod postacią, pasek na dole */
-    .hx--6 .hx__ui{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;padding:calc(var(--nav-h) + 24px) var(--gutter) 32px}
+    .hx--6 .hx__ui{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;padding:calc(var(--nav-h) + 24px) calc(var(--gutter) + 24px) 32px}
     .s6-h{display:contents}
     .s6-g{grid-row:1;align-self:center;margin-top:4vh;gap:.9rem}
     .s6-a{grid-column:1;justify-self:start;text-align:left}
     .s6-b{grid-column:2;justify-self:end;text-align:right}
     .s6-g b{font-size:clamp(2.4rem,3.4vw,3.6rem);line-height:.96;letter-spacing:-.04em}
-    .s6-sub{font-size:clamp(1.45rem,2.05vw,2.15rem);line-height:1.12;letter-spacing:-.02em}
-    .s6-sub > span{display:block}
+    .s6-sub{font-size:clamp(1.3rem,1.8vw,1.9rem);line-height:1.12;letter-spacing:-.02em;white-space:nowrap}
     .s6-bar{grid-column:1/-1;grid-row:2;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:22px}
     :global(.t-home main) .s6-go{order:0;justify-self:center;min-height:66px;padding:0 44px;font-size:1.1875rem;margin:0}
     .s6-go :global(.arr){width:20px;height:20px}
