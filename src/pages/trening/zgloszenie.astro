@@ -1,8 +1,9 @@
 ---
 // Osobna podstrona z formularzem zgłoszeniowym (Tally). Formularz dominuje na stronie, opinie stoją z boku.
-// Formularz Tally ładuje się od razu (decyzja właściciela 14.12.2026: bez blokady w banerze cookies).
+// Formularz ładuje się dopiero po zgodzie w banerze cookies; bez zgody jest link do otwarcia w nowej karcie.
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
+import Gate from '../../components/Gate.astro';
 import Icon from '../../components/Icon.astro';
 import Msg from '../../components/Msg.astro';
 import Yt from '../../components/Yt.astro';
@@ -16,6 +17,7 @@ import { site, cookies, videos, trening as t } from '../../content/site';
         <h1 class="eyebrow">{site.tallyTitle}</h1>
         <div class="apply__card">
           <div class="embed embed--tally" data-embed="tally" data-src={site.tallyEmbed} data-title={site.tallyTitle}>
+            <Gate text={cookies.blocked.form.text} btn={cookies.blocked.form.btn} link={cookies.blocked.form.link} href={`${site.tallyUrl}?zrodlo=strona`} />
           </div>
         </div>
         <!-- Pokazuje się po wysłaniu formularza: droga z powrotem na stronę i darmowe materiały -->

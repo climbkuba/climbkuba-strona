@@ -886,6 +886,10 @@ p,li{color:var(--text-2)}
 .embed--cal{--embed-h:1400px}
 @media (min-width:700px){.embed--cal{--embed-h:900px}}
 .embeds-on .embed .gate{display:none}
+/* Opinie z Facebooka dopiero po zgodzie w banerze cookies (decyzja właściciela 14.12.2026) */
+.fbwall__stage{display:none}
+.embeds-on .fbwall__gate{display:none}
+.embeds-on .fbwall__stage{display:block}
 
 /* ---------- sekcja 8: gdzie się spotykamy ---------- */
 .eyebrow.mt-xl{margin-top:clamp(56px,8vw,96px)}

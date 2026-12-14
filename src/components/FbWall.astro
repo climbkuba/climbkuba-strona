@@ -1,6 +1,8 @@
 ---
-// Opinie z Facebooka (osadzone posty). Ładują się bez zgody na cookies (decyzja właściciela 30.11.2026).
+// Opinie z Facebooka (osadzone posty). Ładują się dopiero po zgodzie w banerze cookies.
 import { fbReviews } from '../content/opinie-fb';
+import { cookies } from '../content/site';
+import Gate from './Gate.astro';
 import Icon from './Icon.astro';
 interface Props { group: 'trening' | 'fizjo' | 'all' }
 const { group } = Astro.props;
@@ -8,8 +10,10 @@ const { group } = Astro.props;
 const items = group === 'all'
   ? fbReviews.filter((r, i, a) => a.findIndex((x) => x.href === r.href) === i)
   : fbReviews.filter((r) => r.group === group);
+const b = cookies.blocked.fb;
 ---
 <div class="fbwall" data-fbwall>
+  <Gate class="fbwall__gate" text={b.text} btn={b.btn} link={b.link} href={b.href} hrefTodo={b.hrefTodo} />
   <div class="fbwall__stage">
     <div class="fbwall__list" tabindex="0" aria-label="Opinie z Facebooka">
       {items.map((r) => (

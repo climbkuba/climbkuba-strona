@@ -9,7 +9,7 @@ Aktualizacja: 14.12.2026. Strona jest gotowa do publikacji:
 
 - Zgody osób z opinii, zrzutów wiadomości i zdjęć: pytam ludzi po publikacji, gdy pokażę im stronę. Jeśli ktoś się nie zgodzi, wycofuję jego opinię.
 - Zdjęcia z Jeremym Lewisem, prof. Volkerem Schöfflem i dr. Tylerem Nelsonem na /o-mnie zostają.
-- Posty z Facebooka i formularz Tally ładują się od razu, bez zgody w banerze cookies. Baner blokuje tylko kalendarz Google na stronie Fizjoterapia.
+- Baner cookies zgodnie z RODO: posty z Facebooka, formularz Tally i kalendarz Google ładują się dopiero po kliknięciu „Akceptuję”. Do tego czasu w ich miejscu jest kafelek z przyciskiem zgody i linkiem do otwarcia w nowej karcie.
 - Polityka prywatności: dorabiam ją. Do tego czasu jest wyłączona (przełącznik `SHOW_PRIVACY_POLICY` w `src/content/dokumenty-flagi.mjs`).
 
 ## 1. Publikacja na Vercelu
@@ -22,7 +22,7 @@ Aktualizacja: 14.12.2026. Strona jest gotowa do publikacji:
 
 - [ ] Strona otwiera się pod `https://climbkuba.pl`, a `www` przekierowuje na adres główny (albo odwrotnie).
 - [ ] Na telefonie (iPhone i Android) działają: menu, przełącznik stacjonarnie/online, materiały, opinie wideo, posty z Facebooka, formularz zgłoszenia, kontakt.
-- [ ] Kalendarz rezerwacji na stronie Fizjoterapia pokazuje się po kliknięciu „Akceptuję”.
+- [ ] Baner cookies: przed kliknięciem „Akceptuję” nie ładują się Facebook, Tally ani kalendarz Google. Po kliknięciu pokazują się opinie z Facebooka, formularz zgłoszenia i kalendarz.
 - [ ] Linki zewnętrzne (YouTube, Instagram, Facebook, Tally, kalendarz) otwierają właściwe miejsca.
 - [ ] Strona „Regulaminy i dokumenty”: każdy z 9 PDF-ów się otwiera.
 - [ ] `/kontakt` przenosi do sekcji kontaktu na stronie głównej.
