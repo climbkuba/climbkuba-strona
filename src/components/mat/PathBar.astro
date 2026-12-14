@@ -1,0 +1,19 @@
+---
+// Pasek ścieżki na stronie, która jest krokiem ścieżki „Zacznij tutaj”:
+// „Ścieżka: nazwa   krok 2 z 5” + poprzedni krok, następny krok, powrót do ścieżki.
+// Gdy strona należy do kilku ścieżek, skrypt pokazuje tę, z której przyszedł odwiedzający.
+import { mat, stepHref, pathSpots } from '../../content/materialy';
+import Icon from '../Icon.astro';
+interface Props { id: string }
+const spots = pathSpots(Astro.props.id);
+---
+{spots.map((n, i) => (
+  <nav class="pbar" aria-label={`${mat.pathLabel}: ${n.pathName}`} data-next-path={n.path} hidden={i !== 0}>
+    <p class="pbar__where"><Icon name="path" /><span>{`${mat.pathLabel}: `}<b>{n.pathName}</b><span class="pbar__step">{`${mat.ui.step} ${n.n} ${mat.ui.of} ${n.total}`}</span></span></p>
+    <div class="pbar__links">
+      {n.prev && <a href={stepHref(n.prev, n.path)} data-track="path_prev"><Icon name="prev" />{mat.prev}</a>}
+      {n.next && <a class="pbar__next" href={stepHref(n.next, n.path)} data-track="path_next">{mat.next}<Icon name="next" /></a>}
+      <a href={`/materialy/?sciezka=${n.path}#sciezki`} data-track="path_back">{mat.backToPath}</a>
+    </div>
+  </nav>
+))}

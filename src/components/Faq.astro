@@ -1,0 +1,23 @@
+---
+// Akordeon. Bez JS wszystkie odpowiedzi są otwarte.
+interface Item { q: string; a?: string; aStat?: string; aOnline?: string; todo?: string; link?: { href: string; label: string } }
+interface Props { items: Item[]; id: string }
+const { items, id } = Astro.props;
+---
+<div class="faq">
+  {items.map((it, i) => (
+    <div class="faq__item" data-reveal>
+      <button class="faq__q" aria-expanded="false" aria-controls={`${id}-${i}`}>
+        <span>{it.q}</span><span class="faq__ic" aria-hidden="true"></span>
+      </button>
+      <div class="faq__a" id={`${id}-${i}`}>
+        <div>
+          {it.a && <p>{it.a}{it.link && <> <a href={it.link.href} class="strong">{it.link.label} →</a></>}{it.todo && <> <span class="todo">{it.todo}</span></>}</p>}
+          {!it.a && !it.aStat && it.todo && <p><span class="todo">{it.todo}</span></p>}
+          {it.aStat && <p data-v="stat">{it.aStat}</p>}
+          {it.aOnline && <p data-v="online">{it.aOnline}</p>}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,24 @@
+---
+// Ściana opinii: pięć screenów wiadomości od pacjentów (pliki właściciela z folderu "OPINIE FIZJO") z podpisem.
+const items = [
+  { n: 1, w: 748, h: 241, name: 'Michał Paluchiewicz' },
+  { n: 2, w: 828, h: 777, name: 'Paweł Gromek' },
+  { n: 3, w: 735, h: 447, name: 'Mateusz Konopko' },
+  { n: 4, w: 973, h: 1323, name: 'Kamil Konka' },
+  { n: 5, w: 1078, h: 427, name: 'Dorota Konieczniak' },
+];
+// Układ na komputerze: dwie kolumny (1, 2, 3 po lewej, najdłuższy 4 i pod nim 5 po prawej i jedzie razem z przewijaniem; równe szerokości = podobna wielkość liter)
+const cols = [[items[0], items[1], items[2]], [items[3], items[4]]];
+---
+<div class="vwall">
+  {cols.map((col) => (
+    <div class="vwall__col">
+      {col.map((it) => (
+        <figure class:list={['vwall__item', it.n === 4 && 'vwall__item--big']} data-reveal>
+          <div class="voice__img"><img src={`/img/glos-${it.n}.webp`} width={it.w} height={it.h} alt={`Wiadomość od pacjenta: ${it.name}`} loading="lazy" decoding="async" /></div>
+          <figcaption class="vwall__name">{it.name}</figcaption>
+        </figure>
+      ))}
+    </div>
+  ))}
+</div>

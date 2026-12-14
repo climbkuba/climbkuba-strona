@@ -1,0 +1,174 @@
+---
+// Podstrona jednego materiału (film, plan treningowy albo materiał dla pacjentów).
+// Treść pochodzi z plików właściciela. Filmy: tylko miniatura z linkiem do YouTube, bez osadzania.
+import Base from '../../layouts/Base.astro';
+import Arrow from '../Arrow.astro';
+import Icon from '../Icon.astro';
+import MatCard from './MatCard.astro';
+import MatEnd from './MatEnd.astro';
+import MatBack from './MatBack.astro';
+import PathBar from './PathBar.astro';
+import { bySlug, hubOf, kinds, mat, metaOf, pathSpots, playlistOf, thumbOf, watchUrl, youtubeChannel } from '../../content/materialy';
+import { article, breadcrumbs, faqPage } from '../../content/schema';
+import '../../styles/materialy.css';
+
+interface Props { slug: string }
+const m = bySlug(Astro.props.slug);
+const hub = hubOf(m.hub);
+const img = thumbOf(m);
+const next = pathSpots(m.slug);
+const k = kinds[m.kind];
+const related = m.related.map(bySlug);
+const faq = m.sections.find((s) => s.kind === 'faq');
+const pl = playlistOf(m.playlist);
+// film: długość filmu i czas czytania opisu (co najmniej 5 min); pozostałe: PDF + czas czytania
+// części opisu stoją obok siebie z odstępem, bez kropek między nimi
+const meta = m.kind === 'film' ? [`${m.minutes} ${mat.ui.minFilm}`, `${m.readMin} ${mat.ui.minRead}`] : metaOf(m);
+const jsonld: object[] = [
+  article({ type: m.schema, url: m.url, headline: m.h1, description: m.description, image: `${img}-960.webp`, date: mat.ui.date }),
+  breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: mat.ui.crumb, url: '/materialy/' }, { name: hub.name, url: `/materialy/${hub.id}/` }, { name: m.h1, url: m.url }]),
+];
+if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text }))));
+---
+<Base title={m.title} description={m.description} current="mat" contact="compact" ogImage={`${img}-960.webp`} ogType="article" jsonld={jsonld}>
+  <article class="mat" data-mat={m.slug} data-kind={m.kind}>
+    <header class="mat__hero">
+      <div class="wrap">
+        <div class="mnav">
+          <MatBack href={`/materialy/${hub.id}/`} />
+          <nav class="crumbs" aria-label="Ścieżka nawigacji">
+            <a href="/materialy/">{mat.ui.crumb}</a><i aria-hidden="true">/</i><a href={`/materialy/${hub.id}/`}>{hub.name}</a>
+          </nav>
+        </div>
+        <PathBar id={m.slug} />
+        <div class="mat__top">
+          <div class="mat__headline">
+            <div class="mat__chips">
+              <span class={`chip chip--${m.kind}`}>{k.label}</span>
+              <span class="mat__meta">{meta.map((x) => <span>{x}</span>)}</span>
+            </div>
+            <h1 class="mat__h1">{m.h1}</h1>
+            {m.intro.map((p) => <p class="lead">{p}</p>)}
+            <div class="btns mat__cta">
+              {m.yt && <a class="btn" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{mat.watch}</a>}
+              {m.pdf && <a class:list={['btn', m.yt && 'btn--ghost']} href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen><Icon name="download" />{mat.pdf}</a>}
+              {m.kind === 'film' && <a class="btn btn--ghost" href={`${youtubeChannel}?sub_confirmation=1`} target="_blank" rel="noopener" data-track="subscribe_click">{mat.subscribe}</a>}
+            </div>
+          </div>
+          {m.yt ? (
+            <a class="mat__media" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen style={`view-transition-name:m-${m.slug}`}>
+              <img src={`${img}-960.webp`} srcset={`${img}-480.webp 480w, ${img}-960.webp 960w`} sizes="(min-width: 1000px) 560px, 92vw" width="960" height="540" alt={`Miniatura filmu: ${m.filmTitle || m.h1}`} fetchpriority="high" decoding="async" />
+              <span class="mat__playbig" aria-hidden="true"><Icon name="play" /></span>
+              <span class="mat__cap"><Icon name="yt" /><span>{mat.watch}</span>{m.minutes ? <span class="mat__dim">{`${m.minutes} ${mat.ui.minFilm}`}</span> : null}</span>
+            </a>
+          ) : (
+            <a class="mat__media mat__media--pdf" href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen style={`view-transition-name:m-${m.slug}`}>
+              <img src={`${img}-960.webp`} srcset={`${img}-480.webp 480w, ${img}-960.webp 960w`} sizes="(min-width: 1000px) 560px, 92vw" width="960" height="540" alt={`Okładka materiału PDF: ${m.h1}`} fetchpriority="high" decoding="async" />
+              <span class="mat__cap"><Icon name="download" /><span>{mat.pdf}</span><span class="mat__dim">{m.pdfPages} {mat.ui.pages}</span></span>
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap mat__grid">
+      <nav class="toc" aria-label={mat.ui.toc}>
+        <details class="toc__d" data-toc>
+          <summary><Icon name="list" />{mat.ui.toc}<span class="toc__chev" aria-hidden="true"><Icon name="down" /></span></summary>
+          <ol>
+            {m.sections.map((s) => <li><a href={`#${s.id}`} data-toc-link={s.id}>{s.title}</a></li>)}
+          </ol>
+        </details>
+      </nav>
+      <div class="paper" data-article>
+        {m.sections.map((s) => (
+          s.kind === 'faq' ? (
+            <section class="paper__sec" id={s.id}>
+              <h2>{s.title}</h2>
+              <div class="pfaq">
+                {s.faq.map((f, i) => (
+                  <details class="pfaq__item" open={i === 0}>
+                    <summary><h3>{f.q}</h3><span class="pfaq__ic" aria-hidden="true"></span></summary>
+                    <div class="pfaq__a">{f.a.map((p) => <p set:html={p} />)}</div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <section class:list={['paper__sec', s.kind === 'important' && 'warn']} id={s.id}>
+              <h2>{s.kind === 'important' && <Icon name="info" />}{s.title}</h2>
+              {s.blocks.map((b) => (b.t === 'p' ? <p set:html={b.html} /> : <ul class="plist">{b.items.map((it) => <li set:html={it} />)}</ul>))}
+            </section>
+          )
+        ))}
+        {k.pdf && k.film && (
+          <p class="paper__more">
+            {pl
+              ? <a href={pl.url} target="_blank" rel="noopener" data-track="playlist_click" data-track-label={pl.id}><Icon name="yt" />{mat.baza.link}: {pl.name}</a>
+              : <a href="/materialy/baza-cwiczen/"><Icon name="yt" />{mat.baza.link}</a>}
+          </p>
+        )}
+        {m.outro && <p class="paper__more"><a href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{m.outro}</a></p>}
+      </div>
+    </div>
+
+    <div class="wrap mat__after">
+      {next.length > 0 && (
+        <section class="nexts" aria-label={mat.next}>
+          {next.map((n, i) => (
+            <div class="nextstep" data-next-path={n.path} hidden={i !== 0}>
+              <span class="eyebrow nextstep__where"><span>{mat.next}</span><span>{n.pathName}</span><span>{`${mat.ui.step} ${n.n} ${mat.ui.of} ${n.total}`}</span></span>
+              {n.next ? (
+                <div class="nextstep__items">
+                  {n.next.items.map((s) => {
+                    const x = bySlug(s);
+                    return (
+                      <a class="nextcard glow" href={`${x.url}?sciezka=${n.path}`} data-track="path_next">
+                        <img src={`${thumbOf(x)}-480.webp`} width="480" height="270" alt="" loading="lazy" decoding="async" />
+                        <span class="nextcard__txt"><span class={`chip chip--${x.kind}`}>{kinds[x.kind].label}</span><b>{x.h1}</b></span>
+                        <span class="nextcard__go" aria-hidden="true"><Arrow /></span>
+                      </a>
+                    );
+                  })}
+                  {n.next.page && (
+                    <a class="nextcard glow" href={n.next.page.href} data-track="path_next">
+                      <span class="pitem__ic"><Icon name="yt" /></span>
+                      <span class="nextcard__txt"><b>{n.next.page.label}</b></span>
+                      <span class="nextcard__go" aria-hidden="true"><Arrow /></span>
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <div class="nextstep__items">
+                  <a class="nextcard nextcard--done glow" href={`/materialy/?sciezka=${n.path}#sciezki`}>
+                    <span class="pitem__ic pitem__ic--ok"><Icon name="check" /></span>
+                    <span class="nextcard__txt"><b>{mat.ui.pathDone}</b><small>{mat.ui.allMaterials}</small></span>
+                    <span class="nextcard__go" aria-hidden="true"><Arrow /></span>
+                  </a>
+                </div>
+              )}
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section class="mrel">
+        <h2 class="h2">{mat.related}</h2>
+        <div class="cat__grid mt-m">{related.map((x) => <MatCard m={x} />)}</div>
+      </section>
+
+      <section class="mtags" aria-label={mat.ui.tags}>
+        <span class="eyebrow">{mat.ui.tags}</span>
+        <div class="mtags__list">
+          {m.tags.map((t) => <a class="tag-link" href={`/materialy/?tag=${encodeURIComponent(t)}#katalog`}>{t}</a>)}
+          <a class="tag-link tag-link--hub" href={`/materialy/${hub.id}/`}>{hub.name}</a>
+        </div>
+      </section>
+
+      <MatEnd collab={m.collab} />
+    </div>
+  </article>
+</Base>
+<script>
+  import '../../scripts/materialy.ts';
+</script>

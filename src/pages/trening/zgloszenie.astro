@@ -1,0 +1,38 @@
+---
+// Osobna podstrona z formularzem zgłoszeniowym (Tally). Formularz dominuje na stronie, opinie stoją z boku.
+// Formularz ładuje się dopiero po zgodzie w banerze cookies; bez zgody jest link do otwarcia w nowej karcie.
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Gate from '../../components/Gate.astro';
+import Icon from '../../components/Icon.astro';
+import Msg from '../../components/Msg.astro';
+import Yt from '../../components/Yt.astro';
+import { site, cookies, videos, trening as t } from '../../content/site';
+---
+<Base title={`${site.tallyTitle} | ClimbKuba`} description={site.tallyTitle} current="trening" contact="compact">
+  <section class="apply">
+    <div class="wrap apply__grid">
+      <div class="apply__main">
+        <a class="apply__back" href="/trening/#start"><Icon name="prev" />{t.apply.back}</a>
+        <h1 class="eyebrow">{site.tallyTitle}</h1>
+        <div class="apply__card">
+          <div class="embed embed--tally" data-embed="tally" data-src={site.tallyEmbed} data-title={site.tallyTitle}>
+            <Gate text={cookies.blocked.form.text} btn={cookies.blocked.form.btn} link={cookies.blocked.form.link} href={`${site.tallyUrl}?zrodlo=strona`} />
+          </div>
+        </div>
+        <!-- Pokazuje się po wysłaniu formularza: droga z powrotem na stronę i darmowe materiały -->
+        <div class="apply__done" data-apply-done hidden>
+          <div class="yt">{videos.map((v) => <Yt video={v} />)}</div>
+          <div class="btns">
+            <a class="btn" href="/#materialy">{t.apply.home} <Arrow /></a>
+          </div>
+        </div>
+      </div>
+      <aside class="apply__side" aria-label="Opinie">
+        <Msg n={1} eager />
+        <Msg n={4} />
+        <Msg n={7} />
+      </aside>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+// Ścieżka "Zacznij tutaj": numerowane kroki z oznaczeniem "obejrzane / przeczytane".
+// Stan zapisuje się tylko w przeglądarce użytkownika (localStorage), bez kont i danych osobowych.
+import { mat, bySlug, kinds, thumbOf, type PathStep } from '../../content/materialy';
+import Icon from '../Icon.astro';
+interface Props { p: { id: string; name: string; steps: PathStep[] } }
+const { p } = Astro.props;
+---
+<div class="path" data-path={p.id}>
+  <div class="path__head">
+    <span class="path__count"><b data-path-done>0</b> {mat.ui.of} {p.steps.length}</span>
+    <span class="path__bar" aria-hidden="true"><i></i></span>
+    <span class="path__done"><Icon name="check" />{mat.ui.pathDone}</span>
+  </div>
+  <ol class="path__steps">
+    {p.steps.map((s, i) => (
+      <li class="pstep" data-step data-items={s.items.join(' ')} data-page={s.page ? s.page.href : undefined}>
+        <span class="pstep__n" aria-hidden="true">{i + 1}</span>
+        <div class="pstep__items">
+          {s.items.map((slug, k) => {
+            const m = bySlug(slug);
+            const img = thumbOf(m);
+            return (
+              <>
+                {s.or && k > 0 && <span class="pstep__or">{mat.ui.or}</span>}
+                <div class="pitem" data-seen={slug}>
+                  <a class="pitem__link" href={`${m.url}?sciezka=${p.id}`} data-track="path_step">
+                    <img src={`${img}-480.webp`} width="480" height="270" alt="" loading="lazy" decoding="async" />
+                    <span class="pitem__txt">
+                      <span class={`chip chip--${m.kind}`}>{kinds[m.kind].label}</span>
+                      <b>{m.h1}</b>
+                    </span>
+                  </a>
+                  <button class="pitem__mark" type="button" data-seen-toggle={slug} aria-pressed="false" aria-label={`${mat.ui.mark} ${kinds[m.kind].seen.toLowerCase()}: ${m.h1}`} title={kinds[m.kind].seen}><Icon name="check" /></button>
+                </div>
+              </>
+            );
+          })}
+          {s.page && (
+            <div class="pitem pitem--page" data-seen={`page:${s.page.href}`}>
+              <a class="pitem__link" href={s.page.href} data-track="path_step">
+                <span class="pitem__ic"><Icon name="yt" /></span>
+                <span class="pitem__txt"><b>{s.page.label}</b></span>
+              </a>
+              <button class="pitem__mark" type="button" data-seen-toggle={`page:${s.page.href}`} aria-pressed="false" aria-label={`${mat.ui.mark} ${kinds.film.seen.toLowerCase()}: ${s.page.label}`} title={kinds.film.seen}><Icon name="check" /></button>
+            </div>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

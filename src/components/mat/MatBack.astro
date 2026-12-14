@@ -1,0 +1,8 @@
+---
+// Link „Wróć” u góry podstron Materiałów. Gdy odwiedzający przyszedł z innej strony Materiałów,
+// wraca dokładnie tam (skrypt: src/scripts/materialy.ts). W innym wypadku prowadzi pod adres zapasowy.
+import { mat } from '../../content/materialy';
+import Icon from '../Icon.astro';
+interface Props { href: string }
+---
+<a class="mback" href={Astro.props.href} data-back><Icon name="prev" />{mat.back}</a>

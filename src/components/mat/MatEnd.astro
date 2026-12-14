@@ -1,0 +1,24 @@
+---
+// Zakończenie każdej podstrony Materiałów: ramka autora, subskrypcja kanału i jedna linijka o współpracy.
+// Teksty: właściciel (16.11.2026). Linijka zależy od tematu strony (pole `wspolpraca` w pliku materiału).
+import { mat, collabs, youtubeChannel } from '../../content/materialy';
+import Icon from '../Icon.astro';
+import Arrow from '../Arrow.astro';
+interface Props { collab?: string }
+const c = Astro.props.collab ? collabs[Astro.props.collab] : null;
+// pod zdaniem o współpracy jest przycisk z nazwą podstrony (Fizjoterapia / Trening) i strzałką (decyzja właściciela 30.11.2026)
+---
+<div class="mend">
+  <aside class="author" aria-label="Autor">
+    <div class="author__cut" aria-hidden="true"><img src="/img/hero/kuba-wskazuje-bok.webp" width="1200" height="2045" alt="" loading="lazy" decoding="async" /></div>
+    <b class="author__name">{mat.author.name}</b>
+    <p class="author__text">{mat.author.text}</p>
+    <a class="author__link" href={mat.author.href} data-track="author_link">{mat.author.link} <Arrow /></a>
+  </aside>
+  {c && <p class="mend__consult">{c.text}</p>}
+  {c && <a class="btn btn--orange mend__go" href={c.href} data-track="consult_click">{c.link} <Arrow /></a>}
+  <div class="mend__cta">
+    <a class="btn btn--yt" href={`${youtubeChannel}?sub_confirmation=1`} target="_blank" rel="noopener" data-track="subscribe_click"><Icon name="yt" />{mat.subscribeLong}</a>
+  </div>
+  <p class="mend__note">{mat.footnote[0]}<br />{mat.footnote[1]}</p>
+</div>

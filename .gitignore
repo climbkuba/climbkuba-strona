@@ -1,0 +1,22 @@
+# Do repozytorium trafia tylko to, co potrzebne do zbudowania strony.
+node_modules/
+dist/
+.astro/
+.vercel/
+.DS_Store
+.claude/
+
+# Sekrety (gdyby kiedyś się pojawiły) nigdy nie trafiają do repozytorium
+.env
+.env.*
+!.env.example
+
+# PDF-y: domyślnie tylko lokalnie; wyjątki to pliki publikowane na stronie
+*.pdf
+!public/pdf/*.pdf
+!public/dokumenty/*.pdf
+!dokumenty-ukryte/*.pdf
+
+# Oryginały do przygotowania PDF-ów (npm run materialy) zostają tylko na tym komputerze
+Materiały edukacyjne/
+tools/plany/out/

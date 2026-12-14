@@ -1,0 +1,83 @@
+/* Strona /o-mnie: oś czasu. Telefon: jedna kolumna (nagłówek, media, tekst). Komputer: tekst po lewej, media po prawej. */
+
+/* ---------- góra strony ---------- */
+.ahero{padding:calc(var(--nav-h) + clamp(40px,7vw,96px)) 0 clamp(40px,6vw,80px)}
+.ahero__grid{display:grid;gap:clamp(28px,5vw,64px)}
+.ahero__text{display:grid;gap:22px;justify-items:start;min-width:0}
+.ahero__h1{font-size:clamp(3.4rem,17vw,7.5rem)}
+.ahero__intro{font-size:clamp(1.12rem,2.1vw,1.5rem);line-height:1.45;font-weight:500;color:var(--text);max-width:34ch;text-wrap:pretty}
+.ahero__photo{aspect-ratio:4/5;max-height:72vh;width:100%}
+.amap{width:100%;margin-top:6px}
+.amap ol{display:grid;gap:0;border-top:1px solid var(--border)}
+.amap a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:baseline;min-height:48px;padding:13px 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text-2);font:600 .95rem/1.3 var(--font);transition:color var(--t-fast),padding var(--t-base) var(--ease-out)}
+.amap b{font:800 .78rem/1 var(--font);letter-spacing:.06em;color:var(--orange-300);font-variant-numeric:tabular-nums}
+@media (hover:hover){.amap a:hover{color:#fff;padding-left:8px}}
+@media (min-width:900px){
+  .ahero__grid{grid-template-columns:7fr 5fr;align-items:end}
+  .amap ol{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .amap{max-width:640px}
+}
+
+/* ---------- oś ---------- */
+.tl{position:relative;padding-left:34px}
+.tl__track{position:absolute;left:6px;top:8px;bottom:0;width:2px;border-radius:2px;background:rgba(255,255,255,.12)}
+.tl__fill{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:2px;background:linear-gradient(to bottom,var(--orange-600),var(--orange-500));box-shadow:0 0 14px rgba(238,114,43,.55)}
+.tl__fill::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(238,114,43,.35),0 0 18px rgba(238,114,43,.9)}
+/* style osi z Fizjoterapii i Treningu (ściskanie linii) tu nie obowiązują: długość linii ustawia skrypt w pikselach */
+.tl[data-tl] .tl__fill,.anim .tl[data-tl] .tl__fill{inset:auto;left:0;top:0;transform:none;transition:none;background:linear-gradient(to bottom,var(--orange-600),var(--orange-500))}
+.tl.is-live .tl__fill{height:0}
+.tl:not(.is-live) .tl__fill::after{display:none}
+
+.stage{position:relative;display:grid;gap:22px;padding-bottom:clamp(64px,10vw,128px);scroll-margin-top:calc(var(--nav-h) + 28px)}
+.stage__dot{position:absolute;left:-34px;top:2px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px rgba(255,255,255,.34);transition:background var(--t-slow),box-shadow var(--t-slow),transform var(--t-slow) var(--ease-out)}
+.stage.is-on .stage__dot,html:not(.js) .stage__dot{background:var(--orange-500);box-shadow:inset 0 0 0 2px var(--orange-500),0 0 0 6px rgba(238,114,43,.18);transform:scale(1.12)}
+.stage__head{display:grid;gap:12px;justify-items:start}
+.stage__no{display:flex;align-items:center;gap:12px;font:800 .84rem/1 var(--font);letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--text-3);transition:color var(--t-slow)}
+.stage.is-on .stage__no b,html:not(.js) .stage__no b{color:var(--orange-300)}
+.stage__no span{padding:6px 10px 5px;border-radius:8px;font-size:.72rem;letter-spacing:.1em;color:var(--blue-300);background:rgba(5,162,225,.12);box-shadow:inset 0 0 0 1px rgba(5,162,225,.4)}
+.stage__head .h1{font-size:clamp(1.7rem,7vw,2.9rem);max-width:16ch;text-wrap:balance}
+.stage__body{display:grid;gap:18px;max-width:62ch;color:var(--text-2);line-height:1.65}
+.stage__body p:first-child{color:var(--text);font-size:1.08rem}
+.stage__list{display:grid;gap:14px}
+.stage__list li{position:relative;padding-left:22px}
+.stage__list li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;border-radius:2px;background:var(--orange-500)}
+
+/* media etapu */
+.stage__media{display:grid;gap:12px;max-width:380px}
+.stage__media--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px;align-items:start}
+.stage__media--2 .shot:nth-child(2){margin-top:28px}
+.shot{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--ink-850);box-shadow:var(--edge-top),0 0 0 1px var(--border);aspect-ratio:3/4}
+.stage__media:not(.stage__media--2) .shot:has(video){aspect-ratio:2/3}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover}
+.shot video{object-position:50% 24%}
+.shot figcaption{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:7px 10px 6px;border-radius:8px;background:rgba(11,15,20,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:700 .7rem/1.25 var(--font);letter-spacing:.04em;color:#fff}
+
+/* etap 6: bez zdjęcia, z listą certyfikatów */
+.stage--now{padding-bottom:clamp(24px,4vw,48px)}
+.stage__now{display:grid;gap:clamp(32px,5vw,64px)}
+
+@media (min-width:900px){
+  .tl{padding-left:72px}
+  .tl__track{left:15px}
+  .stage__dot{left:-66px;top:4px;width:20px;height:20px}
+  .stage{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-areas:"head media" "body media";grid-template-rows:auto 1fr;column-gap:clamp(40px,6vw,96px);row-gap:26px;align-items:start}
+  .stage__head{grid-area:head}
+  .stage__body{grid-area:body}
+  .stage__media{grid-area:media;position:sticky;top:calc(var(--nav-h) + 40px);justify-self:end;width:100%;max-width:400px}
+  .stage__media--2{max-width:520px;gap:16px}
+  .stage__media--2 .shot:nth-child(2){margin-top:56px}
+  .stage--now{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "now"}
+  .stage__now{grid-area:now;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+}
+
+/* zakończenie */
+.aend .statement{max-width:24ch}
+
+@media (prefers-reduced-motion:reduce){.stage__dot,.stage__no,.amap a{transition:none}}
+
+/* telefon: zdjęcie od razu pod wstępem; spis etapów tylko na szerszych ekranach (oś zaczyna się zaraz niżej) */
+@media (max-width:899px){
+  .amap{display:none}
+  .ahero__photo{max-height:none;aspect-ratio:4/5}
+  .ahero{padding-bottom:clamp(48px,12vw,72px)}
+}

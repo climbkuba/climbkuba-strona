@@ -1,0 +1,15 @@
+---
+// Miejsce zablokowanego elementu zewnętrznego (przed zgodą na cookies): tekst, przycisk zgody i link zastępczy.
+import Icon from './Icon.astro';
+interface Props { text: string; btn: string; link?: string; href?: string | null; hrefTodo?: string; class?: string }
+const { text, btn, link, href, hrefTodo, class: cls } = Astro.props;
+---
+<div class:list={['gate', cls]}>
+  <span class="gate__ic"><Icon name="lock" /></span>
+  <p class="gate__text">{text}</p>
+  <div class="gate__act">
+    <button class="btn btn--sm" type="button" data-cc="accept-all">{btn}</button>
+    {link && href && <a class="gate__link" href={href} target="_blank" rel="noopener">{link} <Icon name="out" /></a>}
+    {link && !href && <span class="gate__link gate__link--off">{link} {hrefTodo && <span class="todo">{hrefTodo}</span>}</span>}
+  </div>
+</div>

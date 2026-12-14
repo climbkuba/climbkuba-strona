@@ -1,0 +1,55 @@
+---
+// Podstrona „Regulaminy i dokumenty”. Lista PDF-ów: src/content/dokumenty.ts.
+// Każdy kafelek otwiera PDF w nowej karcie. Polityka prywatności: przełącznik w src/content/dokumenty-flagi.mjs.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { docs } from '../content/dokumenty';
+import { breadcrumbs } from '../content/schema';
+
+const jsonld = [breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: docs.h1, url: '/dokumenty/' }])];
+---
+<Base title={docs.title} description={docs.description} current="none" contact={false} jsonld={jsonld}>
+  <section class="section docs-page">
+    <div class="wrap">
+      <div class="head">
+        <h1 class="display">{docs.h1}</h1>
+        <i class="rule"></i>
+      </div>
+      {docs.sections.map((s) => (
+        <section class="docs" id={s.id} aria-labelledby={`${s.id}-h`}>
+          <h2 class="docs__h" id={`${s.id}-h`}>{s.title}</h2>
+          <ul class="docs__list">
+            {s.items.map((d) => (
+              <li>
+                <a class="tile docs__tile" href={d.file} target="_blank" rel="noopener">
+                  <span class="tile__ic"><Icon name="doc" /></span>
+                  <span class="docs__body">
+                    <b>{d.name}</b>
+                    <span class="docs__meta">PDF · {d.pages} {d.pages === 1 ? 'strona' : d.pages < 5 ? 'strony' : 'stron'}</span>
+                  </span>
+                  <span class="docs__out" aria-hidden="true"><Icon name="out" /></span>
+                  <span class="sr-only">(otwiera się w nowej karcie)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .docs-page{padding-top:calc(var(--nav-h) + clamp(40px,6vw,72px))}
+  .docs{margin-top:clamp(36px,5vw,56px)}
+  .docs__h{font:600 clamp(1.25rem,2vw,1.5rem)/1.2 var(--font);color:var(--text);margin-bottom:16px}
+  .docs__list{display:grid;gap:12px;list-style:none;padding:0;margin:0}
+  @media (min-width:900px){.docs__list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .docs__tile{grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;height:100%;text-decoration:none;color:inherit}
+  .docs__body{display:grid;gap:4px;min-width:0}
+  .docs__body b{margin:0;font-weight:600;font-size:1rem;text-wrap:pretty}
+  .docs__meta{font-size:.85rem;color:var(--text-3);font-variant-numeric:tabular-nums}
+  .docs__out{display:grid;color:var(--text-3)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .docs__tile:focus-visible{outline:2px solid var(--orange-500);outline-offset:3px}
+</style>

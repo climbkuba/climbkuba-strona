@@ -1,0 +1,25 @@
+---
+// Zrzut wiadomości od podopiecznego (pliki właściciela z folderu "OPINIE SS", przerobione na WebP).
+interface Props { n: number; eager?: boolean; class?: string; [k: string]: any }
+const { n, eager = false, class: cls, ...rest } = Astro.props;
+const dims: Record<number, [number, number]> = {
+  1: [753, 238], 2: [828, 270], 3: [1179, 1439], 4: [950, 543], 5: [745, 492], 6: [828, 1153], 7: [828, 660],
+};
+// Podpisy pod screenami (zgoda na publikację: PRZED-PUBLIKACJA.md).
+const names: Record<number, string> = {
+  1: 'Bartek Piotrowski', 2: 'Bartłomiej Tarnowski', 3: 'Piotr Leszkowicz', 4: 'Jan Szczypiński', 5: 'Kornel Światłowski', 6: 'Christian Sorczyński-Gajer', 7: 'Artur Iwański',
+};
+const [w, h] = dims[n];
+const name = names[n];
+const alt = name ? `Wiadomość od podopiecznego: ${name}` : 'Zrzut wiadomości od podopiecznego';
+---
+{name ? (
+  <figure class:list={['msgf', cls]} {...rest}>
+    <div class="msg"><img src={`/img/wiadomosc-${n}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" /></div>
+    <figcaption class="msg__name">{name}</figcaption>
+  </figure>
+) : (
+  <figure class:list={['msg', cls]} {...rest}>
+    <img src={`/img/wiadomosc-${n}.webp`} width={w} height={h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </figure>
+)}

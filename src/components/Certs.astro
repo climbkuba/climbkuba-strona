@@ -1,0 +1,39 @@
+---
+// Lista certyfikatów i szkoleń: wspólna dla strony Fizjoterapia i /o-mnie (dane: src/content/fizjo.ts).
+// Pozycje ze skanem mają ikonkę oka i podgląd; pozycje bez skanu (czwarte pole puste) są zwykłym wierszem.
+import Icon from './Icon.astro';
+import { fizjo } from '../content/fizjo';
+const a = fizjo.about;
+const row = ([n, who, y, img]: string[]) => ({ n, who, y, img });
+---
+<div class="certsbox" data-certs>
+  <span class="eyebrow" data-reveal>{a.certsLabel}</span>
+  <ul class="certs mt-m" data-list>
+    {a.certs.map(row).map((c) => (
+      <li data-cert={c.img ? `/img/cert/${c.img}.webp` : undefined}>
+        <b>{c.n}</b><span>{c.who}</span><i>{c.y}</i>
+        {c.img && <button class="certs__eye" type="button" aria-label={`Pokaż certyfikat: ${c.n}`}><Icon name="eye" /></button>}
+      </li>
+    ))}
+  </ul>
+  <div class="more" id="certs-more">
+    <div>
+      <ul class="certs certs--rest">
+        {a.certsRest.map(row).map((c) => (
+          <li data-cert={c.img ? `/img/cert/${c.img}.webp` : undefined}>
+            <b>{c.n}</b><span>{c.who}</span><i>{c.y}</i>
+            {c.img && <button class="certs__eye" type="button" aria-label={`Pokaż certyfikat: ${c.n}`}><Icon name="eye" /></button>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <button class="more__btn" type="button" data-more="certs-more" aria-expanded="false" aria-controls="certs-more">
+    {a.certsMore}
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" /></svg>
+  </button>
+  <dialog class="lightbox" id="cert-box" aria-label={a.certsLabel}>
+    <button class="lightbox__x" type="button" aria-label="Zamknij"><Icon name="close" /></button>
+    <img alt="" decoding="async" />
+  </dialog>
+</div>

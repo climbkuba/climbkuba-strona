@@ -1,0 +1,27 @@
+---
+// Wspólna sekcja kontaktu na dole każdej strony (id="kontakt"). Link „Kontakt” w menu przewija do niej.
+// Te same elementy co wcześniej na dole stron Fizjoterapia i Trening: telefon i WhatsApp, Instagram, e-mail.
+// Wersja kompaktowa: strony Materiałów.
+import Icon from './Icon.astro';
+import { fizjo } from '../content/fizjo';
+import { site } from '../content/site';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const c = fizjo.end.contact;
+---
+<section class:list={['kontakt', compact && 'kontakt--compact']} id="kontakt" aria-labelledby="kontakt-h">
+  <div class="wrap">
+    <div class="kontakt__box">
+      <div class="kontakt__head">
+        <h2 class={compact ? 'h2' : 'h1'} id="kontakt-h">{c.label}</h2>
+        <i class="rule"></i>
+        <p class="kontakt__where"><Icon name="pin" /><span>{c.where}</span></p>
+      </div>
+      <ul class="kontakt__list">
+        <li><a href="tel:+48609001436" data-track="contact_phone"><span class="kontakt__ic"><Icon name="phone" /></span><span class="kontakt__l">{c.phoneLabel}</span><b>{c.phone}</b></a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener" data-track="contact_instagram"><span class="kontakt__ic"><Icon name="insta" /></span><span class="kontakt__l">{c.ig}</span><b>{c.igHandle}</b></a></li>
+        <li><a href={`mailto:${c.mail}`} data-track="contact_mail"><span class="kontakt__ic"><Icon name="mail" /></span><span class="kontakt__l">{c.mailLabel}</span><b>{c.mail}</b></a></li>
+      </ul>
+    </div>
+  </div>
+</section>

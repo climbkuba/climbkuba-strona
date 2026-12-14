@@ -1,0 +1,32 @@
+---
+// Opinie z Facebooka (osadzone posty). Ładują się bez zgody na cookies (decyzja właściciela 30.11.2026).
+import { fbReviews } from '../content/opinie-fb';
+import Icon from './Icon.astro';
+interface Props { group: 'trening' | 'fizjo' | 'all' }
+const { group } = Astro.props;
+// 'all': opinie z obu podstron, każdy post tylko raz (po adresie)
+const items = group === 'all'
+  ? fbReviews.filter((r, i, a) => a.findIndex((x) => x.href === r.href) === i)
+  : fbReviews.filter((r) => r.group === group);
+---
+<div class="fbwall" data-fbwall>
+  <div class="fbwall__stage">
+    <div class="fbwall__list" tabindex="0" aria-label="Opinie z Facebooka">
+      {items.map((r) => (
+        <div class="fbwall__item">
+          <div class="fbwall__clip">
+            <div class="fb-post" data-href={r.href} data-width="auto" data-show-text="true"></div>
+          </div>
+          <button class="fbwall__more" type="button" aria-expanded="false" aria-label="Rozwiń opinię"><Icon name="down" /></button>
+        </div>
+      ))}
+    </div>
+    <div class="fbwall__nav">
+      <button type="button" data-fb-go="-1" aria-label="Poprzednia opinia"><Icon name="prev" /></button>
+      <span class="fbwall__count" aria-hidden="true"><b>01</b> / {String(items.length).padStart(2, '0')}</span>
+      <span class="fbwall__bar" aria-hidden="true"><i></i></span>
+      <button type="button" data-fb-go="1" aria-label="Następna opinia"><Icon name="next" /></button>
+      <button class="fbwall__pause" type="button" data-fb-pause aria-pressed="false" aria-label="Zatrzymaj przewijanie opinii"><Icon name="pause" /><Icon name="play" /></button>
+    </div>
+  </div>
+</div>

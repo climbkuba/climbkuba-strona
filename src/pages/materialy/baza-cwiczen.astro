@@ -1,0 +1,59 @@
+---
+// Baza ćwiczeń: sześć playlist z kanału @climbkuba (linki do YouTube, bez osadzania).
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Icon from '../../components/Icon.astro';
+import MatCard from '../../components/mat/MatCard.astro';
+import MatEnd from '../../components/mat/MatEnd.astro';
+import MatBack from '../../components/mat/MatBack.astro';
+import PathBar from '../../components/mat/PathBar.astro';
+import { mat, playlists, kinds, materials } from '../../content/materialy';
+import { article, breadcrumbs } from '../../content/schema';
+import '../../styles/materialy.css';
+const jsonld = [
+  article({ type: 'CollectionPage', url: '/materialy/baza-cwiczen/', headline: mat.baza.h1, description: mat.baza.description, image: `/img/yt/${playlists[3].thumb}-960.webp`, date: mat.ui.date }),
+  breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: mat.ui.crumb, url: '/materialy/' }, { name: mat.baza.h1, url: '/materialy/baza-cwiczen/' }]),
+];
+const plans = materials.filter((m) => m.kind === 'plan');
+---
+<Base title={mat.baza.title} description={mat.baza.description} current="mat" contact="compact" ogImage={`/img/yt/${playlists[3].thumb}-960.webp`} jsonld={jsonld}>
+  <section class="mhero mhero--sub" data-hero>
+    <div class="wrap">
+      <div class="mnav" data-h-fade>
+        <MatBack href="/materialy/#tematy" />
+        <nav class="crumbs" aria-label="Ścieżka nawigacji"><a href="/materialy/">{mat.ui.crumb}</a></nav>
+      </div>
+      <div data-h-fade><PathBar id="/materialy/baza-cwiczen/" /></div>
+      <h1 class="display" data-h-split>{mat.baza.h1}</h1>
+      <i class="rule" data-h-rule></i>
+      <p class="lead measure" data-h-fade>{mat.baza.text}</p>
+    </div>
+  </section>
+  <section class="section section--tight" data-seen-page="page:/materialy/baza-cwiczen/">
+    <div class="wrap">
+      <div class="pls" data-list>
+        {playlists.map((p) => (
+          <a class="pl glow" href={p.url} target="_blank" rel="noopener" data-track="playlist_click" data-track-label={p.id}>
+            <span class="pl__thumb">
+              <img src={`/img/yt/${p.thumb}-480.webp`} srcset={`/img/yt/${p.thumb}-480.webp 480w, /img/yt/${p.thumb}-960.webp 960w`} sizes="(min-width: 900px) 380px, 92vw" width="480" height="270" alt={`Miniatura playlisty „${p.yt}” na YouTube`} loading="lazy" decoding="async" />
+            </span>
+            <span class="pl__body">
+              <span class="pl__name">{p.name}</span>
+              <span class="pl__cta"><Icon name="yt" />{mat.baza.cta} <Arrow /></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="head"><h2 class="h2" data-split>{kinds.plan.label}</h2><i class="rule" data-reveal="line"></i></div>
+      <div class="cat__grid mt-l">{plans.map((m) => <MatCard m={m} named />)}</div>
+      <div class="mt-xl"><MatEnd collab="trening" /></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/materialy.ts';
+</script>

@@ -1,0 +1,137 @@
+---
+import { SHOW_PRIVACY_POLICY, PRIVACY_PDF } from '../content/dokumenty';
+import '@fontsource-variable/montserrat/wght.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '../styles/global.css';
+import '../styles/podstrony.css';
+import { site } from '../content/site';
+// Czcionka nagłówków i tekstu wczytywana z wyprzedzeniem (polskie znaki są w pliku latin-ext)
+import fontLatin from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import fontLatinExt from '@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2?url';
+import { fizjo } from '../content/fizjo';
+import Contact from '../components/Contact.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'home' | 'fizjo' | 'trening' | 'mat' | 'about' | 'none';
+  /** wspólna sekcja kontaktu na dole strony: pełna, kompaktowa (Materiały) albo brak */
+  contact?: 'full' | 'compact' | false;
+  /** dane strukturalne JSON-LD dla tej strony */
+  jsonld?: object[];
+  ogType?: 'website' | 'article';
+  ogImage?: string;
+  cta?: { href: string; label: string; disabled?: boolean };
+}
+const { title, description, current = 'home', ogImage = '/img/portret-cale-1080.webp', cta, jsonld = [], ogType = 'website', contact = 'full' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// „Kontakt” prowadzi do sekcji #kontakt na bieżącej stronie (wspólny komponent na dole każdej strony).
+const links = [
+  { href: '/fizjoterapia/', label: 'Fizjoterapia', key: 'fizjo', built: true },
+  { href: '/trening/', label: 'Trening', key: 'trening', built: true },
+  { href: '/materialy/', label: 'Materiały', key: 'mat', built: true },
+  { href: '/o-mnie/', label: 'O mnie', key: 'about', built: true },
+  { href: contact ? '#kontakt' : '/#kontakt', label: 'Kontakt', key: 'contact', built: true },
+];
+---
+<!doctype html>
+<html lang="pl" data-mode="stat">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#0B0F14" />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:locale" content="pl_PL" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Wersja robocza: zdejmij noindex przy publikacji -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  <link rel="preload" as="font" type="font/woff2" href={fontLatin} crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href={fontLatinExt} crossorigin />
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduced');
+      else d.classList.add('anim');
+      try {
+        var m = new URLSearchParams(location.search).get('tryb') || sessionStorage.getItem('ck-mode');
+        if (m === 'online' || m === 'stat') d.dataset.mode = m;
+      } catch (e) {}
+      // Przejście między stronami bywa przerywane (np. wstecz/dalej, przekierowanie): to nie błąd, więc go wyciszamy
+      var quiet = function (e) { var t = e.viewTransition; if (!t) return; [t.finished, t.ready, t.updateCallbackDone].forEach(function (p) { if (p && p.catch) p.catch(function () {}); }); };
+      addEventListener('pageswap', quiet);
+      addEventListener('pagereveal', quiet);
+      // Bezpiecznik: jeśli skrypt animacji się nie wczyta, treść i tak się pokaże.
+      setTimeout(function () { if (!window.__motion) d.classList.remove('anim'); }, 3000);
+    })();
+  </script>
+</head>
+<body class={`t-${current}`}>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <div class="lamp" aria-hidden="true"><i class="lamp__a"></i><i class="lamp__b"></i></div>
+
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="logo" href="/" aria-label="ClimbKuba, strona główna" translate="no">CLIMB<b>KUBA</b></a>
+      <nav class="nav__links" aria-label="Główna">
+        {links.map((l) => (
+          <a href={l.href} aria-current={l.key === current ? 'page' : undefined} aria-disabled={l.built ? undefined : 'true'} tabindex={l.built ? undefined : -1}>{l.label}</a>
+        ))}
+      </nav>
+      <div class="nav__cta">
+        {cta && <a class="btn btn--sm" href={cta.href}>{cta.label}</a>}
+        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    {links.map((l) => <a href={l.href} aria-disabled={l.built ? undefined : 'true'} tabindex={l.built ? undefined : -1}>{l.label}</a>)}
+  </div>
+
+  <main id="main">
+    <slot />
+    {contact && <Contact compact={contact === 'compact'} />}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__cols">
+        <div class="flow" style="--flow:12px">
+          <a class="logo" href="/" translate="no">CLIMB<b>KUBA</b></a>
+          <p class="small footer__line">{fizjo.footer.line.split(' · ').map((t) => <span>{t}</span>)}</p>
+        </div>
+        <ul>
+          <li><a href="/fizjoterapia/">Fizjoterapia</a></li>
+          <li><a href="/trening/">Trening</a></li>
+          <li><a href="/materialy/">Materiały</a></li>
+          <li><a href="/o-mnie/">O mnie</a></li>
+          <li><a href={contact ? '#kontakt' : '/#kontakt'}>Kontakt</a></li>
+        </ul>
+        <ul>
+          <li><a href={site.instagram} rel="noopener" target="_blank">@climbkuba</a></li>
+          <li><a href={site.youtube} rel="noopener" target="_blank">YouTube</a></li>
+          <li><a href="/dokumenty/">{fizjo.footer.docs}</a></li>
+          {SHOW_PRIVACY_POLICY && <li><a href={PRIVACY_PDF} target="_blank" rel="noopener">Polityka prywatności</a></li>}
+          <li><button type="button" data-cc="show-consentModal">{fizjo.footer.cookies}</button></li>
+        </ul>
+      </div>
+      <p class="footer__big" aria-hidden="true" translate="no">CLIMB<b>KUBA</b></p>
+      <p class="small mt-m">{fizjo.footer.copy}</p>
+    </div>
+  </footer>
+
+  <script>
+    import '../scripts/motion.ts';
+    import '../scripts/consent.ts';
+  </script>
+</body>
+</html>

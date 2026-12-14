@@ -1,0 +1,14 @@
+---
+// Cicha wstawka "Głos pacjenta": screen wiadomości od pacjenta (pliki właściciela z folderu "OPINIE FIZJO").
+import { fizjo } from '../content/fizjo';
+interface Props { n: 1 | 2 | 3 | 4 }
+const { n } = Astro.props;
+const dims: Record<number, [number, number]> = { 1: [748, 241], 2: [828, 777], 3: [735, 447], 4: [973, 1323] };
+const [w, h] = dims[n];
+---
+<figure class:list={['voice', h > w && 'voice--tall']} data-reveal>
+  <figcaption class="voice__label"><i aria-hidden="true"></i>{fizjo.voiceLabel}</figcaption>
+  <div class="voice__img">
+    <img src={`/img/glos-${n}.webp`} width={w} height={h} alt="Zrzut wiadomości od pacjenta" loading="lazy" decoding="async" />
+  </div>
+</figure>

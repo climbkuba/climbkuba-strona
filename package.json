@@ -1,0 +1,27 @@
+{
+  "name": "climbkuba",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview --host",
+    "materialy": "tsx tools/miniatury.ts && tsx tools/pdf.ts",
+    "pdf": "tsx tools/pdf.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.5",
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "@fontsource/instrument-serif": "^5.3.0",
+    "astro": "^5.18.2",
+    "fuse.js": "^7.5.0",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.27",
+    "vanilla-cookieconsent": "^3.3.0"
+  },
+  "devDependencies": {
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.15"
+  }
+}

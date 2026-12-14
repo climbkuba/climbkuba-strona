@@ -1,0 +1,13 @@
+---
+// Miniatura z linkiem do YouTube (bez osadzonego odtwarzacza, bez ciasteczek YouTube).
+interface Props { video: { id: string; title: string; t?: number } }
+const { video } = Astro.props;
+const href = `https://www.youtube.com/watch?v=${video.id}${video.t ? `&t=${video.t}s` : ''}`;
+---
+<a class="yt__card" href={href} target="_blank" rel="noopener" data-reveal>
+  <span class="yt__thumb">
+    <img src={`/img/yt-${video.id}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+    <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+  </span>
+  <span class="yt__title">{video.title}</span>
+</a>

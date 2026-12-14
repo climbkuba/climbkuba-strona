@@ -1,0 +1,345 @@
+---
+// Strona Fizjoterapia, wersja 4 (poprawki-strony-fizjo-v4.md). Teksty wyłącznie właściciela.
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Arrow from '../components/Arrow.astro';
+import Check from '../components/Check.astro';
+import Faq from '../components/Faq.astro';
+import VoiceWall from '../components/VoiceWall.astro';
+import Yt from '../components/Yt.astro';
+import FbWall from '../components/FbWall.astro';
+import Icon from '../components/Icon.astro';
+import Gate from '../components/Gate.astro';
+import VideoOpinion from '../components/VideoOpinion.astro';
+import { videoOpinions } from '../content/opinie-wideo';
+import { fizjo as f, fizjoReviewsOn } from '../content/fizjo';
+import { videos, site, cookies } from '../content/site';
+const troczki = videos.find((v) => v.id === 'HEYJh6UtNDE')!;
+const troczkiHref = `https://www.youtube.com/watch?v=${troczki.id}`;
+// Grafika "poukładanie procesu": [wysokość w chaosie, wysokość po poukładaniu]
+// Grafika "jak pracujemy": 12 słupków obciążenia, kolor przechodzi od niebieskiego (rehabilitacja) do pomarańczowego (przygotowanie motoryczne)
+const mix = (t: number) => [5 + (238 - 5) * t, 162 + (114 - 162) * t, 225 + (43 - 225) * t].map(Math.round).join(',');
+const ramp = Array.from({ length: 12 }, (_, i) => ({ h: (0.2 + (i / 11) * 0.8).toFixed(3), c: mix(i / 11) }));
+const play = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+const maps = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const bars = [[.34, .3], [.92, .37], [.2, .44], [.76, .34], [1, .47], [.3, .54], [.62, .61], [.16, .48], [.95, .64], [.44, .71], [.82, .78], [.26, .62]];
+import { faqPage, breadcrumbs, article } from '../content/schema';
+const jsonld = [
+  article({ type: 'MedicalWebPage', url: '/fizjoterapia/', headline: f.seo.h1, description: f.seo.description, image: '/img/portret-1080.webp', date: '2026-11-14' }),
+  breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: 'Fizjoterapia', url: '/fizjoterapia/' }]),
+  faqPage(f.faq.flatMap((g) => g.items).map((x: any) => ({ q: x.q, a: x.a || '' }))),
+];
+---
+<Base jsonld={jsonld} title={f.seo.title} description={f.seo.description} current="fizjo" ogImage="/img/portret-1080.webp" cta={{ href: '#umow', label: f.hero.cta }}>
+  <!-- 1. HERO: wielkie słowo za postacią, światło z góry, hasło w lewym dole, przycisk w prawym dole -->
+  <section class="wh wh--b" data-wh>
+    <i class="wh__bg" aria-hidden="true"></i>
+    <div class="wh__word" aria-hidden="true"><span class="wh__rv" style="--d:0" data-fit>FIZJOTERAPIA</span></div>
+    <figure class="wh__person"><img src="/img/hero/fizjo.webp" width="1200" height="1687" alt="Jakub Urbańczyk, fizjoterapeuta" fetchpriority="high" decoding="async" /><i class="wh__key" style="--m:url(/img/hero/fizjo.webp)" aria-hidden="true"></i></figure>
+    <div class="wh__l">
+      <h1 class="wh__label wh__rv" style="--d:1">{f.seo.h1}</h1>
+      <p class="wh__mix wh__rv" style="--d:2"><b>{f.hero.headline[0]} {f.hero.headline[1]}</b> <span>{f.hero.headline[2]}</span></p>
+    </div>
+    <div class="wh__r">
+      <p class="wh__label wh__rv" style="--d:3">mgr Jakub Urbańczyk, fizjoterapeuta</p>
+      <div class="wh__cta wh__rv" style="--d:4">
+        <a class="btn" href="#umow">{f.hero.cta} <Arrow /></a>
+        <span class="wh__note">{f.hero.under.split(' · ').map((t) => <span>{t}</span>)}</span>
+      </div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="wrap flow" style="--flow:28px">
+      {f.hero.text.map((p) => <p class="statement statement--s measure">{p}</p>)}
+      <div class="btns"><a class="btn btn--ghost" href="#poznaj">{f.hero.cta2}</a></div>
+    </div>
+  </section>
+
+  <!-- 2. DLA KOGO -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h1" data-split>{f.who.title}</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <div class="grid2 mt-l" style="gap:18px">
+        <article class="card card--lg card--tone glow" data-reveal data-from="left">
+          <p class="card__intro" data-reveal>{f.who.a.intro}</p>
+          <ul class="checks mt-m" data-list>{f.who.a.items.map((it) => <li><Check /><span>{it}</span></li>)}</ul>
+        </article>
+        <article class="card card--lg glow" data-reveal data-from="right">
+          <p class="card__intro" data-reveal>{f.who.b.intro}</p>
+          <ul class="checks mt-m" data-list>{f.who.b.items.map((it) => <li><Check /><span>{it}</span></li>)}</ul>
+        </article>
+      </div>
+      <p class="quiet mt-m" data-reveal>{f.end.matBark.text} <a href={f.end.matBark.href}>{f.end.matBark.link}</a></p>
+      <a class="feature mt-l" href={troczkiHref} target="_blank" rel="noopener" data-reveal="clip">
+        <img src={`/img/yt-${troczki.id}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+        <span class="feature__body">
+          <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+          <span class="feature__title">{troczki.title}</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="wrap mt-xl">
+      <p class="statement measure">{f.who.process[0]} <span class="blue-soft">{f.who.process[1]}</span></p>
+    </div>
+    <div class="wrap mt-xl"><VoiceWall /></div>
+  </section>
+
+  <!-- 2b. OPINIE (wyżej, zaraz po Dla kogo) -->
+  <section class="section section--tight" id="opinie">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h1" data-split>{f.reviews.title}</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <div class="mt-l"><FbWall group="fizjo" /></div>
+      <p class="small mt-s">{f.reviews.under}</p>
+      <div class="center mt-l" data-reveal><div class="cta"><a class="btn" href="#umow">{f.hero.cta} <Arrow /></a><p class="small">{f.hero.under}</p></div></div>
+    </div>
+  </section>
+
+  <!-- 3. JAK WYGLĄDA WIZYTA -->
+  <section class="section section--tight">
+    <div class="wrap grid2 grid2--57">
+      <div class="flow stick" style="--flow:22px">
+        <div class="head">
+          <h2 class="h1" data-split>{f.visit.title}</h2>
+          <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+        </div>
+        <p class="lead" data-reveal>{f.visit.intro}</p>
+        <ol class="steps-nav" aria-hidden="true" data-reveal>
+          {f.visit.steps.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</li>)}
+        </ol>
+      </div>
+      <div class="stack">
+        {f.visit.steps.map((s, i) => (
+          <div class="stack__item" style={`--i:${i}`}>
+            <article class="stack__card step">
+              <div class="step__top">
+                <span class="step__ic"><Icon name={s.ic} /></span>
+                <span class="step__n">{String(i + 1).padStart(2, '0')}<small>/ {String(f.visit.steps.length).padStart(2, '0')}</small></span>
+              </div>
+              <h3 class="h3">{s.h}</h3>
+              <p>{s.p}</p>
+              <p class="step__you">{s.you}</p>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="wrap mt-xl">
+      <article class="split card--ember">
+        <div class="split__img" data-reveal="clip" data-parallax="7">
+          <Pic name="wspinanie-gora" alt="" sizes="(min-width: 900px) 40vw, 100vw" />
+          <span class="frame__note">zdjęcie do wymiany</span>
+        </div>
+        <div class="split__body">
+          <span class="eyebrow" data-reveal>{f.visit.climbersLabel}</span>
+          <ul class="icons" data-list>
+            {f.visit.climbers.map((c) => <li><span class="icons__ic"><Icon name={c.ic} /></span><span>{c.t}</span></li>)}
+          </ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5. JAK PRACUJEMY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" data-split>{f.method.title}</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <div class="pair mt-l">
+        <div class="pair__video"><VideoOpinion v={videoOpinions.fizjo[0]} /></div>
+      <ul class="pts pair__pts" data-list>
+        {f.method.points.map((pt) => <li class="glow"><span class="icons__ic"><Icon name={pt.ic} /></span><p>{pt.t}</p></li>)}
+      </ul>
+      </div>
+    </div>
+    <div class="wrap mt-xl">
+      <span class="eyebrow" data-reveal>{f.method.aLabel}</span>
+      <ul class="swap mt-m" data-list>
+        {f.method.a.map(([yes, join, no], i) => (
+          <li>
+            <span class="swap__n">{String(i + 1).padStart(2, '0')}</span>
+            <b>{yes}</b>
+            <span class="swap__no">{join} <s>{no}</s></span>
+          </li>
+        ))}
+      </ul>
+      <p class="quote quote--l mt-l" data-reveal>{f.method.close[0]}<br />{f.method.close[1]}</p>
+      <div class="center mt-l" data-reveal><div class="cta"><a class="btn" href="#umow">{f.hero.cta} <Arrow /></a><p class="small">{f.hero.under}</p></div></div>
+    </div>
+  </section>
+
+  <!-- 6. CO PO WIZYCIE -->
+  <section class="section section--tight">
+    <div class="wrap grid2 grid2--57">
+      <div class="head stick">
+        <h2 class="h1" data-split>{f.after.title}</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <div class="tl tl--plain">
+        <div class="tl__rail"><i class="tl__fill"></i></div>
+        <article class="tl__step is-on">
+          <span class="tl__dot"></span>
+          <p class="lead">{f.after.intro}</p>
+          <div class="opts">
+            {f.after.forms.map(([a, b]) => <p class="opt"><b>{a}</b> {b}</p>)}
+          </div>
+        </article>
+        <article class="tl__step is-on">
+          <span class="tl__dot"></span>
+          <p class="lead">{f.after.goal[0]}</p>
+          <p>{f.after.goal[1]}</p>
+        </article>
+        <article class="tl__step tl__step--next is-on">
+          <span class="tl__dot"></span>
+          <div class="next">
+            <p class="next__lead">{f.after.training[0]}</p>
+            <p>{f.after.training[1]}</p>
+            <a class="btn btn--orange" href="/trening/">{f.after.cta} <Arrow /></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CENNIK -->
+  <section class="section" id="cennik">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" data-split>{f.pricing.title}</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <p class="lead measure mt-m" data-reveal>{f.pricing.intro}</p>
+      <div class="fees2 mt-l">
+        {f.pricing.items.map((it) => (
+          <article class="card card--lg fee2 glow" data-reveal>
+            <span class="fee__meta">{it.meta.split(' · ').map((t) => <span style="display:block">{t}</span>)}</span>
+            <h3 class="h2">{it.h}</h3>
+            <span class="fee__price"><span>{it.price}</span><small>{it.unit}</small></span>
+            <ul class="checks">{it.points.map((pt) => <li><Check /><span>{pt}</span></li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="hint mt-m" data-reveal>{f.pricing.hint}</p>
+    </div>
+  </section>
+
+  <!-- 8. UMÓW WIZYTĘ -->
+  <section class="section section--tight" id="umow">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="display" data-split>{f.book.title}</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <p class="lead measure mt-m" data-reveal>{f.book.text}</p>
+      <div class="embed embed--cal mt-l" data-embed data-src={`${f.book.calendar}?gv=true`} data-title={f.book.title} data-reveal>
+        <Gate text={cookies.blocked.calendar.text} btn={cookies.blocked.calendar.btn} link={cookies.blocked.calendar.link} href={f.book.calendar} />
+      </div>
+
+      <span class="eyebrow mt-xl" data-reveal>{f.book.placesLabel}</span>
+      <ul class="places mt-m" data-list>
+        {f.book.places.map((pl) => (
+          <li class="place glow">
+            <span class="icons__ic"><Icon name="pin" /></span>
+            <b>{pl.h}</b>
+            <span>{pl.p}</span>
+            <a href={maps(pl.q)} target="_blank" rel="noopener">{f.book.mapsLabel} <Icon name="out" /></a>
+          </li>
+        ))}
+      </ul>
+      <p class="small places__note" data-reveal>{f.book.placesNote}</p>
+
+      <div class="online mt-m" data-reveal>
+        <div class="place place--online">
+          <span class="icons__ic"><Icon name="video" /></span>
+          <b>{f.book.online.h}</b>
+          <span>{f.book.online.p}</span>
+        </div>
+        <div class="note" data-autoclose>
+          <button class="faq__q note__q" type="button" aria-expanded="false" aria-controls="online-info">
+            <span class="note__t"><Icon name="info" /><span>{f.book.onlineInfo.title}</span></span>
+            <span class="faq__ic" aria-hidden="true"></span>
+          </button>
+          <div class="faq__a" id="online-info">
+            <div>
+              <div class="note__body">
+                {f.book.onlineInfo.blocks.map((b) => (
+                  <div class="note__block">
+                    <h3>{b.h}</h3>
+                    {b.list && <ul class="note__list">{b.list.map((li) => <li>{li}</li>)}</ul>}
+                    {b.p.map((t) => <p>{t}</p>)}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ -->
+  <section class="section">
+    <div class="wrap wrap--narrow">
+      <div class="head">
+        <h2 class="display" data-split>FAQ</h2>
+        <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+      </div>
+      <div class="mt-l">
+        {f.faq.map((g, gi) => (
+          <details class="faqg">
+            <summary>{g.group}</summary>
+            <Faq items={g.items} id={`ffaq${gi}`} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. POZNAJ MNIE -->
+  <section class="section section--tight" id="poznaj">
+    <div class="wrap grid2 grid2--57">
+      <figure class="cut"><picture><source media="(max-width: 899px)" srcset="/img/hero/kuba.webp" width="1200" height="2000" /><img src="/img/hero/kuba-wskazuje-bok.webp" width="1200" height="2045" alt="Jakub Urbańczyk" loading="lazy" decoding="async" /></picture></figure>
+      <div class="flow" style="--flow:24px">
+        <div class="head">
+          <h2 class="display" data-split>{f.about.title}</h2>
+          <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+        </div>
+        <p class="lead" data-reveal>{f.about.text[0]}</p>
+        <p data-reveal>{f.about.text[1]}</p>
+        <p data-reveal><a class="tlink" href="/o-mnie/">{f.about.more} <Arrow /></a></p>
+        <div class="cta" data-reveal><a class="btn" href="#umow">{f.hero.cta} <Arrow /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. KOŃCÓWKA -->
+  <section class="section">
+    <div class="wrap">
+      <div class="grid2 grid2--center">
+        <div class="flow" style="--flow:24px">
+          <p class="statement" data-scrub>{f.end.ask}</p>
+          <div class="btns" data-reveal>
+            <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener">{f.end.cta} <Arrow /></a>
+          </div>
+        </div>
+        <div class="flow" style="--flow:16px">
+          <p class="statement statement--s" data-scrub>{f.end.notReady}</p>
+          <p data-reveal><a class="tlink" href={f.end.matAll.href}>{f.end.matAll.link} <Arrow /></a></p>
+        </div>
+      </div>
+      <div class="yt mt-l">{videos.map((v) => <Yt video={v} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/subhero';
+</script>

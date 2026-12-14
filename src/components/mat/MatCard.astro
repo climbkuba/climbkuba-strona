@@ -1,0 +1,24 @@
+---
+// Karta materiału w katalogu: miniatura, typ, tytuł, jedno zdanie, czas czytania lub długość filmu.
+import { kinds, metaOf, thumbOf, type Material } from '../../content/materialy';
+import Icon from '../Icon.astro';
+interface Props { m: Material; named?: boolean; eager?: boolean }
+const { m, named = false, eager = false } = Astro.props;
+const k = kinds[m.kind];
+const img = thumbOf(m);
+const alt = k.cover === 'pdf' ? `Okładka materiału PDF: ${m.h1}` : `Miniatura filmu: ${m.filmTitle || m.h1}`;
+const search = [m.h1, m.description, m.tags.join(' '), m.filmTitle, k.label].join(' ');
+---
+<a class="mcard glow" href={m.url} data-card data-slug={m.slug} data-hub={m.hub} data-kind={m.kind} data-aud={m.aud.join(' ')} data-tags={m.tags.join('|')} data-search={search} data-seen={m.slug}>
+  <span class="mcard__thumb" style={named ? `view-transition-name:m-${m.slug}` : undefined}>
+    <img src={`${img}-480.webp`} srcset={`${img}-480.webp 480w, ${img}-960.webp 960w`} sizes="(min-width: 1000px) 380px, (min-width: 640px) 46vw, 92vw" width="480" height="270" alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    {k.cover === 'film' && <span class="mcard__play" aria-hidden="true"><Icon name="play" /></span>}
+    <span class="mcard__seen"><Icon name="check" />{k.seen}</span>
+  </span>
+  <span class="mcard__body">
+    <span class={`chip chip--${m.kind}`}>{k.label}</span>
+    <span class="mcard__title">{m.h1}</span>
+    <span class="mcard__desc">{m.description}</span>
+    <span class="mcard__meta">{metaOf(m).map((x) => <span>{x}</span>)}</span>
+  </span>
+</a>

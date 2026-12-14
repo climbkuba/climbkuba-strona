@@ -1,0 +1,5 @@
+# climbkuba.pl
+User-agent: *
+Allow: /
+
+Sitemap: https://climbkuba.pl/sitemap-index.xml

@@ -1,0 +1,242 @@
+/* Materiały dla pacjentów (ból barku), A4. Ten sam system co rozpiski (plany.css), gęstszy tekst. */
+@import url(plany.css);
+
+.pt p,.pt li{font-size:10.5pt;line-height:1.56}
+.pt .bar{margin-bottom:12mm}
+.pt .h{font-size:30pt;margin-bottom:7mm}
+.pt .intro{font-size:12pt;line-height:1.52;font-weight:500;max-width:165mm;margin-bottom:7mm}
+.pt .prose p+p{margin-top:3.6mm}
+.pt .measure{max-width:165mm}
+.pt b{font-weight:700}
+.pt .sub{font:800 13pt/1.2 Montserrat;letter-spacing:-.01em;margin:8mm 0 3mm}
+.pt .sub:first-child{margin-top:0}
+.pt .small{font-size:9pt;line-height:1.5;color:var(--slate)}
+.pt .src{margin-top:3mm;font-size:8.5pt;color:var(--slate)}
+.pt .gap{margin-top:7mm}
+
+/* listy z kropką i w dwóch kolumnach */
+.dots{list-style:none;display:grid;gap:1.6mm 9mm;margin:3mm 0 0}
+.dots--2{grid-template-columns:1fr 1fr}
+.dots li{position:relative;padding-left:5mm}
+.dots li::before{content:"";position:absolute;left:0;top:.62em;width:1.7mm;height:1.7mm;border-radius:50%;background:var(--blue-deep)}
+.dark .dots li::before,.box .dots li::before{background:var(--orange)}
+
+/* ciemna ramka (alarm, ważna zasada) */
+.box{margin-top:8mm;padding:7mm 8mm;border-radius:4mm;background:var(--ink);color:var(--chalk)}
+.box p,.box li{color:var(--chalk)}
+.box__h{font:900 14pt/1.1 Montserrat;letter-spacing:-.01em;text-transform:uppercase;color:#fff;margin-bottom:3mm}
+.box__alarm{margin-top:4mm;padding-top:4mm;border-top:1px solid rgba(255,255,255,.18);font-weight:700;color:#fff!important}
+
+/* stopka strony z informacją „Ważne” */
+.foot{margin-top:auto;padding-top:4mm;border-top:1px solid var(--line)}
+.foot p{font-size:9.5pt;color:var(--slate)}
+
+/* dwie kolumny z linią u góry */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9mm}
+.two>div{padding-top:3.5mm;border-top:1.5px solid var(--ink)}
+.two h3{font:800 12.5pt/1.25 Montserrat;margin-bottom:2mm}
+
+/* wiersze: etykieta po lewej, treść po prawej */
+.rows{margin-top:3mm}
+.rows>div{display:grid;grid-template-columns:42mm 1fr;gap:6mm;padding:3.6mm 0;border-top:1px solid var(--line)}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows h4{font:800 10.5pt/1.4 Montserrat}
+.rows .dots{margin:0}
+
+/* numerowane punkty (jak zasady w rozpiskach) */
+.nums{list-style:none;counter-reset:n;display:grid;gap:3.4mm;margin-top:4mm}
+.nums li{counter-increment:n;position:relative;padding-left:11mm}
+.nums li::before{content:counter(n);position:absolute;left:0;top:-.2mm;width:6.6mm;height:6.6mm;border-radius:50%;background:var(--blue-deep);color:#fff;display:grid;place-items:center;font:700 9pt/1 Montserrat}
+.nums--2{grid-template-columns:1fr 1fr;gap:3.4mm 9mm}
+
+/* nagłówek ścieżki z numerem */
+.path{display:flex;align-items:center;gap:3.5mm;font:800 13pt/1.2 Montserrat;margin:8mm 0 3mm}
+.path i{flex:none;display:grid;place-items:center;width:8mm;height:8mm;border-radius:50%;background:var(--orange);color:#fff;font:800 10pt/1 Montserrat;font-style:normal}
+.h-num{display:flex;align-items:center;gap:5mm}
+.h-num i{flex:none;display:grid;place-items:center;width:13mm;height:13mm;border-radius:50%;background:var(--orange);color:#fff;font:900 17pt/1 Montserrat;font-style:normal;letter-spacing:0}
+
+/* liczby z badania */
+.study{display:grid;grid-template-columns:62mm 1fr;gap:9mm;align-items:start;margin-top:6mm}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:1.5mm}
+.grid100 span{aspect-ratio:1;border-radius:50%;background:var(--blue-deep)}
+.grid100 span.ok{background:none;box-shadow:inset 0 0 0 1.4px var(--orange)}
+.legend{display:flex;gap:6mm;margin-top:3mm;font-size:8.5pt;color:var(--slate)}
+.legend i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:50%;background:var(--blue-deep);margin-right:1.6mm;vertical-align:-.2mm}
+.legend i.ok{background:none;box-shadow:inset 0 0 0 1.2px var(--orange)}
+.big{font:900 40pt/.95 Montserrat;letter-spacing:-.03em;color:var(--ink)}
+.big+p{margin-top:2.5mm;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:8mm}
+.stats>div{padding-top:3mm;border-top:1.5px solid var(--ink)}
+.stats b{display:block;font:900 22pt/1 Montserrat;letter-spacing:-.02em;color:var(--blue-deep);margin-bottom:2mm}
+.stats p{font-size:9.5pt;line-height:1.45}
+.who{display:grid;grid-template-columns:42mm 1fr;gap:6mm;padding:3.6mm 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* za i przeciw */
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:2mm}
+.pc h3{font:900 12pt/1.2 Montserrat;text-transform:uppercase;letter-spacing:-.005em;padding-bottom:3mm;border-bottom:1.5px solid var(--ink)}
+.pc h4{font:700 9pt/1 Montserrat;color:var(--slate);margin:4mm 0 2mm}
+.pc ul{list-style:none;display:grid;gap:2mm}
+.pc li{position:relative;padding-left:6mm;font-size:9.8pt;line-height:1.48}
+.pc li::before{position:absolute;left:0;top:-.1mm;font:900 11pt/1.3 Montserrat}
+.pc .plus li::before{content:"+";color:var(--blue-deep)}
+.pc .minus li::before{content:"–";color:var(--orange-deep)}
+
+/* bibliografia */
+.refs{margin-top:auto;padding-top:5mm;border-top:1px solid var(--line)}
+.refs h3{font:800 9pt/1 Montserrat;margin-bottom:2.4mm}
+.refs ol{list-style:none;display:grid;gap:1.4mm}
+.refs--2 ol{grid-template-columns:1fr 1fr;gap:1.4mm 7mm}
+.refs li{font-size:7.2pt;line-height:1.42;color:var(--slate);overflow-wrap:anywhere}
+.refs p{font-size:7.8pt;line-height:1.45;color:var(--slate);margin-top:2mm}
+.refs p:first-of-type{margin-top:3mm}
+
+/* okładka pacjenta: wycięta postać, światło z góry */
+.pcover{color:#fff;background:radial-gradient(120mm 110mm at 72% 52%,rgba(14,111,184,.32),rgba(14,111,184,0) 70%),var(--ink);padding:15mm 16mm 14mm}
+.pcover>*{position:relative;z-index:1}
+.pcover__kuba{position:absolute!important;z-index:0!important;right:-8mm;bottom:0;width:122mm}
+.pcover__kuba img{display:block;width:100%}
+.pcover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120mm;background:linear-gradient(to top,rgba(11,15,20,.98) 0%,rgba(11,15,20,.88) 34%,rgba(11,15,20,0) 100%);z-index:0}
+.pcover__body{margin-top:22mm}
+.pcover .cover__title{font-size:44pt;line-height:.96}
+.pcover .cover__title b{font-size:1.32em}
+.pcover .cover__sub{max-width:118mm;font-size:13.5pt}
+.pcover__intro{margin-top:auto;max-width:112mm;font-size:11pt;line-height:1.6;color:var(--chalk)}
+
+/* poprawki gęstości (strona 4 i 6) */
+.pt p.big{font:900 34pt/.95 Montserrat;letter-spacing:-.03em;color:var(--ink)}
+.pt p.big+p{margin-top:2.5mm;font-weight:600}
+.study{grid-template-columns:44mm 1fr;gap:8mm;margin-top:5mm}
+.grid100{gap:1.2mm}
+.legend{flex-direction:column;gap:1mm}
+.stats{margin-top:6mm}
+.stats b{font-size:19pt}
+.who{margin-top:5mm;padding:3mm 0}
+.who h4{font:800 10.5pt/1.4 Montserrat}
+.pt .box{margin-top:6mm;padding:6mm 7mm}
+.refs--2 ol{grid-template-columns:1fr 1fr}
+.pc h4{margin:3mm 0 1.6mm}
+.pc ul{gap:1.4mm}
+.pc li{font-size:9.4pt;line-height:1.42}
+.pt .bar{margin-bottom:10mm}
+.pt .h{margin-bottom:5.5mm}
+.pt .intro{font-size:11.2pt;margin-bottom:6mm}
+.refs{padding-top:4mm}
+.refs li{font-size:6.9pt;line-height:1.38}
+.who{grid-template-columns:30mm 1fr}
+.study{grid-template-columns:38mm 1fr}
+.pc li{font-size:9pt;line-height:1.38}
+.pc h3{padding-bottom:2.4mm}
+.pt .nums--2 li{font-size:9.8pt;line-height:1.45}
+.refs li{font-size:6.6pt}
+.study{grid-template-columns:46mm 1fr;gap:9mm}
+.grid100{grid-template-columns:repeat(10,3.4mm);gap:1.1mm}
+.grid100 span{width:3.4mm;height:3.4mm}
+.legend{flex-direction:row;gap:4mm;font-size:7.8pt;white-space:nowrap}
+.pt .box p,.pt .box li{font-size:10pt;line-height:1.5}
+.box__h{font-size:13pt;margin-bottom:2.4mm}
+.stats{margin-top:5mm}
+.pt .foot{padding-top:3mm}
+.pt .foot .small{font-size:8.5pt}
+.who{padding:2.6mm 0}
+
+/* strony 4–5 materiału o RCRSP: dużo tekstu na jednej stronie */
+.gesta .h{font-size:25pt;margin-bottom:5mm}
+.gesta .h-num i{width:11mm;height:11mm;font-size:15pt}
+.gesta p,.gesta li{font-size:9.7pt;line-height:1.48}
+.gesta .intro{font-size:10.6pt;margin-bottom:4mm}
+.gesta .prose p+p{margin-top:2.6mm}
+.gesta .sub{margin:5.5mm 0 2.4mm}
+.gesta .two{gap:8mm}
+.gesta .two p{font-size:9.2pt;line-height:1.45}
+.gesta .two h3{font-size:11pt;margin-bottom:1.6mm}
+.gesta .gap{margin-top:4.5mm}
+.gesta .nums{gap:2.4mm;margin-top:2.6mm}
+.gesta .nums--2 li{font-size:9.2pt;line-height:1.42}
+.gesta .box{margin-top:5mm;padding:5mm 6.5mm}
+.gesta .box p,.gesta .box li{font-size:9.3pt;line-height:1.46}
+.gesta .box .dots{margin-top:1.6mm;gap:.8mm}
+.gesta .box__alarm{margin-top:3mm;padding-top:3mm}
+.gesta .foot .small{font-size:8.3pt;line-height:1.45}
+
+/* bibliografia w dwóch szpaltach płynących (bez dziur między wierszami) */
+.refs--2 ol{display:block;columns:2;column-gap:7mm}
+.refs--2 li{break-inside:avoid;margin-bottom:1.4mm}
+
+/* legenda pod kropkami jedna pod drugą, żeby nie wchodziła na tekst obok */
+.legend{flex-direction:column;gap:.8mm;white-space:nowrap}
+.study{margin-top:4mm}
+.stats{margin-top:4mm}
+
+/* okładka pacjenta: jedna skala (krok 1.25 od tekstu 11 pt): 9 / 11 / 14 / 42 pt.
+   Cały tytuł w jednym rozmiarze, wyróżnienie tylko kolorem. */
+.pcover__body{margin-top:26mm}
+.pcover .cover__kicker{font:600 11pt/1.3 Montserrat;color:var(--orange);letter-spacing:.01em;margin-bottom:6mm}
+.pcover .cover__title{font:900 42pt/1.02 Montserrat;letter-spacing:-.025em}
+.pcover .cover__title b{display:inline;margin:0;font-size:1em;color:var(--orange)}
+.pcover .cover__sub{margin-top:7mm;max-width:120mm;font:500 14pt/1.42 Montserrat;color:var(--chalk)}
+.pcover__intro{max-width:112mm;font-size:11pt;line-height:1.6}
+.pcover .cover__by{margin-top:9mm;padding-top:4.5mm;font:500 9pt/1.5 Montserrat}
+.pcover .cover__title{line-height:1.1}
+.pcover__intro{max-width:104mm}
+
+/* okładka „badania”: wstęp w czterech krótkich blokach */
+.pcover__intro--bloki p{margin:0}
+.pcover__intro--bloki p+p{margin-top:3.6mm}
+.pcover__intro--bloki .lead{font-weight:700;font-size:12.5pt;line-height:1.5;color:#fff}
+.pcover__intro--bloki .wez{margin-top:5mm;padding-top:4mm;border-top:1px solid var(--orange);color:var(--orange);font-weight:600}
+
+/* znak ≈ (nie ma go w okrojonych plikach webowych) */
+@font-face{font-family:Montserrat;src:url(assets/Montserrat-Black.otf);font-weight:100 900;unicode-range:U+2248}
+
+/* str. 4 „badania”: odstęp między ramką a stopką */
+.str4 .bar{margin-bottom:8mm}
+.str4 .h{margin-bottom:4.5mm}
+.str4 .box{margin-top:4mm;padding:5mm 7mm;margin-bottom:3.5mm}
+
+/* str. 6 „badania”: oddech między pytaniami a bibliografią */
+.str6 .bar{margin-bottom:8mm}
+.str6 .h{margin-bottom:4mm}
+.str6 .intro{margin-bottom:4mm}
+.str6 .sub{margin-top:4.5mm!important}
+.str6 .nums{gap:2mm;margin-top:2.6mm}
+.str6 .refs{margin-top:auto;padding-top:3mm}
+.str6 .nums{margin-bottom:4mm}
+
+/* „możliwości”: str. 3 i 6 po dłuższych tekstach */
+.r3 .bar{margin-bottom:8mm}
+.r3 .h{font-size:26pt;margin-bottom:4mm}
+.r3 p,.r3 li{font-size:10.2pt;line-height:1.5}
+.r3 .intro{font-size:11pt;margin-bottom:3.5mm}
+.r3 .measure{max-width:none}
+.r3 .nums{gap:2mm 9mm;margin-top:0}
+.r3 .path{font-size:11.5pt;margin:5mm 0 2mm}
+.r3 .path i{width:6.6mm;height:6.6mm;font-size:9pt}
+.r3 .prose p+p{margin-top:2.2mm}
+
+.r6 .bar{margin-bottom:8mm}
+.r6 .h{font-size:26pt;margin-bottom:4mm}
+.r6 p,.r6 li{font-size:9.4pt;line-height:1.46}
+.r6 .measure{max-width:none}
+.r6 .prose p+p{margin-top:2.4mm}
+.r6 .sub{margin:4.5mm 0 0;font-size:11.5pt}
+.r6 .nums{margin-top:2.6mm}
+.r6 .nums--3{grid-template-columns:1fr 1fr 1fr;gap:2mm 6mm}
+.r6 .nums--3 li{font-size:8.8pt;line-height:1.4;padding-left:9mm}
+.r6 .gap{margin-top:3.5mm;font-size:8.8pt!important}
+.r6 .refs{padding-top:3mm}
+.r6 .refs h3{margin-bottom:1.6mm}
+.r6 .refs li{font-size:6.3pt;line-height:1.32;margin-bottom:1mm}
+.r6 .refs p{font-size:7pt;margin-top:1.2mm}
+.r6 .refs p:first-of-type{margin-top:2mm}
+
+/* „możliwości” str. 4: nagłówek w dwóch liniach i odstęp nad stopką */
+.r4 .bar{margin-bottom:8mm}
+.r4 .h{font-size:22pt}
+.r4 .box{margin-top:4mm}
+.r4 .sub{margin-top:4.5mm!important}
+.r4 .foot{margin-top:auto;padding-top:2.6mm}
+.r4 .foot{border-top:1px solid var(--line)}
+.r4>p.measure{margin-bottom:3.5mm}
+.r6 .bar{margin-bottom:6mm}
+.r6 .gap{margin-bottom:3mm}
+.refs a{color:inherit;text-decoration:none}

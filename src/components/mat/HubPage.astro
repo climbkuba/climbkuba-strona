@@ -1,0 +1,80 @@
+---
+// Hub tematyczny katalogu Materiały (Bark, Palce i dłoń, Trening, Wspinanie i zdrowie).
+import Base from '../../layouts/Base.astro';
+import Arrow from '../Arrow.astro';
+import MatCard from './MatCard.astro';
+import PathSteps from './PathSteps.astro';
+import MatEnd from './MatEnd.astro';
+import MatBack from './MatBack.astro';
+import { bySlug, hubs, hubOf, mat, paths, plMat, thumbOf, type HubId } from '../../content/materialy';
+import { article, breadcrumbs } from '../../content/schema';
+import '../../styles/materialy.css';
+
+interface Props { id: string }
+const h = hubOf(Astro.props.id as HubId);
+const items = h.items.map(bySlug);
+const path = paths.find((p) => p.id === h.path);
+const others = hubs.filter((x) => x.id !== h.id);
+const jsonld = [
+  article({ type: 'CollectionPage', url: `/materialy/${h.id}/`, headline: h.name, description: h.description, image: `${thumbOf(items[0])}-960.webp`, date: mat.ui.date }),
+  breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: mat.ui.crumb, url: '/materialy/' }, { name: h.name, url: `/materialy/${h.id}/` }]),
+];
+---
+<Base title={h.title} description={h.description} current="mat" contact="compact" ogImage={`${thumbOf(items[0])}-960.webp`} jsonld={jsonld}>
+  <section class="mhero mhero--sub" data-hero>
+    <div class="wrap">
+      <div class="mnav" data-h-fade>
+        <MatBack href="/materialy/#tematy" />
+        <nav class="crumbs" aria-label="Ścieżka nawigacji"><a href="/materialy/">{mat.ui.crumb}</a></nav>
+      </div>
+      <h1 class="display" data-h-split>{h.name}</h1>
+      <i class="rule" data-h-rule></i>
+      <p class="lead measure" data-h-fade>{h.intro}</p>
+      <p class="mhero__count" data-h-fade>{items.length} {plMat(items.length)}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="cat__grid" data-list>
+        {items.map((m, i) => <MatCard m={m} named eager={i < 2} />)}
+      </div>
+    </div>
+  </section>
+
+  {path && <section class="section section--tight" id="sciezka">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-reveal>{mat.paths.label}</span>
+        <h2 class="h2" data-split>{path.name}</h2>
+        <i class="rule" data-reveal="line"></i>
+      </div>
+      <div class="paths paths--single mt-l" data-reveal>
+        <div class="paths__panel"><PathSteps p={path} /></div>
+      </div>
+    </div>
+  </section>}
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>{mat.ui.hubsLabel}</span>
+      <div class="hubs hubs--row mt-m" data-list>
+        {others.map((o) => (
+          <a class={`hub hub--${o.id} glow`} href={`/materialy/${o.id}/`}>
+            <span class="hub__thumbs" aria-hidden="true">
+              {o.items.slice(0, 3).map((s) => <img src={`${thumbOf(bySlug(s))}-480.webp`} width="480" height="270" alt="" loading="lazy" decoding="async" />)}
+            </span>
+            <span class="hub__name">{o.name}</span>
+            <span class="hub__meta">{o.items.length} {plMat(o.items.length)}</span>
+            <span class="hub__go" aria-hidden="true"><Arrow /></span>
+          </a>
+        ))}
+      </div>
+      <p class="mt-l"><a class="btn btn--ghost" href="/materialy/#katalog">{mat.ui.allMaterials} <Arrow /></a></p>
+      <div class="mt-xl"><MatEnd collab={h.collab} /></div>
+    </div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/materialy.ts';
+</script>

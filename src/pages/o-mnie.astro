@@ -1,0 +1,100 @@
+---
+// Strona /o-mnie: oś czasu z etapami drogi właściciela. Teksty: src/content/o-mnie.ts (bez zmian względem tekstu właściciela).
+// Linia osi rysuje się przy przewijaniu, krótkie filmy grają tylko, gdy są widoczne (skrypt: src/scripts/motion.ts).
+// Przy „ogranicz ruch” nie ma animacji, a filmy zostają jako zdjęcia.
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Arrow from '../components/Arrow.astro';
+import Check from '../components/Check.astro';
+import Certs from '../components/Certs.astro';
+import { about as a, type Media } from '../content/o-mnie';
+import { person, breadcrumbs, PERSON_ID } from '../content/schema';
+import '../styles/o-mnie.css';
+
+const no = (i: number) => String(i + 1).padStart(2, '0');
+const all = [...a.stages.map((s) => ({ id: s.id, title: s.title })), { id: a.now.id, title: a.now.title }];
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': 'https://climbkuba.pl/o-mnie/#strona', url: 'https://climbkuba.pl/o-mnie/', name: a.h1, description: a.description, inLanguage: 'pl-PL', mainEntity: { ...person, '@id': PERSON_ID, image: 'https://climbkuba.pl/img/portret-cale-1080.webp' } },
+  breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: a.h1, url: '/o-mnie/' }]),
+];
+const sizes = (m: Media[]) => (m.length > 1 ? '(min-width: 900px) 22vw, 45vw' : '(min-width: 900px) 34vw, 86vw');
+---
+<Base title={a.title} description={a.description} current="about" jsonld={jsonld}>
+  <section class="ahero" data-hero>
+    <div class="wrap ahero__grid">
+      <div class="ahero__text">
+        <h1 class="display ahero__h1" data-h-split>{a.h1}</h1>
+        <i class="rule" data-h-rule></i>
+        <p class="ahero__intro" data-h-fade>{a.intro}</p>
+        <nav class="amap" aria-label="Etapy" data-h-fade>
+          <ol>
+            {all.map((s, i) => <li><a href={`#${s.id}`}><b>{no(i)}</b><span>{s.title}</span></a></li>)}
+          </ol>
+        </nav>
+      </div>
+      <div class="ahero__photo frame" data-h-img>
+        <Pic name="portret-cale" alt="Jakub Urbańczyk" eager sizes="(min-width: 900px) 34vw, 92vw" style="object-position:50% 18%" />
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tl" data-tl>
+      <span class="tl__track" aria-hidden="true"><i class="tl__fill"></i></span>
+
+      {a.stages.map((s, i) => (
+        <section class="stage" id={s.id} data-stage aria-labelledby={`${s.id}-h`}>
+          <span class="stage__dot" aria-hidden="true"></span>
+          <header class="stage__head">
+            <p class="stage__no"><b>{no(i)}</b>{s.year && <span>{s.year}</span>}</p>
+            <h2 class="h1" id={`${s.id}-h`} data-split>{s.title}</h2>
+          </header>
+          <div class:list={['stage__media', s.media.length > 1 && 'stage__media--2']}>
+            {s.media.map((m) => (
+              <figure class="shot" data-reveal="clip">
+                {m.t === 'video' ? (
+                  <video data-loop data-src={`/video/o-mnie/${m.file}.mp4`} poster={`/video/o-mnie/${m.file}.webp`} muted loop playsinline preload="none" width={m.w} height={m.h} aria-label={m.alt} disablepictureinpicture></video>
+                ) : (
+                  <picture>
+                    <source type="image/avif" srcset={`/img/o-mnie/${m.file}-640.avif 640w, /img/o-mnie/${m.file}-1080.avif 1080w`} sizes={sizes(s.media)} />
+                    <img src={`/img/o-mnie/${m.file}-1080.webp`} srcset={`/img/o-mnie/${m.file}-640.webp 640w, /img/o-mnie/${m.file}-1080.webp 1080w`} sizes={sizes(s.media)} width={m.w} height={m.h} alt={m.alt} loading="lazy" decoding="async" />
+                  </picture>
+                )}
+                {m.cap && <figcaption>{m.cap}</figcaption>}
+              </figure>
+            ))}
+          </div>
+          <div class="stage__body">
+            {s.parts.map((p) => (typeof p === 'string'
+              ? <p data-reveal>{p}</p>
+              : <ul class="stage__list" data-list>{p.list.map((it) => <li>{it}</li>)}</ul>))}
+          </div>
+        </section>
+      ))}
+
+      <section class="stage stage--now" id={a.now.id} data-stage aria-labelledby={`${a.now.id}-h`}>
+        <span class="stage__dot" aria-hidden="true"></span>
+        <header class="stage__head">
+          <p class="stage__no"><b>{no(a.stages.length)}</b></p>
+          <h2 class="h1" id={`${a.now.id}-h`} data-split>{a.now.title}</h2>
+        </header>
+        <div class="stage__now">
+          <div class="flow" style="--flow:22px">
+            <p class="lead" data-reveal>{a.now.lead}</p>
+            <ul class="checks" data-list>{a.now.items.map((it) => <li><Check /><span>{it}</span></li>)}</ul>
+          </div>
+          <Certs />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="section section--tight aend">
+    <div class="wrap">
+      <p class="statement" data-scrub>{a.end.text}</p>
+      <div class="btns mt-l" data-reveal>
+        {a.end.buttons.map((b) => <a class:list={['btn', b.href !== '#kontakt' && 'btn--ghost']} href={b.href}>{b.label} <Arrow /></a>)}
+      </div>
+    </div>
+  </section>
+</Base>

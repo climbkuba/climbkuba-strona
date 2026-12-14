@@ -1,0 +1,180 @@
+---
+// Strona główna katalogu Materiały: ścieżki "Zacznij tutaj", tematy (huby) i wyszukiwarka z filtrami.
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import Icon from '../../components/Icon.astro';
+import MatCard from '../../components/mat/MatCard.astro';
+import PathSteps from '../../components/mat/PathSteps.astro';
+import MatEnd from '../../components/mat/MatEnd.astro';
+import { hubs, paths, mat, playlists, bySlug, plMat, thumbOf, kinds, audiences, usedKinds, usedAud } from '../../content/materialy';
+import { article, breadcrumbs } from '../../content/schema';
+import '../../styles/materialy.css';
+
+const ordered = hubs.flatMap((h) => h.items.map(bySlug));
+const total = ordered.length + 1; // + baza ćwiczeń
+const stack = mat.home.cover.map(bySlug);
+const jsonld = [
+  article({ type: 'CollectionPage', url: '/materialy/', headline: mat.home.h1, description: mat.home.description, date: mat.ui.date }),
+  breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: mat.ui.crumb, url: '/materialy/' }]),
+];
+---
+<Base title={mat.home.title} description={mat.home.description} current="mat" contact="compact" ogImage="/img/yt/CqghscFQmYc-960.webp" jsonld={jsonld}>
+  <section class="mhero" data-hero>
+    <div class="wrap mhero__grid">
+      <div class="mhero__text">
+        <h1 class="display" data-h-split>{mat.home.h1}</h1>
+        <i class="rule" data-h-rule></i>
+        <p class="lead" data-h-fade>{mat.home.intro[0]}</p>
+        <nav class="jumps" aria-label={mat.ui.hubsLabel} data-h-fade>
+          {hubs.map((h) => <a class="jump" href={`/materialy/${h.id}/`}>{h.name}</a>)}
+          <a class="jump" href="/materialy/baza-cwiczen/">{mat.ui.baza}</a>
+        </nav>
+      </div>
+      <div class="mhero__stack" aria-hidden="true">
+        {stack.map((m, i) => (
+          <span class={`mhero__shot mhero__shot--${i + 1}`} data-h-img>
+            <img src={`${thumbOf(m)}-960.webp`} width="960" height="540" alt="" loading="eager" decoding="async" />
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- dwa akapity, które były w hero: teraz pod nim -->
+  <section class="section section--tight" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="mhero__more">
+        <p>{mat.home.intro[1]}</p>
+        <p>{mat.home.intro[2]}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ŚCIEŻKI "ZACZNIJ TUTAJ" -->
+  <section class="section section--tight" id="sciezki">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-reveal>{mat.paths.label}</span>
+        <h2 class="h1" data-split>{mat.paths.h}</h2>
+        <i class="rule" data-reveal="line"></i>
+      </div>
+      <p class="lead measure mt-m" data-reveal>{mat.paths.p}</p>
+      <div class="paths mt-l" data-paths data-reveal>
+        <div class="paths__tabs" role="tablist" aria-label={mat.paths.label}>
+          {paths.map((p, i) => (
+            <button class="paths__tab" type="button" role="tab" id={`pathtab-${p.id}`} aria-controls={`path-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-path-tab={p.id}>
+              <span class="paths__n">0{i + 1}</span>
+              <span class="paths__name">{p.name}</span>
+              <span class="paths__prog" data-path-mini={p.id}><b>0</b>/{p.steps.length}</span>
+            </button>
+          ))}
+        </div>
+        {paths.map((p, i) => (
+          <div class="paths__panel" role="tabpanel" id={`path-${p.id}`} aria-labelledby={`pathtab-${p.id}`} hidden={i !== 0}>
+            <PathSteps p={p} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMATY (HUBY) -->
+  <section class="section section--tight" id="tematy">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow" data-reveal>{mat.ui.hubsLabel}</span>
+      </div>
+      <div class="hubs mt-m" data-list>
+        {hubs.map((h) => (
+          <a class={`hub hub--${h.id} glow`} href={`/materialy/${h.id}/`}>
+            <span class="hub__thumbs" aria-hidden="true">
+              {h.items.slice(0, 3).map((s) => <img src={`${thumbOf(bySlug(s))}-480.webp`} width="480" height="270" alt="" loading="lazy" decoding="async" />)}
+            </span>
+            <span class="hub__name">{h.name}</span>
+            <span class="hub__meta">{h.items.length} {plMat(h.items.length)}</span>
+            <span class="hub__go" aria-hidden="true"><Arrow /></span>
+          </a>
+        ))}
+        <a class="hub hub--baza glow" href="/materialy/baza-cwiczen/">
+          <span class="hub__thumbs" aria-hidden="true">
+            {playlists.slice(0, 3).map((p) => <img src={`/img/yt/${p.thumb}-480.webp`} width="480" height="270" alt="" loading="lazy" decoding="async" />)}
+          </span>
+          <span class="hub__name">{mat.ui.baza}</span>
+          <span class="hub__meta">{playlists.length} playlist</span>
+          <span class="hub__go" aria-hidden="true"><Arrow /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KATALOG: WYSZUKIWARKA + FILTRY -->
+  <section class="section" id="katalog">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h1" data-split>{mat.ui.catalog}</h2>
+        <i class="rule" data-reveal="line"></i>
+      </div>
+      <div class="cat mt-l" data-catalog>
+        <div class="cat__bar">
+          <label class="cat__search">
+            <Icon name="search" />
+            <span class="sr">{mat.ui.search}</span>
+            <input type="search" name="q" placeholder={mat.ui.searchPh} autocomplete="off" spellcheck="false" enterkeyhint="search" data-cat-q />
+          </label>
+          <div class="cat__filters">
+            <div class="fgroup" role="group" aria-label={mat.ui.fTopic}>
+              <span class="fgroup__l">{mat.ui.fTopic}</span>
+              <div class="fgroup__chips">
+                <button type="button" class="fchip" data-f="hub" data-v="" aria-pressed="true">{mat.ui.all}</button>
+                {hubs.map((h) => <button type="button" class="fchip" data-f="hub" data-v={h.id} aria-pressed="false">{h.name}</button>)}
+              </div>
+            </div>
+            <div class="fgroup" role="group" aria-label={mat.ui.fKind}>
+              <span class="fgroup__l">{mat.ui.fKind}</span>
+              <div class="fgroup__chips">
+                <button type="button" class="fchip" data-f="kind" data-v="" aria-pressed="true">{mat.ui.all}</button>
+                {usedKinds.map((k) => <button type="button" class="fchip" data-f="kind" data-v={k} aria-pressed="false">{kinds[k].label}</button>)}
+                <button type="button" class="fchip" data-f="kind" data-v="baza" aria-pressed="false">{mat.ui.baza}</button>
+              </div>
+            </div>
+            <div class="fgroup" role="group" aria-label={mat.ui.fAud}>
+              <span class="fgroup__l">{mat.ui.fAud}</span>
+              <div class="fgroup__chips">
+                <button type="button" class="fchip" data-f="aud" data-v="" aria-pressed="true">{mat.ui.all}</button>
+                {usedAud.map((k) => <button type="button" class="fchip" data-f="aud" data-v={k} aria-pressed="false">{audiences[k]}</button>)}
+              </div>
+            </div>
+          </div>
+          <p class="cat__count" aria-live="polite">
+            <span><b data-cat-n>{total}</b> <span data-cat-word>{plMat(total)}</span></span>
+            <span class="cat__tag" data-cat-tag hidden></span>
+            <button type="button" class="cat__clear" data-cat-clear hidden><Icon name="x" />{mat.ui.clear}</button>
+          </p>
+        </div>
+        <div class="cat__grid" data-cat-grid>
+          {ordered.map((m, i) => <MatCard m={m} named eager={i < 3} />)}
+          <a class="mcard glow" href="/materialy/baza-cwiczen/" data-card data-slug="baza-cwiczen" data-hub="trening" data-kind="baza" data-aud="trening start" data-tags="baza ćwiczeń|trening siłowy|mobility" data-search={`${mat.ui.baza} ${mat.baza.text} ${playlists.map((p) => p.name + ' ' + p.yt).join(' ')}`}>
+            <span class="mcard__thumb">
+              <img src={`/img/yt/${playlists[3].thumb}-480.webp`} srcset={`/img/yt/${playlists[3].thumb}-480.webp 480w, /img/yt/${playlists[3].thumb}-960.webp 960w`} sizes="(min-width: 1000px) 380px, 92vw" width="480" height="270" alt="Miniatura playlisty z bazy ćwiczeń" loading="lazy" decoding="async" />
+              <span class="mcard__play" aria-hidden="true"><Icon name="play" /></span>
+            </span>
+            <span class="mcard__body">
+              <span class="chip chip--baza">{mat.ui.baza}</span>
+              <span class="mcard__title">{mat.baza.h1}</span>
+              <span class="mcard__desc">{mat.baza.description}</span>
+              <span class="mcard__meta"><span>{playlists.length} playlist</span></span>
+            </span>
+          </a>
+        </div>
+        <p class="cat__empty" data-cat-empty hidden>{mat.ui.empty} <button type="button" class="cat__clear" data-cat-clear><Icon name="x" />{mat.ui.clear}</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap"><MatEnd /></div>
+  </section>
+</Base>
+<script>
+  import '../../scripts/materialy.ts';
+</script>

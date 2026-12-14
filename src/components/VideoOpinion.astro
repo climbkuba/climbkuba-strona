@@ -1,0 +1,19 @@
+---
+// Opinia wideo (pionowa, z wypalonymi napisami). Film nie pobiera się, dopóki ktoś nie kliknie miniatury
+// (preload="none"). Bez JavaScriptu zostają zwykłe przyciski odtwarzacza przeglądarki.
+import { videoOpinionUi, type VideoOpinionItem } from '../content/opinie-wideo';
+interface Props { v: VideoOpinionItem }
+const { v } = Astro.props;
+---
+<figure class="vopw">
+<div class="vop" data-vop>
+  <video preload="none" playsinline controls poster={`/video/opinie/${v.file}.webp`} width={v.w} height={v.h} aria-label={`${videoOpinionUi.label} (${v.time})`}>
+    <source src={`/video/opinie/${v.file}.mp4`} type="video/mp4" />
+  </video>
+  <button class="vop__play" type="button" aria-label={`${videoOpinionUi.play} (${v.time})`}>
+    <span class="vop__ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
+    <span class="vop__meta">{videoOpinionUi.label} · {v.time}</span>
+  </button>
+</div>
+{v.name && <figcaption class="msg__name">{v.name}</figcaption>}
+</figure>

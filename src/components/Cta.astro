@@ -1,0 +1,16 @@
+---
+// Przycisk "Rozpocznij współpracę" + linijka o bezpiecznym starcie (zawsze razem, przewija do formularza).
+import Arrow from './Arrow.astro';
+import { trening as t } from '../content/site';
+---
+<div class="cta">
+  <div class="btns">
+    <a class="btn" href="#start">{t.hero.cta} <Arrow /></a>
+    <slot />
+  </div>
+  <p class="safe">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 9.6C8 19.3 5 15.6 5 11V6l7-3z"/><path d="M9 11.8l2.2 2.2 3.8-4.2"/></svg>
+    <span data-v="stat">{t.hero.safeStat}</span>
+    <span data-v="online">{t.hero.safeOnline}</span>
+  </p>
+</div>
