@@ -42,30 +42,23 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
   title="ClimbKuba – Fizjoterapia barku i trening dla wspinaczy | Jakub Urbańczyk"
   description={fizjo.footer.line}
   current="home"
+  cta={{ href: '#menu', label: 'Zacznijmy' }}
 >
   <!-- 1. HERO -->
-  <section class="lh" id="start" data-lh>
-    <i class="lh__lamp" aria-hidden="true"></i>
-    <div class="lh__stage">
-      <i class="lh__beam" aria-hidden="true"></i>
-      <div class="lh__word" translate="no">
-        <div class="lh__lock" data-fit>
-          <span class="lh__top">mgr fizjoterapii Jakub Urbańczyk</span>
-          <span class="lh__mark" aria-hidden="true">CLIMB<b>KUBA</b></span>
-          <span class="lh__bot">Katowice / online</span>
-        </div>
-      </div>
-      <figure class="lh__person">
-        <img src="/img/hero/kuba.webp" width="1200" height="2000" alt="Jakub Urbańczyk, fizjoterapeuta i trener" fetchpriority="high" decoding="async" />
-        <i class="lh__key" aria-hidden="true"></i><i class="lh__sink" aria-hidden="true"></i>
-      </figure>
-    </div>
-    <div class="lh__foot">
-      <h1 class="lh__corners">
-        <span class="lh__c lh__c--l"><span>Fizjoterapia</span> <span>barku i urazów</span> <span>wspinaczkowych</span></span>
-        <span class="lh__c lh__c--r"><span>Przygotowanie</span> <span>motoryczne</span> <span>i trening</span> <span>dla wspinaczy</span></span>
+  <section class="hh" id="start" data-hh>
+    <i class="hh__light" aria-hidden="true"></i>
+    <figure class="hh__person"><img src="/img/hero/kuba.webp" width="1200" height="2000" alt="Jakub Urbańczyk, fizjoterapeuta i trener przygotowania motorycznego" fetchpriority="high" decoding="async" /></figure>
+    <i class="hh__shade" aria-hidden="true"></i>
+    <div class="hh__ui">
+      <h1 class="hh__h">
+        <span class="hh__g hh__g--l"><b><span>Fizjoterapia</span> <span>barku</span></b> <span class="hh__sub">i urazów wspinaczkowych</span></span>
+        <span class="hh__g hh__g--r"><b><span>Przygotowanie</span> <span>motoryczne</span></b> <span class="hh__sub">i trening dla wspinaczy</span></span>
       </h1>
-      <a class="btn lh__go" href="#menu">Zacznijmy <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
+      <div class="hh__bar">
+        <span class="hh__loc"><Icon name="pin" />Katowice / online</span>
+        <a class="btn hh__go" href="#menu">Zacznijmy <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
+        <span class="hh__lab">mgr fizjoterapii <b>Jakub Urbańczyk</b></span>
+      </div>
     </div>
   </section>
 
@@ -161,80 +154,67 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
 </Base>
 
 <style>
-  /* ——— Hero: Night Studio, napis CLIMBKUBA, wycięta postać ——— */
-  .lh{position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:#0B0F14;min-height:100svh}
-  .lh__lamp{position:absolute;inset:0;z-index:0;pointer-events:none;
-    background:radial-gradient(60% 42% at 84% 10%,rgba(5,162,225,.42),transparent 70%),
-               radial-gradient(34% 46% at 50% 44%,rgba(5,162,225,.16),transparent 72%)}
-  .lh::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(to bottom,transparent 60%,rgba(7,9,12,.7) 100%)}
-  .lh__stage{position:relative;z-index:1;flex:1;min-height:440px;overflow:hidden}
-  .lh__word{position:absolute;z-index:1;left:0;right:0;top:calc(var(--nav-h) + 26px);display:flex;flex-direction:column;align-items:center;font-weight:900;text-transform:uppercase;line-height:.8;letter-spacing:-.045em;color:var(--text);user-select:none}
-  /* jeden napis z trzech warstw, jak w składzie plakatu: linia nad CLIMB, ogromne CLIMBKUBA, linia pod KUBA */
-  .lh__lock{display:grid;width:max-content;font-size:17vw}
-  .lh__mark{display:block;white-space:nowrap;font-size:1em}
-  .lh__top,.lh__bot{display:block;white-space:nowrap;font-weight:300;font-size:.25em;line-height:.9;letter-spacing:-.04em;text-transform:none;color:var(--text);user-select:text}
-  .lh__top{justify-self:start;margin:0 0 .06em .14em}
-  .lh__bot{justify-self:end;margin:.1em .08em 0 0}
-  .lh__word b{font-weight:900;color:var(--orange-500)}
-  /* światło studyjne: stożek z góry na tło za postacią */
-  .lh__beam{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(24% 58% at 50% 0%,rgba(205,228,245,.07),transparent 80%)}
-  .lh__person{position:absolute;z-index:2;left:50%;bottom:-8%;height:84%;aspect-ratio:1200/2000;margin:0;transform:translateX(-50%);
-    
-    -webkit-mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.6) 76%,transparent 94%);mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.6) 76%,transparent 94%)}
-  .lh__person img{display:block;width:100%;height:100%}
-  .lh__person i{position:absolute;inset:0;-webkit-mask:url(/img/hero/kuba.webp) center/100% 100% no-repeat;mask:url(/img/hero/kuba.webp) center/100% 100% no-repeat}
-  /* key light z góry: jasna głowa i barki, boki postaci schodzą w cień */
-  .lh__key{background:radial-gradient(70% 34% at 50% 0%,rgba(255,250,242,.75),rgba(255,250,242,.18) 55%,transparent 80%);mix-blend-mode:soft-light}
-  .lh__sink{background:linear-gradient(to bottom,transparent 48%,rgba(8,10,14,.45) 70%,rgba(8,10,14,.95) 88%)}
-  .lh__stage::after{content:"";position:absolute;inset:auto 0 0;height:34%;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(8,10,14,0),rgba(8,10,14,.97))}
+  /* ——— Hero: postać na środku, dwie specjalizacje symetrycznie po bokach, przycisk pod postacią ———
+     Typografia: w każdej grupie gruby głos (800) i lekki (300) w stałej proporcji, ta sama skala po obu stronach;
+     krawędzie treści = krawędzie paska nawigacji (logo nad lewym napisem, przycisk nad prawym). */
+  .hh{position:relative;isolation:isolate;overflow:hidden;background:#0B0F14;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gutter) 28px}
+  .hh__light{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+    radial-gradient(42% 46% at 50% 34%,rgba(5,162,225,.34),transparent 70%),
+    radial-gradient(60% 40% at 88% 6%,rgba(5,162,225,.30),transparent 70%),
+    radial-gradient(55% 50% at 4% 104%,rgba(238,114,43,.18),transparent 70%)}
+  .hh__person{position:absolute;z-index:-1;left:50%;top:calc(var(--nav-h) + 8px);height:74svh;aspect-ratio:1200/2000;margin:0;transform:translateX(-50%)}
+  .hh__person img{display:block;width:100%;height:100%}
+  .hh__shade{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(11,15,20,.82) 42%,#0B0F14 78%)}
+  .hh__ui{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px}
+  .hh__h{margin:0;display:grid;gap:22px;text-transform:none}
+  .hh__g{display:grid;gap:.5rem}
+  .hh__g b{display:block;font:800 clamp(2rem,9.4vw,2.5rem)/.98 var(--font);letter-spacing:-.04em;color:var(--text)}
+  .hh__g b > span{display:block}
+  .hh__sub{font:300 clamp(1.2rem,5.4vw,1.45rem)/1.15 var(--font);letter-spacing:-.02em;color:var(--text-2)}
+  .hh__bar{display:grid;gap:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+  :global(.t-home main) .hh__go{order:-1;justify-self:stretch;min-height:62px;font-size:1.125rem;font-weight:700;text-transform:none;letter-spacing:0;margin-bottom:4px}
+  .hh__go .arr{width:20px;height:20px}
+  .hh__loc{display:inline-flex;align-items:center;gap:8px;font:500 1.0625rem/1.3 var(--font);color:var(--text-2)}
+  .hh__loc :global(svg){width:20px;height:20px;color:var(--blue-300);flex:none}
+  .hh__lab{font:500 1.0625rem/1.3 var(--font);color:var(--text-2)}
+  .hh__lab b{font-weight:700;color:var(--text)}
 
-  /* telefon: przycisk na środku pod postacią, pod nim dwa rogi obok siebie */
-  .lh__foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:-76px;padding:0 var(--gutter) 28px;background:linear-gradient(to bottom,transparent,rgba(8,10,14,.97) 76px)}
-  .lh__go{order:-1}
-  .lh__corners{display:flex;flex-direction:column;gap:18px;width:100%;margin:0;font:800 clamp(2rem,8.6vw,2.6rem)/1.02 var(--font);letter-spacing:-.04em;text-transform:none;color:var(--text)}
-  /* pierwsze słowo w kolorze poświaty pod nim: fizjoterapia niebieska (lewa), przygotowanie pomarańczowe (prawa) */
-  .lh__c > span:first-child{color:var(--blue-300)}
-  .lh__c--r > span:first-child{color:var(--orange-500)}
-  .lh__c{position:relative;display:block}
-  .lh__c{text-wrap:balance}
-  .lh__c > span{display:inline}
-  .lh__c--r{text-align:right;align-self:flex-end;max-width:11em}
-  .lh__foot::before,.lh__foot::after{content:"";position:absolute;bottom:0;width:60%;height:140%;z-index:-1;pointer-events:none}
-  .lh__foot::before{left:0;background:radial-gradient(90% 70% at 0% 100%,rgba(5,162,225,.30),transparent 75%)}
-  .lh__foot::after{right:0;background:radial-gradient(90% 70% at 100% 100%,rgba(238,114,43,.24),transparent 75%)}
-
-  @media (min-width:768px){
-    .lh{display:block;height:100svh;min-height:620px;max-height:1100px}
-    .lh__stage{position:absolute;inset:0;min-height:0}
-    .lh__stage::after{display:none}
-    .lh__word{top:calc(var(--nav-h) + 3vh)}
-    .lh__person{height:82%;bottom:-4%}
-    .lh__foot{position:absolute;inset:auto 0 0;display:block;margin:0;padding:0 var(--gutter) 40px;background:none;height:46%}
-    .lh__c--r{align-self:auto}
-    /* jak na Fizjoterapii i Treningu: hasło w lewym dole i w prawym dole, w tej samej wielkości co tam nagłówek hero */
-    .lh__corners{position:absolute;inset:auto var(--gutter) 64px var(--gutter);flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px;width:auto;font-size:clamp(2.6rem,3.9vw,4.25rem);line-height:1}
-    .lh__c{width:min(33vw,520px);max-width:none}
-    .lh__c > span{display:block}
-    .lh__go{position:absolute;left:50%;bottom:64px;transform:translateX(-50%)}
-    .lh__go:active{transform:translateX(-50%) scale(.97)}
-    .lh__foot::before,.lh__foot::after{width:40%;height:100%}
-    .lh__foot::before{background:radial-gradient(100% 90% at 0% 100%,rgba(5,162,225,.40),rgba(5,162,225,.08) 50%,transparent 78%)}
-    .lh__foot::after{background:radial-gradient(100% 90% at 100% 100%,rgba(238,114,43,.34),rgba(238,114,43,.07) 50%,transparent 78%)}
+  @media (min-width:1100px){
+    :global(.t-home .nav__bar){max-width:none;padding:0 14px 0 24px}
+    :global(.t-home .nav__cta){margin-right:10px}
+    :global(.t-home .nav__links){position:absolute;left:50%;transform:translateX(-50%)}
+    :global(.t-home .nav__cta .btn){min-height:46px;padding:0 24px;font-size:.88rem;text-transform:none;letter-spacing:0;font-weight:700}
+  }
+  @media (min-width:900px){
+    .hh{display:block;height:100svh;min-height:720px;max-height:1000px;padding:0}
+    .hh__person{top:calc(var(--nav-h) + 24px);height:118%}
+    .hh__shade{height:34%;background:linear-gradient(to bottom,transparent,rgba(11,15,20,.75) 60%,#0B0F14)}
+    .hh__ui{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0;padding:calc(var(--nav-h) + 24px) calc(var(--gutter) + 24px) 32px}
+    .hh__h{display:contents}
+    .hh__g{grid-row:1;align-self:center;margin-top:4vh;gap:.9rem}
+    .hh__g--l{grid-column:1;justify-self:start;text-align:left}
+    .hh__g--r{grid-column:2;justify-self:end;text-align:right}
+    .hh__g b{font-size:clamp(2.4rem,3.4vw,3.6rem);line-height:.96}
+    .hh__sub{font-size:clamp(1.3rem,1.8vw,1.9rem);line-height:1.12;white-space:nowrap}
+    .hh__bar{grid-column:1/-1;grid-row:2;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:22px}
+    :global(.t-home main) .hh__go{order:0;justify-self:center;min-height:66px;padding:0 44px;font-size:1.1875rem;margin:0}
+    .hh__loc{justify-self:start;font-size:1.125rem}
+    .hh__loc :global(svg){width:22px;height:22px}
+    .hh__lab{justify-self:end;font-size:1.125rem}
   }
 
-  /* jedno spokojne wejście: lampa i postać, potem napis, na końcu dół */
-  :global(.lh-js) .lh__person{opacity:0;transform:translate(-50%,14%)}
-  :global(.lh-js) .lh__lamp,:global(.lh-js) .lh__word,:global(.lh-js) .lh__foot{opacity:0}
-  :global(.lh-js) .lh__word{transform:translateY(12px)}
-  :global(.lh-play) .lh__lamp{opacity:1;transition:opacity 2.4s ease-out}
-  :global(.lh-play) .lh__person{opacity:1;transform:translate(-50%,0);transition:transform 2.4s cubic-bezier(.16,1,.3,1),opacity 1.6s ease-out}
-  :global(.lh-play) .lh__word{opacity:1;transform:none;transition:opacity 1.6s ease-out .8s,transform 1.8s cubic-bezier(.16,1,.3,1) .8s}
-  :global(.lh-play) .lh__foot{opacity:1;transition:opacity 1.2s ease-out 1.6s}
+  /* jedno spokojne wejście: światło i postać, potem napisy, na końcu dolny pasek */
+  :global(.hh-js) .hh__person{opacity:0;transform:translate(-50%,6%)}
+  :global(.hh-js) .hh__light,:global(.hh-js) .hh__g,:global(.hh-js) .hh__bar{opacity:0}
+  :global(.hh-js) .hh__g{translate:0 12px}
+  :global(.hh-play) .hh__light{opacity:1;transition:opacity 1.6s ease-out}
+  :global(.hh-play) .hh__person{opacity:1;transform:translate(-50%,0);transition:transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.2s ease-out}
+  :global(.hh-play) .hh__g{opacity:1;translate:0 0;transition:opacity 1.2s ease-out .5s,translate 1.4s cubic-bezier(.16,1,.3,1) .5s}
+  :global(.hh-play) .hh__g--r{transition-delay:.65s}
+  :global(.hh-play) .hh__bar{opacity:1;transition:opacity 1s ease-out 1s}
   @media (prefers-reduced-motion:reduce){
-    :global(.lh-js) .lh__person,:global(.lh-js) .lh__lamp,:global(.lh-js) .lh__word,:global(.lh-js) .lh__foot{opacity:1!important;transition:none!important}
-    :global(.lh-js) .lh__person{transform:translateX(-50%)!important}
-    :global(.lh-js) .lh__word{transform:none!important}
+    :global(.hh-js) .hh__person,:global(.hh-js) .hh__light,:global(.hh-js) .hh__g,:global(.hh-js) .hh__bar{opacity:1!important;transition:none!important;translate:none!important}
+    :global(.hh-js) .hh__person{transform:translateX(-50%)!important}
   }
 
   /* ——— Menu: 4 kafle jeden pod drugim ——— */
@@ -334,26 +314,14 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
 </style>
 
 <script>
-  // Napis CLIMBKUBA na całą szerokość ekranu i jedno spokojne wejście hero
+  // Jedno spokojne wejście hero, gdy zdjęcie i fonty są gotowe (najpóźniej po 2,5 s)
   const h = document.documentElement;
-  const hero = document.querySelector<HTMLElement>('[data-lh]');
+  const hero = document.querySelector<HTMLElement>('[data-hh]');
   if (hero) {
-    h.classList.add('lh-js');
-    const fit = () => {
-      const vw = h.clientWidth;
-      // mały znak marki (uwaga kolegi: i tak wiadomo, na jaką stronę się weszło): telefon ok. 60% szerokości, komputer ok. 1/4
-      const target = vw < 768 ? (vw - 32) * 0.58 : Math.min(vw * 0.25, 420);
-      hero.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => {
-        const mark = el.querySelector<HTMLElement>('.lh__mark') || el;
-        el.style.fontSize = '100px';
-        el.style.fontSize = (100 * target) / mark.getBoundingClientRect().width + 'px';
-      });
-
-    };
+    h.classList.add('hh-js');
     const img = hero.querySelector('img');
-    const play = () => { fit(); requestAnimationFrame(() => h.classList.add('lh-play')); };
+    const play = () => requestAnimationFrame(() => h.classList.add('hh-play'));
     Promise.all([document.fonts.ready, img?.decode ? img.decode().catch(() => {}) : Promise.resolve()]).then(play);
-    setTimeout(() => h.classList.add('lh-play'), 3000);
-    addEventListener('resize', fit);
+    setTimeout(() => h.classList.add('hh-play'), 2500);
   }
 </script>
