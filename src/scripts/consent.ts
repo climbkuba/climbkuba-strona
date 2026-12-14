@@ -4,6 +4,12 @@
 import 'vanilla-cookieconsent/dist/cookieconsent.css';
 import * as CookieConsent from 'vanilla-cookieconsent';
 import { cookies } from '../content/site';
+import { SHOW_PRIVACY_POLICY, PRIVACY_PDF } from '../content/dokumenty';
+
+// W banerze słowa „Polityce prywatności” stają się linkiem do PDF, gdy polityka jest włączona
+const bannerText = SHOW_PRIVACY_POLICY
+  ? cookies.text.replace('Polityce prywatności', `<a href="${PRIVACY_PDF}" target="_blank" rel="noopener">Polityce prywatności</a>`)
+  : cookies.text;
 
 const root = document.documentElement;
 
@@ -172,7 +178,7 @@ CookieConsent.run({
       pl: {
         consentModal: {
           title: cookies.title,
-          description: cookies.text,
+          description: bannerText,
           acceptAllBtn: cookies.accept,
           acceptNecessaryBtn: cookies.reject,
         },

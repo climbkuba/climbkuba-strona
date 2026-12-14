@@ -32,7 +32,7 @@ const sections: DocSection[] = [
 ];
 
 if (SHOW_PRIVACY_POLICY) {
-  sections.push({ id: 'polityka-prywatnosci', title: 'Polityka prywatności', items: [{ name: 'Polityka prywatności', file: PRIVACY_PDF, pages: 4 }] });
+  sections.push({ id: 'polityka-prywatnosci', title: 'Polityka prywatności', items: [{ name: 'Polityka prywatności', file: PRIVACY_PDF, pages: 6 }] });
 }
 
 export const docs = {
