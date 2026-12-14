@@ -29,6 +29,8 @@ export const videos = [
   { id: 'deLpsq1WiNY', title: 'Pogoń za progresem we wspinaczce, o czym warto pamiętać!' },
   { id: 'HEYJh6UtNDE', title: 'Urazy troczków - wszystko co musisz wiedzieć!' },
 ];
+// Duży kafel z filmem na stronie Fizjoterapia (pod „Dla kogo”)
+export const fizjoFeatureVideo = { id: '5omHGvj_VXI', title: 'Wzmocnij barki na ściance (bez siłowni)' };
 
 export const trening = {
   // Sekcja 1 (hero)

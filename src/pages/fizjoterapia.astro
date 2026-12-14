@@ -13,9 +13,9 @@ import Gate from '../components/Gate.astro';
 import VideoOpinion from '../components/VideoOpinion.astro';
 import { videoOpinions } from '../content/opinie-wideo';
 import { fizjo as f, fizjoReviewsOn } from '../content/fizjo';
-import { videos, site, cookies } from '../content/site';
-const troczki = videos.find((v) => v.id === 'HEYJh6UtNDE')!;
-const troczkiHref = `https://www.youtube.com/watch?v=${troczki.id}`;
+import { videos, site, cookies, fizjoFeatureVideo } from '../content/site';
+const feat = fizjoFeatureVideo;
+const featHref = `https://www.youtube.com/watch?v=${feat.id}`;
 // Grafika "poukładanie procesu": [wysokość w chaosie, wysokość po poukładaniu]
 // Grafika "jak pracujemy": 12 słupków obciążenia, kolor przechodzi od niebieskiego (rehabilitacja) do pomarańczowego (przygotowanie motoryczne)
 const mix = (t: number) => [5 + (238 - 5) * t, 162 + (114 - 162) * t, 225 + (43 - 225) * t].map(Math.round).join(',');
@@ -73,11 +73,11 @@ const jsonld = [
         </article>
       </div>
       <p class="quiet mt-m" data-reveal>{f.end.matBark.text} <a href={f.end.matBark.href}>{f.end.matBark.link}</a></p>
-      <a class="feature mt-l" href={troczkiHref} target="_blank" rel="noopener" data-reveal="clip">
-        <img src={`/img/yt-${troczki.id}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" />
+      <a class="feature mt-l" href={featHref} target="_blank" rel="noopener" data-reveal="clip">
+        <img src={`/img/yt-${feat.id}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" />
         <span class="feature__body">
           <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>
-          <span class="feature__title">{troczki.title}</span>
+          <span class="feature__title">{feat.title}</span>
         </span>
       </a>
     </div>
