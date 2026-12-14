@@ -14,7 +14,7 @@ import Contact from '../components/Contact.astro';
 interface Props {
   title: string;
   description: string;
-  current?: 'home' | 'fizjo' | 'trening' | 'mat' | 'about' | 'none';
+  current?: 'home' | 'fizjo' | 'trening' | 'mat' | 'about' | 'contact' | 'none';
   /** wspólna sekcja kontaktu na dole strony: pełna, kompaktowa (Materiały) albo brak */
   contact?: 'full' | 'compact' | false;
   /** dane strukturalne JSON-LD dla tej strony */
@@ -25,13 +25,13 @@ interface Props {
 }
 const { title, description, current = 'home', ogImage = '/img/portret-cale-1080.webp', cta, jsonld = [], ogType = 'website', contact = 'full' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-// „Kontakt” prowadzi do sekcji #kontakt na bieżącej stronie (wspólny komponent na dole każdej strony).
+// „Kontakt” prowadzi do podstrony /kontakt/ (dane kontaktowe, kalendarz i formularz). Sekcja kontaktu zostaje też na dole każdej strony.
 const links = [
   { href: '/fizjoterapia/', label: 'Fizjoterapia', key: 'fizjo', built: true },
   { href: '/trening/', label: 'Trening', key: 'trening', built: true },
   { href: '/materialy/', label: 'Materiały', key: 'mat', built: true },
   { href: '/o-mnie/', label: 'O mnie', key: 'about', built: true },
-  { href: contact ? '#kontakt' : '/#kontakt', label: 'Kontakt', key: 'contact', built: true },
+  { href: '/kontakt/', label: 'Kontakt', key: 'contact', built: true },
 ];
 ---
 <!doctype html>
@@ -112,7 +112,7 @@ const links = [
           <li><a href="/trening/">Trening</a></li>
           <li><a href="/materialy/">Materiały</a></li>
           <li><a href="/o-mnie/">O mnie</a></li>
-          <li><a href={contact ? '#kontakt' : '/#kontakt'}>Kontakt</a></li>
+          <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
         <ul>
           <li><a href={site.instagram} rel="noopener" target="_blank">@climbkuba</a></li>

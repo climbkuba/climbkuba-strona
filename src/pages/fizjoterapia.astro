@@ -10,10 +10,11 @@ import Yt from '../components/Yt.astro';
 import FbWall from '../components/FbWall.astro';
 import Icon from '../components/Icon.astro';
 import Gate from '../components/Gate.astro';
+import Booking from '../components/Booking.astro';
 import VideoOpinion from '../components/VideoOpinion.astro';
 import { videoOpinions } from '../content/opinie-wideo';
 import { fizjo as f, fizjoReviewsOn } from '../content/fizjo';
-import { videos, site, cookies, fizjoFeatureVideo } from '../content/site';
+import { videos, site, cookies, fizjoFeatureVideo, wiedzaTitle } from '../content/site';
 const feat = fizjoFeatureVideo;
 const featHref = `https://www.youtube.com/watch?v=${feat.id}`;
 // Grafika "poukładanie procesu": [wysokość w chaosie, wysokość po poukładaniu]
@@ -48,10 +49,21 @@ const jsonld = [
       </div>
     </div>
   </section>
-  <section class="section section--tight">
-    <div class="wrap flow" style="--flow:28px">
-      {f.hero.text.map((p) => <p class="statement statement--s measure">{p}</p>)}
-      <div class="btns"><a class="btn btn--ghost" href="#poznaj">{f.hero.cta2}</a></div>
+
+  <!-- 1b. POZNAJ MNIE (zaraz pod hero, w miejscu krótkiego wstępu z przyciskiem „Poznaj mnie”) -->
+  <section class="section section--tight" id="poznaj">
+    <div class="wrap grid2 grid2--57">
+      <figure class="cut"><picture><source media="(max-width: 899px)" srcset="/img/hero/kuba.webp" width="1200" height="2000" /><img src="/img/hero/kuba-wskazuje-bok.webp" width="1200" height="2045" alt="Jakub Urbańczyk" loading="lazy" decoding="async" /></picture></figure>
+      <div class="flow" style="--flow:24px">
+        <div class="head">
+          <h2 class="display" data-split>{f.about.title}</h2>
+          <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+        </div>
+        <p class="lead" data-reveal>{f.about.text[0]}</p>
+        <p data-reveal>{f.about.text[1]}</p>
+        <p data-reveal><a class="tlink" href="/o-mnie/">{f.about.more} <Arrow /></a></p>
+        <div class="cta" data-reveal><a class="btn" href="#umow">{f.hero.cta} <Arrow /></a></div>
+      </div>
     </div>
   </section>
 
@@ -72,7 +84,7 @@ const jsonld = [
           <ul class="checks mt-m" data-list>{f.who.b.items.map((it) => <li><Check /><span>{it}</span></li>)}</ul>
         </article>
       </div>
-      <p class="quiet mt-m" data-reveal>{f.end.matBark.text} <a href={f.end.matBark.href}>{f.end.matBark.link}</a></p>
+      <p class="quiet mt-m" data-reveal>{f.end.matBark.text} <a class="nowrap" href={f.end.matBark.href}>{f.end.matBark.link}</a></p>
       <a class="feature mt-l" href={featHref} target="_blank" rel="noopener" data-yt={feat.id} data-yt-title={feat.title} data-reveal="clip">
         <img src={`/img/yt-${feat.id}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" />
         <span class="feature__body">
@@ -83,7 +95,7 @@ const jsonld = [
     </div>
 
     <div class="wrap mt-xl">
-      <p class="statement measure">{f.who.process[0]} <span class="blue-soft">{f.who.process[1]}</span></p>
+      <p class="statement measure">{f.who.process[0]} {f.who.process[1]}</p>
     </div>
     <div class="wrap mt-xl"><VoiceWall /></div>
   </section>
@@ -238,49 +250,7 @@ const jsonld = [
         <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
       </div>
       <p class="lead measure mt-m" data-reveal>{f.book.text}</p>
-      <div class="embed embed--cal mt-l" data-embed data-src={`${f.book.calendar}?gv=true`} data-title={f.book.title} data-reveal>
-        <Gate text={cookies.blocked.calendar.text} btn={cookies.blocked.calendar.btn} link={cookies.blocked.calendar.link} href={f.book.calendar} />
-      </div>
-
-      <span class="eyebrow mt-xl" data-reveal>{f.book.placesLabel}</span>
-      <ul class="places mt-m" data-list>
-        {f.book.places.map((pl) => (
-          <li class="place glow">
-            <span class="icons__ic"><Icon name="pin" /></span>
-            <b>{pl.h}</b>
-            <span>{pl.p}</span>
-            <a href={maps(pl.q)} target="_blank" rel="noopener">{f.book.mapsLabel} <Icon name="out" /></a>
-          </li>
-        ))}
-      </ul>
-      <p class="small places__note" data-reveal>{f.book.placesNote}</p>
-
-      <div class="online mt-m" data-reveal>
-        <div class="place place--online">
-          <span class="icons__ic"><Icon name="video" /></span>
-          <b>{f.book.online.h}</b>
-          <span>{f.book.online.p}</span>
-        </div>
-        <div class="note" data-autoclose>
-          <button class="faq__q note__q" type="button" aria-expanded="false" aria-controls="online-info">
-            <span class="note__t"><Icon name="info" /><span>{f.book.onlineInfo.title}</span></span>
-            <span class="faq__ic" aria-hidden="true"></span>
-          </button>
-          <div class="faq__a" id="online-info">
-            <div>
-              <div class="note__body">
-                {f.book.onlineInfo.blocks.map((b) => (
-                  <div class="note__block">
-                    <h3>{b.h}</h3>
-                    {b.list && <ul class="note__list">{b.list.map((li) => <li>{li}</li>)}</ul>}
-                    {b.p.map((t) => <p>{t}</p>)}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <Booking />
     </div>
   </section>
 
@@ -302,39 +272,24 @@ const jsonld = [
     </div>
   </section>
 
-  <!-- 10. POZNAJ MNIE -->
-  <section class="section section--tight" id="poznaj">
-    <div class="wrap grid2 grid2--57">
-      <figure class="cut"><picture><source media="(max-width: 899px)" srcset="/img/hero/kuba.webp" width="1200" height="2000" /><img src="/img/hero/kuba-wskazuje-bok.webp" width="1200" height="2045" alt="Jakub Urbańczyk" loading="lazy" decoding="async" /></picture></figure>
-      <div class="flow" style="--flow:24px">
-        <div class="head">
-          <h2 class="display" data-split>{f.about.title}</h2>
-          <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
-        </div>
-        <p class="lead" data-reveal>{f.about.text[0]}</p>
-        <p data-reveal>{f.about.text[1]}</p>
-        <p data-reveal><a class="tlink" href="/o-mnie/">{f.about.more} <Arrow /></a></p>
-        <div class="cta" data-reveal><a class="btn" href="#umow">{f.hero.cta} <Arrow /></a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. KOŃCÓWKA -->
+  <!-- 11. KOŃCÓWKA: pytania na Instagramie, potem darmowa wiedza z nagłówkiem (jak na stronie głównej) -->
   <section class="section">
     <div class="wrap">
-      <div class="grid2 grid2--center">
-        <div class="flow" style="--flow:24px">
-          <p class="statement" data-scrub>{f.end.ask}</p>
-          <div class="btns" data-reveal>
-            <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener">{f.end.cta} <Arrow /></a>
-          </div>
-        </div>
-        <div class="flow" style="--flow:16px">
-          <p class="statement statement--s" data-scrub>{f.end.notReady}</p>
-          <p data-reveal><a class="tlink" href={f.end.matAll.href}>{f.end.matAll.link} <Arrow /></a></p>
+      <div class="flow" style="--flow:24px">
+        <p class="statement measure" data-scrub>{f.end.ask}</p>
+        <div class="btns" data-reveal>
+          <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener"><Icon name="insta" />{f.end.cta} <Arrow /></a>
         </div>
       </div>
-      <div class="yt mt-l">{videos.map((v) => <Yt video={v} />)}</div>
+      <div class="mt-xl">
+        <div class="head">
+          <h2 class="display" data-split>{wiedzaTitle}</h2>
+          <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
+        </div>
+        <p class="statement statement--s measure mt-m" data-reveal>{f.end.notReady}</p>
+        <p class="mt-s" data-reveal><a class="tlink" href={f.end.matAll.href}>{f.end.matAll.link} <Arrow /></a></p>
+        <div class="yt mt-l">{videos.map((v) => <Yt video={v} />)}</div>
+      </div>
     </div>
   </section>
 </Base>

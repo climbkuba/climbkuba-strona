@@ -1,16 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/kontakt",
-      "destination": "/#kontakt",
-      "permanent": true
-    },
-    {
-      "source": "/kontakt/",
-      "destination": "/#kontakt",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",

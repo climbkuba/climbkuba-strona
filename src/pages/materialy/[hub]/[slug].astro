@@ -1,0 +1,11 @@
+---
+// Podstrony materiałów pod swoim tematem: /materialy/<temat>/<materiał>/ (np. /materialy/wspinanie-i-zdrowie/red-s-wspinaczka/).
+import MaterialPage from '../../../components/mat/MaterialPage.astro';
+import { materials } from '../../../content/materialy';
+
+export function getStaticPaths() {
+  return materials.map((m) => ({ params: { hub: m.hub, slug: m.slug } }));
+}
+const { slug } = Astro.params;
+---
+<MaterialPage slug={slug} />

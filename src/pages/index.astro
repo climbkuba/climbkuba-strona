@@ -1,5 +1,6 @@
 ---
-// Strona główna jako landing: hero, menu (4 kafle), opinie z Facebooka, trochę o mnie, YouTube, powrót do menu, kontakt.
+// Strona główna jako landing: hero, trochę o mnie, menu (4 kafle ze zdjęciami), opinie z Facebooka, darmowa wiedza (YouTube), powrót do menu, kontakt.
+// Układ po uwagach kolegi (grudzień 2026): w hero na pierwszym planie czym się zajmuję, „o mnie” od razu pod hero.
 // Teksty: wyłącznie od właściciela (prompt „landing strony głównej”, listopad 2026). Wzór układu: ogarniammarketing.pl.
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
@@ -7,32 +8,35 @@ import Arrow from '../components/Arrow.astro';
 import Yt from '../components/Yt.astro';
 import FbWall from '../components/FbWall.astro';
 import Icon from '../components/Icon.astro';
-import { videos, site } from '../content/site';
+import { videos, site, wiedzaTitle } from '../content/site';
 import { fizjo } from '../content/fizjo';
 import { business } from '../content/schema';
 
 const tiles = [
   {
-    n: 1, href: '/fizjoterapia/#umow', btn: 'Zarezerwuj termin',
+    n: 1, href: '/fizjoterapia/#umow', btn: 'Zarezerwuj termin', img: 'tasma-palec', pos: '50% 40%',
     t: 'UMÓW WIZYTĘ U FIZJOTERAPEUTY',
     d: 'Boli Cię bark albo masz uraz wspinaczkowy, który nie chce odpuścić? Na pierwszej wizycie przejdziemy razem przez to, co się dzieje, i ułożymy plan dalszego działania. Termin wybierzesz w kalendarzu, stacjonarnie w Katowicach albo online.',
   },
   {
-    n: 2, href: '/trening/#start', btn: 'Zacznij trenować',
+    n: 2, href: '/trening/#start', btn: 'Zacznij trenować', img: 'wspinanie-przewieszenie', pos: '50% 62%',
     t: 'TRENUJMY RAZEM',
     d: 'Chcesz trenować pod okiem kogoś, kto zna się i na treningu, i na barkach, i rozumie Twój sport? Wypełnij krótki formularz. Przeczytam go, a potem napiszę do Ciebie i pogadamy, jak mogłoby to u Ciebie wyglądać.',
   },
   {
-    n: 3, href: '#kontakt', btn: 'Napisz do mnie',
+    n: 3, href: '/kontakt/', btn: 'Napisz do mnie', img: 'test-palcow', pos: '50% 58%',
     t: 'DLA FIZJOTERAPEUTÓW I TRENERÓW',
     d: 'Chcesz przegadać ze mną przypadek swojego pacjenta albo podopiecznego, na przykład z bolącym barkiem albo po urazie na ściance? Odezwij się, chętnie spojrzę na to razem z Tobą.',
   },
   {
-    n: 4, href: '/materialy/', btn: 'Zobacz materiały',
-    t: 'KORZYSTAJ Z DARMOWEJ WIEDZY',
+    n: 4, href: '/materialy/', btn: 'Zobacz materiały', yt: '5omHGvj_VXI', pos: '8% 50%',
+    t: wiedzaTitle,
     d: 'Jeśli wolisz najpierw coś poczytać i pooglądać, znajdziesz tu moje filmy, rozpiski treningowe i materiały o barku i treningu. Wszystko za darmo.',
   },
 ];
+// zdjęcia do kafli: własne zdjęcia właściciela (public/img), w ostatnim kaflu miniatura filmu z kanału
+const picSrc = (x: (typeof tiles)[number]) => (x.yt ? `/img/yt-${x.yt}.webp` : `/img/${x.img}-1080.webp`);
+const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}-640.webp 640w, /img/${x.img}-1080.webp 1080w`);
 ---
 <Base jsonld={[business]}
   title="ClimbKuba – Fizjoterapia barku i trening dla wspinaczy | Jakub Urbańczyk"
@@ -65,40 +69,7 @@ const tiles = [
     </div>
   </section>
 
-  <!-- 2. MENU -->
-  <section class="section" id="menu">
-    <div class="wrap">
-      <h2 class="sec__h">JAK MOGĘ CI POMÓC?</h2>
-      <ol class="menu">
-        {tiles.map((x) => (
-          <li class="pick">
-            <span class="pick__n" aria-hidden="true">{x.n}</span>
-            <div class="pick__body">
-              <h3 class="pick__t">{x.t}</h3>
-              <p class="pick__d">{x.d}</p>
-            </div>
-            <a class="btn pick__btn" href={x.href}>{x.btn} <Arrow /></a>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 3. OPINIE -->
-  <section class="section op" id="opinie">
-    <div class="wrap">
-      <div class="op__head">
-        <span class="op__q" aria-hidden="true">”</span>
-        <h2 class="sec__h op__h">CO MÓWIĄ PACJENCI I PODOPIECZNI</h2>
-      </div>
-      <div class="op__wall">
-        <FbWall group="all" />
-      </div>
-      <img class="op__kuba" src="/img/hero/kuba-wskazuje-2.webp" width="1200" height="1548" alt="" loading="lazy" decoding="async" />
-    </div>
-  </section>
-
-  <!-- 4. TROCHĘ O MNIE -->
+  <!-- 2. TROCHĘ O MNIE (zaraz pod hero: najpierw kim jestem) -->
   <section class="section" id="o-mnie">
     <div class="wrap grid2 grid2--57 grid2--center">
       <div class="frame frame--45">
@@ -119,18 +90,55 @@ const tiles = [
     </div>
   </section>
 
-  <!-- 5. YOUTUBE (bez zmian) -->
+  <!-- 3. MENU -->
+  <section class="section" id="menu">
+    <div class="wrap">
+      <h2 class="sec__h">JAK MOGĘ CI POMÓC?</h2>
+      <ol class="menu">
+        {tiles.map((x) => (
+          <li class="pick">
+            <figure class="pick__img">
+              <img src={picSrc(x)} srcset={picSet(x)} sizes="(min-width: 900px) 240px, 92vw" width="640" height="480" alt="" loading="lazy" decoding="async" style={`object-position:${x.pos}`} />
+              <span class="pick__n" aria-hidden="true">{x.n}</span>
+            </figure>
+            <div class="pick__body">
+              <h3 class="pick__t">{x.t}</h3>
+              <p class="pick__d">{x.d}</p>
+            </div>
+            <a class="btn pick__btn" href={x.href}>{x.btn} <Arrow /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. OPINIE -->
+  <section class="section op" id="opinie">
+    <div class="wrap">
+      <div class="op__head">
+        <span class="op__q" aria-hidden="true">”</span>
+        <h2 class="sec__h op__h">CO MÓWIĄ PACJENCI I PODOPIECZNI</h2>
+      </div>
+      <div class="op__wall">
+        <FbWall group="all" />
+      </div>
+      <img class="op__kuba" src="/img/hero/kuba-wskazuje-2.webp" width="1200" height="1548" alt="" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <!-- 5. DARMOWA WIEDZA (YouTube). Nagłówek = tytuł 4. kafla z menu -->
   <section class="section section--tight" id="materialy">
     <div class="wrap">
-      <div class="head">
+      <div class="head wiedza__head">
+        <h2 class="sec__h">{tiles[3].t}</h2>
         <p class="statement statement--s" style="max-width:34ch">{fizjo.home.yt}</p>
       </div>
       <div class="yt mt-l">
         {videos.map((v) => <Yt video={v} />)}
       </div>
       <div class="btns mt-l">
-        <a class="btn btn--ghost" href={site.youtube} target="_blank" rel="noopener">YouTube <Arrow /></a>
-        <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener">Instagram <Arrow /></a>
+        <a class="btn btn--ghost" href={site.youtube} target="_blank" rel="noopener"><Icon name="yt" />YouTube <Arrow /></a>
+        <a class="btn btn--ghost" href={site.instagram} target="_blank" rel="noopener"><Icon name="insta" />Instagram <Arrow /></a>
       </div>
     </div>
   </section>
@@ -184,10 +192,13 @@ const tiles = [
   /* telefon: przycisk na środku pod postacią, pod nim dwa rogi obok siebie */
   .lh__foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:-76px;padding:0 var(--gutter) 28px;background:linear-gradient(to bottom,transparent,rgba(8,10,14,.97) 76px)}
   .lh__go{order:-1}
-  .lh__corners{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;width:100%;margin:0;font:500 .95rem/1.35 var(--font);letter-spacing:0;text-transform:none;color:var(--text)}
+  .lh__corners{display:flex;flex-direction:column;gap:14px;width:100%;margin:0;font:800 clamp(1.4rem,6.4vw,1.7rem)/1.08 var(--font);letter-spacing:-.02em;text-transform:none;color:var(--text)}
+  /* pierwsze słowo w kolorze poświaty pod nim: fizjoterapia niebieska (lewa), przygotowanie pomarańczowe (prawa) */
+  .lh__c > span:first-child{color:var(--blue-300)}
+  .lh__c--r > span:first-child{color:var(--orange-500)}
   .lh__c{position:relative;display:block}
   .lh__c > span{display:block;white-space:nowrap}
-  .lh__c--r{text-align:right}
+  .lh__c--r{text-align:right;align-self:flex-end}
   .lh__foot::before,.lh__foot::after{content:"";position:absolute;bottom:0;width:60%;height:140%;z-index:-1;pointer-events:none}
   .lh__foot::before{left:0;background:radial-gradient(90% 70% at 0% 100%,rgba(5,162,225,.30),transparent 75%)}
   .lh__foot::after{right:0;background:radial-gradient(90% 70% at 100% 100%,rgba(238,114,43,.24),transparent 75%)}
@@ -199,7 +210,8 @@ const tiles = [
     .lh__word{top:calc(var(--nav-h) + 5vh)}
     .lh__person{height:75%}
     .lh__foot{position:absolute;inset:auto 0 0;display:block;margin:0;padding:0 var(--gutter) 40px;background:none;height:46%}
-    .lh__corners{position:absolute;inset:auto var(--lh-r,var(--gutter)) 40px var(--lh-l,var(--gutter));display:flex;justify-content:space-between;align-items:flex-end;gap:32px;width:auto;font-size:clamp(1.05rem,1.55vw,1.45rem);line-height:1.25}
+    .lh__c--r{align-self:auto}
+    .lh__corners{position:absolute;inset:auto var(--lh-r,var(--gutter)) 40px var(--lh-l,var(--gutter));flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px;width:auto;font-size:clamp(1.55rem,2.6vw,2.5rem);line-height:1.04}
     .lh__go{position:absolute;left:50%;bottom:40px;transform:translateX(-50%)}
     .lh__go:active{transform:translateX(-50%) scale(.97)}
     .lh__foot::before,.lh__foot::after{width:40%;height:100%}
@@ -224,17 +236,23 @@ const tiles = [
   /* ——— Menu: 4 kafle jeden pod drugim ——— */
   /* nagłówki sekcji: mniejsze niż na podstronach, więcej oddechu wokół */
   .sec__h{font:900 clamp(1.55rem,4.6vw,2.3rem)/1.05 var(--font);letter-spacing:-.02em;text-transform:uppercase;color:var(--text);text-wrap:balance}
-  .menu{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;gap:20px;max-width:1040px}
+  #menu .sec__h{text-align:center}
+  .menu{list-style:none;margin:clamp(32px,4vw,56px) auto 0;padding:0;display:grid;gap:20px;max-width:1080px}
   .pick{--acc:255,255,255;position:relative;display:grid;gap:20px;padding:28px 24px;border-radius:24px;overflow:hidden;isolation:isolate;
     background:var(--ink-800);
     transition:box-shadow .3s var(--ease-out),background-color .3s var(--ease-out)}
-  .pick__n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 1rem/1 var(--font);color:#fff;background:var(--ink-700);font-variant-numeric:tabular-nums}
+  .pick__img{position:relative;margin:-28px -24px 0;aspect-ratio:16/10;overflow:hidden;background:var(--ink-850)}
+  .pick__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease-out)}
+  .pick__n{position:absolute;left:16px;top:16px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font:700 1rem/1 var(--font);color:#fff;background:rgba(11,15,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
   .pick__body{display:grid;gap:10px}
   .pick__t{font:800 clamp(1.05rem,4.4vw,1.3rem)/1.2 var(--font);letter-spacing:-.01em;color:var(--text);text-wrap:balance}
   .pick__d{margin:0;font-size:1rem;line-height:1.6;color:var(--text-2);max-width:60ch;text-wrap:pretty}
   .pick__btn{justify-self:stretch;white-space:normal;text-align:center}
   @media (min-width:900px){
-    .pick{grid-template-columns:auto 1fr auto;align-items:start;gap:28px;padding:36px 40px}
+    .pick{grid-template-columns:220px 1fr auto;align-items:center;gap:32px;padding:20px 36px 20px 20px}
+    .pick__img{margin:0;aspect-ratio:4/3;border-radius:16px}
+    .pick__n{left:12px;top:12px;width:36px;height:36px;font-size:.95rem}
+    .pick:hover .pick__img img{transform:scale(1.04)}
     .pick__btn{align-self:center}
     .pick__btn{justify-self:end}
     .pick:hover{background:#19202A}
@@ -252,6 +270,15 @@ const tiles = [
   :global(.t-home .kontakt__l::first-letter){text-transform:uppercase}
   :global(.t-home .fbwall__gate){border:0;background:var(--ink-800)}
   :global(.t-home .yt__thumb){border:0}
+
+  /* ——— Darmowa wiedza ——— */
+  .wiedza__head{display:grid;gap:20px}
+  .wiedza__head .sec__h{margin:0}
+  .btns :global(.btn svg:first-child){width:18px;height:18px}
+
+  /* ——— odstępy: na stronie głównej sekcje bliżej siebie ——— */
+  :global(.t-home main .section){padding-block:clamp(64px,8vw,120px)}
+  :global(.t-home main .section--tight){padding-block:clamp(48px,6vw,88px)}
 
   /* ——— Trochę o mnie ——— */
   .about__t{color:var(--text)}
@@ -308,19 +335,14 @@ const tiles = [
     h.classList.add('lh-js');
     const fit = () => {
       const vw = h.clientWidth;
-      const target = vw - (vw < 768 ? 16 : 24) * 2;
+      // mniejszy znak marki: na telefonie ok. 3/4 szerokości, na komputerze ok. 45%
+      const target = vw < 768 ? (vw - 32) * 0.78 : Math.min(vw * 0.46, 860);
       hero.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => {
         const mark = el.querySelector<HTMLElement>('.lh__mark') || el;
         el.style.fontSize = '100px';
         el.style.fontSize = (100 * target) / mark.getBoundingClientRect().width + 'px';
       });
-      // napisy w dolnych rogach stoją w tej samej linii co „mgr fizjoterapii…” (lewa) i „Katowice / online” (prawa)
-      const top = hero.querySelector('.lh__top')?.getBoundingClientRect();
-      const bot = hero.querySelector('.lh__bot')?.getBoundingClientRect();
-      if (top && bot) {
-        hero.style.setProperty('--lh-l', top.left + 'px');
-        hero.style.setProperty('--lh-r', vw - bot.right + 'px');
-      }
+
     };
     const img = hero.querySelector('img');
     const play = () => { fit(); requestAnimationFrame(() => h.classList.add('lh-play')); };

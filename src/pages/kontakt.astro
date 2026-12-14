@@ -1,0 +1,50 @@
+---
+// Podstrona Kontakt (po uwagach kolegi, grudzień 2026): dane kontaktowe, kalendarz rezerwacji i formularz zgłoszeniowy na trening w jednym miejscu.
+// Wszystkie teksty to istniejące teksty właściciela (fizjo.end.contact, fizjo.book, site.tallyTitle). Kalendarz i formularz ładują się po zgodzie na cookies.
+import Base from '../layouts/Base.astro';
+import Contact from '../components/Contact.astro';
+import Booking from '../components/Booking.astro';
+import Gate from '../components/Gate.astro';
+import { fizjo as f } from '../content/fizjo';
+import { site, cookies } from '../content/site';
+import { breadcrumbs } from '../content/schema';
+const c = f.end.contact;
+---
+<Base title={`${c.label} | ClimbKuba`} description={c.where} current="contact" contact={false}
+  jsonld={[breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: c.label, url: '/kontakt/' }])]}>
+  <div class="kpage">
+    <Contact page />
+
+    <section class="section section--tight" id="umow">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="display">{f.book.title}</h2>
+          <i class="rule" style="background:var(--blue-500)"></i>
+        </div>
+        <p class="lead measure mt-m">{f.book.text}</p>
+        <Booking />
+      </div>
+    </section>
+
+    {site.tallyUrl && (
+      <section class="section section--tight" id="zgloszenie">
+        <div class="wrap">
+          <div class="head">
+            <h2 class="display display--q">{site.tallyTitle}</h2>
+            <i class="rule" style="background:var(--orange-500)"></i>
+          </div>
+          <div class="apply__card kpage__form mt-l">
+            <div class="embed embed--tally" data-embed="tally" data-src={site.tallyEmbed} data-title={site.tallyTitle}>
+              <Gate text={cookies.blocked.form.text} btn={cookies.blocked.form.btn} link={cookies.blocked.form.link} href={`${site.tallyUrl}?zrodlo=kontakt`} />
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .kpage{padding-top:calc(var(--nav-h) + clamp(24px,4vw,48px))}
+  .kpage__form{max-width:820px}
+</style>

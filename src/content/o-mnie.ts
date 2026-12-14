@@ -90,7 +90,7 @@ export const about = {
     buttons: [
       { label: 'Fizjoterapia', href: '/fizjoterapia/' },
       { label: 'Trening', href: '/trening/' },
-      { label: 'Kontakt', href: '#kontakt' },
+      { label: 'Kontakt', href: '/kontakt/' },
     ],
   },
 };

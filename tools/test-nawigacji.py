@@ -43,8 +43,8 @@ def run(dev, ctx, mobile):
     y0 = y(page)
     first = page.locator('[data-cat-grid] [data-card]:not([hidden])').first
     slug = first.get_attribute('data-slug')
-    first.click(); page.wait_for_url(f'**/materialy/{slug}/**'); settle(page)
-    check(dev, 'wejście w materiał z katalogu', f'/materialy/{slug}/' in page.url, page.url)
+    first.click(); page.wait_for_url(f'**/{slug}/**'); settle(page)
+    check(dev, 'wejście w materiał z katalogu', f'/{slug}/' in page.url, page.url)
     check(dev, 'podstrona materiału otwiera się od góry', y(page) < 40, y(page))
     page.go_back(); settle(page, 1300)
     check(dev, 'WSTECZ: ten sam adres z filtrami', page.url == url_state, page.url)

@@ -1,19 +1,20 @@
 ---
-// Wspólna sekcja kontaktu na dole każdej strony (id="kontakt"). Link „Kontakt” w menu przewija do niej.
+// Wspólna sekcja kontaktu na dole każdej strony (id="kontakt") i na górze podstrony /kontakt/. Link „Kontakt” w menu prowadzi do /kontakt/.
 // Te same elementy co wcześniej na dole stron Fizjoterapia i Trening: telefon i WhatsApp, Instagram, e-mail.
 // Wersja kompaktowa: strony Materiałów.
 import Icon from './Icon.astro';
 import { fizjo } from '../content/fizjo';
 import { site } from '../content/site';
-interface Props { compact?: boolean }
-const { compact = false } = Astro.props;
+interface Props { compact?: boolean; page?: boolean }
+// page: na podstronie /kontakt/ nagłówek jest tytułem strony (h1)
+const { compact = false, page = false } = Astro.props;
 const c = fizjo.end.contact;
 ---
 <section class:list={['kontakt', compact && 'kontakt--compact']} id="kontakt" aria-labelledby="kontakt-h">
   <div class="wrap">
     <div class="kontakt__box">
       <div class="kontakt__head">
-        <h2 class={compact ? 'h2' : 'h1'} id="kontakt-h">{c.label}</h2>
+        {page ? <h1 class="h1" id="kontakt-h">{c.label}</h1> : <h2 class={compact ? 'h2' : 'h1'} id="kontakt-h">{c.label}</h2>}
         <i class="rule"></i>
         <p class="kontakt__where"><Icon name="pin" /><span>{c.where}</span></p>
       </div>

@@ -1,0 +1,52 @@
+---
+// Rezerwacja: kalendarz Google (po zgodzie na cookies), miejsca spotkań i wizyta online z rozwijanymi szczegółami.
+// Wspólne dla strony Fizjoterapia (#umow) i podstrony Kontakt. Teksty: fizjo.book (właściciel).
+import Gate from './Gate.astro';
+import Icon from './Icon.astro';
+import { fizjo as f } from '../content/fizjo';
+import { cookies } from '../content/site';
+const maps = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+---
+<div class="embed embed--cal mt-l" data-embed data-src={`${f.book.calendar}?gv=true`} data-title={f.book.title} data-reveal>
+  <Gate text={cookies.blocked.calendar.text} btn={cookies.blocked.calendar.btn} link={cookies.blocked.calendar.link} href={f.book.calendar} />
+</div>
+
+<span class="eyebrow mt-xl" data-reveal>{f.book.placesLabel}</span>
+<ul class="places mt-m" data-list>
+  {f.book.places.map((pl) => (
+    <li class="place glow">
+      <span class="icons__ic"><Icon name="pin" /></span>
+      <b>{pl.h}</b>
+      <span>{pl.p}</span>
+      <a href={maps(pl.q)} target="_blank" rel="noopener">{f.book.mapsLabel} <Icon name="out" /></a>
+    </li>
+  ))}
+</ul>
+<p class="small places__note" data-reveal>{f.book.placesNote}</p>
+
+<div class="online mt-m" data-reveal>
+  <div class="place place--online">
+    <span class="icons__ic"><Icon name="video" /></span>
+    <b>{f.book.online.h}</b>
+    <span>{f.book.online.p}</span>
+  </div>
+  <div class="note" data-autoclose>
+    <button class="faq__q note__q" type="button" aria-expanded="false" aria-controls="online-info">
+      <span class="note__t"><Icon name="info" /><span>{f.book.onlineInfo.title}</span></span>
+      <span class="faq__ic" aria-hidden="true"></span>
+    </button>
+    <div class="faq__a" id="online-info">
+      <div>
+        <div class="note__body">
+          {f.book.onlineInfo.blocks.map((b) => (
+            <div class="note__block">
+              <h3>{b.h}</h3>
+              {b.list && <ul class="note__list">{b.list.map((li) => <li>{li}</li>)}</ul>}
+              {b.p.map((t) => <p>{t}</p>)}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

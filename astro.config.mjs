@@ -47,8 +47,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   build: { inlineStylesheets: 'auto' },
-  // Stary adres /kontakt: przekierowanie do sekcji kontaktu na stronie głównej (żeby stare linki nie dawały błędu 404)
-  redirects: { '/kontakt': '/#kontakt' },
   // Mapa strony: /sitemap-index.xml (bez podstrony formularza zgłoszeniowego)
-  integrations: [sitemap({ filter: (page) => !page.includes('/trening/zgloszenie/') && !page.includes('/kontakt') }), noDsStore, privacyPdf],
+  integrations: [sitemap({ filter: (page) => !page.includes('/trening/zgloszenie/') }), noDsStore, privacyPdf],
 });

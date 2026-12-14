@@ -1,16 +1,12 @@
 ---
-// Podstrony katalogu: 25 materiałów i 4 huby tematyczne (jeden szablon tras).
-import MaterialPage from '../../components/mat/MaterialPage.astro';
+// Strony tematów (huby): /materialy/bark/, /materialy/palce/, /materialy/trening/, /materialy/wspinanie-i-zdrowie/.
+// Same materiały mają adresy pod swoim tematem: src/pages/materialy/[hub]/[slug].astro
 import HubPage from '../../components/mat/HubPage.astro';
-import { materials, hubs } from '../../content/materialy';
+import { hubs } from '../../content/materialy';
 
 export function getStaticPaths() {
-  return [
-    ...materials.map((m) => ({ params: { slug: m.slug }, props: { type: 'mat' as const } })),
-    ...hubs.map((h) => ({ params: { slug: h.id }, props: { type: 'hub' as const } })),
-  ];
+  return hubs.map((h) => ({ params: { slug: h.id } }));
 }
-const { type } = Astro.props;
 const { slug } = Astro.params;
 ---
-{type === 'hub' ? <HubPage id={slug} /> : <MaterialPage slug={slug} />}
+<HubPage id={slug} />

@@ -205,7 +205,8 @@ function build(): Material[] {
       // czas czytania: co najmniej 5 minut (decyzja właściciela), a gdy tekst jest dłuższy: wyliczony
       readMin: Math.max(5, Math.round(words / 190)),
       related: listOf(fm.powiazane), schema: fm.schema as Material['schema'], playlist: fm.playlista || '', collab: fm.wspolpraca,
-      url: `/materialy/${slug}/`,
+      // adres pod tematem (uwaga kolegi o SEO): /materialy/wspinanie-i-zdrowie/red-s-wspinaczka/
+      url: `/materialy/${fm.temat}/${slug}/`,
     });
   }
   const slugs = new Set(out.map((m) => m.slug));
@@ -213,6 +214,13 @@ function build(): Material[] {
   out.forEach((m) => { if (m.related.length < 2) errors.push(`• ${m.slug}.md: pole "powiazane" powinno mieć co najmniej 2 materiały`); });
   hubDefs.forEach((h) => { if (slugs.has(h.id)) errors.push(`• ${h.id}.md: adres koliduje z adresem tematu /materialy/${h.id}/`); });
   paths.forEach((p) => p.steps.forEach((s) => s.items.filter((x) => !slugs.has(x)).forEach((x) => errors.push(`• ścieżka "${p.name}": krok wskazuje materiał "${x}", którego nie ma`))));
+  // linki w treści zapisane jako /materialy/nazwa-pliku/ prowadzą pod właściwy temat
+  const urlOf = new Map(out.map((m) => [m.slug, m.url]));
+  const fix = (h: string) => h.replace(/href="\/materialy\/([a-z0-9-]+)\/?"/g, (all, x) => (urlOf.has(x) ? `href="${urlOf.get(x)}"` : all));
+  out.forEach((m) => m.sections.forEach((sec) => {
+    sec.blocks.forEach((bl) => { if (bl.t === 'p') bl.html = fix(bl.html); else bl.items = bl.items.map(fix); });
+    sec.faq.forEach((f) => { f.a = f.a.map(fix); });
+  }));
   if (errors.length) throw new Error(`\n\nMATERIAŁY: znaleziono błędy, budowa strony zatrzymana.\n${errors.join('\n')}\n\nInstrukcja: JAK-DODAC-MATERIAL.md\n`);
   return out;
 }
@@ -241,7 +249,7 @@ export function pathSpots(slug: string) {
   return res;
 }
 /** Adres pierwszej pozycji kroku (materiał albo strona). */
-export const stepHref = (s: PathStep, pathId: string) => (s.items.length ? `/materialy/${s.items[0]}/?sciezka=${pathId}` : s.page!.href);
+export const stepHref = (s: PathStep, pathId: string) => (s.items.length ? `${bySlug(s.items[0]).url}?sciezka=${pathId}` : s.page!.href);
 
 /* ---------- teksty katalogu ---------- */
 export const mat = {

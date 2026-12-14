@@ -93,7 +93,7 @@ const sizes = (m: Media[]) => (m.length > 1 ? '(min-width: 900px) 22vw, 45vw' : 
     <div class="wrap">
       <p class="statement" data-scrub>{a.end.text}</p>
       <div class="btns mt-l" data-reveal>
-        {a.end.buttons.map((b) => <a class:list={['btn', b.href !== '#kontakt' && 'btn--ghost']} href={b.href}>{b.label} <Arrow /></a>)}
+        {a.end.buttons.map((b) => <a class:list={['btn', b.href !== '/kontakt/' && 'btn--ghost']} href={b.href}>{b.label} <Arrow /></a>)}
       </div>
     </div>
   </section>

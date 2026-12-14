@@ -30,6 +30,9 @@ export const videos = [
   { id: 'HEYJh6UtNDE', title: 'Urazy troczków - wszystko co musisz wiedzieć!' },
 ];
 // Duży kafel z filmem na stronie Fizjoterapia (pod „Dla kogo”)
+// nagłówek sekcji z filmami (tekst właściciela: tytuł 4. kafla na stronie głównej; dodany jako nagłówek po uwagach kolegi)
+export const wiedzaTitle = 'KORZYSTAJ Z DARMOWEJ WIEDZY';
+
 export const fizjoFeatureVideo = { id: '5omHGvj_VXI', title: 'Wzmocnij barki na ściance (bez siłowni)' };
 
 export const trening = {

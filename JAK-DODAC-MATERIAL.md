@@ -5,7 +5,7 @@ Jeden materiał to **jeden plik** w folderze `materialy/`. Katalog, filtry, huby
 ## Krok po kroku
 
 1. Skopiuj podobny plik z folderu `materialy/` (film, plan albo materiał dla pacjentów) i zmień mu nazwę.
-   Nazwa pliku to adres strony: `rozgrzewka-barkow.md` da adres `/materialy/rozgrzewka-barkow/`.
+   Nazwa pliku to adres strony, pod tematem z pola `temat`: `rozgrzewka-barkow.md` z `temat: bark` da adres `/materialy/bark/rozgrzewka-barkow/`.
    Tylko małe litery bez polskich znaków, cyfry i myślniki.
 2. Uzupełnij pola na górze pliku (między liniami `---`) i treść pod spodem.
 3. Jeśli materiał ma PDF: wrzuć oryginał do folderu `Materiały edukacyjne`.
@@ -51,7 +51,7 @@ Wstęp: jeden lub kilka akapitów.
 
 ## Nagłówek sekcji
 
-Akapit. **Pogrubienie** i [link](/materialy/inny-material/) działają.
+Akapit. **Pogrubienie** i [link](/materialy/inny-material/) działają (link do innego materiału wystarczy podać bez tematu, strona sama dopisze właściwy adres).
 
 - punkt listy
 - punkt listy

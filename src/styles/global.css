@@ -911,7 +911,10 @@ p,li{color:var(--text-2)}
 .place a .ic{width:16px;height:16px;transition:transform var(--t-base) var(--ease-out)}
 .place a:hover .ic{transform:translate(2px,-2px)}
 .places__note{margin-top:16px;max-width:80ch}
-.online{display:grid;gap:12px;max-width:820px}
+.online{display:grid;gap:12px;align-items:start}
+/* komputer: karta Online w szerokości jednej karty miejsca, obok niej rozwijane „Ważne przed rezerwacją” (ta sama siatka co miejsca wyżej) */
+@media (min-width:800px){.online{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.online .note{grid-column:span 2}.online .place--online{height:100%}}
+.nowrap{white-space:nowrap}
 .place--online{border-color:rgba(5,162,225,.3)}
 .note{border-radius:var(--r-md);border:1px solid rgba(246,168,119,.38);background:rgba(238,114,43,.06);padding:0 18px}
 .note__q{padding:16px 0;font-size:1rem}

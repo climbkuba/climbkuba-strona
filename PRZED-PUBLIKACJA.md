@@ -25,7 +25,7 @@ Aktualizacja: 14.12.2026. Strona jest gotowa do publikacji:
 - [ ] Baner cookies: przed kliknięciem „Akceptuję” nie ładują się Facebook, Tally ani kalendarz Google. Po kliknięciu pokazują się opinie z Facebooka, formularz zgłoszenia i kalendarz.
 - [ ] Linki zewnętrzne (YouTube, Instagram, Facebook, Tally, kalendarz) otwierają właściwe miejsca.
 - [ ] Strona „Regulaminy i dokumenty”: każdy z 9 PDF-ów się otwiera.
-- [ ] `/kontakt` przenosi do sekcji kontaktu na stronie głównej.
+- [ ] `/kontakt/` to osobna podstrona: dane kontaktowe, kalendarz rezerwacji i formularz zgłoszeniowy (oba po zgodzie na cookies).
 - [ ] Mapa strony `https://climbkuba.pl/sitemap-index.xml` zawiera wszystkie strony.
 
 ## 3. Po publikacji (ten sam dzień albo następny)
@@ -45,5 +45,5 @@ Aktualizacja: 14.12.2026. Strona jest gotowa do publikacji:
 
 - Na serwer trafia tylko zbudowana strona. Vercel buduje ją sam z repozytorium (`npm run build`).
 - Oryginały zdjęć, filmów i opinii oraz stare podglądy są w folderze `Strona CLAUDE - archiwum` obok projektu. Nie ma ich w repozytorium.
-- Nagłówki bezpieczeństwa, `noindex` dla PDF-ów z materiałami i przekierowanie `/kontakt` są w `vercel.json`. HTTPS Vercel włącza sam.
+- Nagłówki bezpieczeństwa i `noindex` dla PDF-ów z materiałami są w `vercel.json`. HTTPS Vercel włącza sam.
 - Każda zmiana wysłana na GitHub (`git push`) automatycznie aktualizuje stronę na Vercelu.
