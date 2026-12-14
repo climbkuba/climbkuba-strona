@@ -1,0 +1,104 @@
+---
+// TYMCZASOWE: 5 propozycji hero strony głównej do wyboru przez właściciela (grudzień 2026). Po wyborze plik usuwamy.
+// Wszystkie: zdjęcie /img/hero/kuba.webp, przycisk „Zacznijmy”, tylko teksty właściciela, bez dużego napisu CLIMBKUBA.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+export function getStaticPaths() { return [1, 2, 3, 4, 5].map((n) => ({ params: { n: String(n) } })); }
+const n = Number(Astro.params.n);
+const inCard = n === 2 || n === 5;
+const arrow = '<svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg>';
+---
+<Base title={`Propozycja hero ${n} | ClimbKuba`} description="Propozycja układu" current="home" contact={false}>
+  <section class={`hv hv--${n}`}>
+    <i class="hv__lamp" aria-hidden="true"></i>
+    <figure class="hv__person"><img src="/img/hero/kuba.webp" width="1200" height="2000" alt="Jakub Urbańczyk, fizjoterapeuta i trener" fetchpriority="high" /></figure>
+    <div class="hv__text">
+      <p class="hv__label">mgr fizjoterapii Jakub Urbańczyk</p>
+      <h1 class="hv__h">
+        <span class="hv__p hv__p--a"><b>Fizjoterapia barku</b> i urazów wspinaczkowych</span>
+        <span class="hv__p hv__p--b"><b>Przygotowanie motoryczne</b> i trening dla wspinaczy</span>
+      </h1>
+      {inCard && <div class="hv__act"><a class="btn hv__go" href="#menu">Zacznijmy <Fragment set:html={arrow} /></a><span class="hv__place"><Icon name="pin" />Katowice / online</span></div>}
+    </div>
+    {!inCard && <div class="hv__act"><span class="hv__place"><Icon name="pin" />Katowice / online</span><a class="btn hv__go" href="#menu">Zacznijmy <Fragment set:html={arrow} /></a></div>}
+  </section>
+</Base>
+
+<style>
+  /* ——— wspólne ——— */
+  .hv{--hs:clamp(1.85rem,7.6vw,2.4rem);position:relative;isolation:isolate;overflow:hidden;background:#0B0F14;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav-h) + 12px) var(--gutter) 36px}
+  .hv__lamp{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 42% at 84% 10%,rgba(5,162,225,.42),transparent 70%),radial-gradient(34% 46% at 50% 44%,rgba(5,162,225,.14),transparent 72%),radial-gradient(50% 45% at 5% 100%,rgba(238,114,43,.14),transparent 70%)}
+  .hv__person{position:relative;z-index:0;margin:0 auto;width:min(82vw,380px);aspect-ratio:1200/2000;-webkit-mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.55) 78%,transparent 96%);mask-image:linear-gradient(to bottom,#000 58%,rgba(0,0,0,.55) 78%,transparent 96%)}
+  .hv__person img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+  .hv__text{position:relative;z-index:2;display:grid;gap:16px}
+  .hv__label{margin:0;font:600 .75rem/1.35 var(--font);letter-spacing:.2em;text-transform:uppercase;color:var(--blue-300)}
+  .hv__h{margin:0;display:grid;gap:.42em;font:300 var(--hs)/1.04 var(--font);letter-spacing:-.035em;color:var(--text-2);text-transform:none;text-wrap:balance}
+  .hv__h b{font-weight:800;color:var(--text)}
+  .hv__p{display:block}
+  .hv__act{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:24px}
+  .hv__place{display:inline-flex;align-items:center;gap:8px;font:500 .92rem/1.3 var(--font);color:var(--text-2)}
+  .hv__place :global(svg){width:18px;height:18px;color:var(--blue-300)}
+  :global(.t-home main) .hv__go{font-weight:700;font-size:1rem;padding:16px 28px}
+  .hv__go :global(.arr){width:18px;height:18px}
+
+  /* ——— 1. Jak na podstronach: hasła w lewym dole, przycisk w prawym dole ——— */
+  .hv--1 .hv__text{margin-top:-120px}
+  @media (min-width:900px){
+    .hv{display:block;height:100svh;min-height:700px;max-height:1000px;padding:0}
+    .hv--1{--hs:clamp(2.2rem,3.1vw,3.3rem)}
+    .hv--1 .hv__person{position:absolute;left:0;right:0;bottom:0;height:88%;width:auto;margin:0 auto}
+    .hv--1 .hv__text{position:absolute;left:var(--gutter);bottom:64px;margin:0;width:min(38vw,580px)}
+    .hv--1 .hv__act{position:absolute;right:var(--gutter);bottom:64px;margin:0;flex-direction:column;align-items:flex-end}
+  }
+
+  /* ——— 2. Podział na pół: tekst z lewej, zdjęcie z prawej ——— */
+  .hv--2 .hv__text{order:-1;margin-bottom:-24px}
+  .hv--2 .hv__person{width:min(76vw,340px)}
+  .hv--2 .hv__act{margin-top:12px}
+  @media (min-width:900px){
+    .hv--2{--hs:clamp(2.3rem,3.4vw,3.6rem);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:var(--nav-h) var(--gutter) 0;column-gap:32px}
+    .hv--2 .hv__text{order:0;margin:0;padding-left:max(0px,calc((100vw - 1320px)/2));gap:20px}
+    .hv--2 .hv__person{align-self:end;height:calc(100% - 8px);width:auto;margin:0 auto}
+  }
+
+  /* ——— 3. Nagłówek nad zdjęciem, wyśrodkowany; przycisk na zdjęciu ——— */
+  .hv--3{text-align:center;--hs:clamp(1.6rem,6.6vw,2.1rem)}
+  .hv--3 .hv__text{order:-1;justify-items:center}
+  .hv--3 .hv__h{gap:.2em}
+  .hv--3 .hv__person{margin-top:8px}
+  .hv--3 .hv__act{flex-direction:column;margin-top:-84px}
+  @media (min-width:900px){
+    .hv--3{--hs:clamp(2rem,2.75vw,2.9rem);display:flex;height:100svh;min-height:700px;max-height:1000px;padding:calc(var(--nav-h) + 24px) var(--gutter) 0}
+    .hv--3 .hv__person{position:absolute;left:0;right:0;bottom:0;height:64%;width:auto;margin:0 auto}
+    .hv--3 .hv__act{position:absolute;left:0;right:0;bottom:48px;margin:0;flex-direction:row;justify-content:center}
+  }
+
+  /* ——— 4. Dwie ścieżki po bokach postaci: niebieska (fizjoterapia) i pomarańczowa (trening) ——— */
+  .hv--4 .hv__text{margin-top:-110px}
+  .hv--4 .hv__label{order:3}
+  .hv--4 .hv__p{position:relative;padding-left:18px}
+  .hv--4 .hv__p::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:3px;border-radius:2px;background:var(--blue-500)}
+  .hv--4 .hv__p--b::before{background:var(--orange-500)}
+  @media (min-width:900px){
+    .hv--4{--hs:clamp(2rem,2.7vw,2.9rem)}
+    .hv--4 .hv__person{position:absolute;left:0;right:0;bottom:0;height:90%;width:auto;margin:0 auto}
+    .hv--4 .hv__text{position:static;margin:0}
+    .hv--4 .hv__p{position:absolute;top:44%;width:min(30vw,440px);padding:0}
+    .hv--4 .hv__p--a{left:var(--gutter)}
+    .hv--4 .hv__p--b{right:var(--gutter);text-align:right}
+    .hv--4 .hv__p::before{left:0;top:-22px;bottom:auto;width:48px;height:3px}
+    .hv--4 .hv__p--b::before{left:auto;right:0}
+    .hv--4 .hv__label{position:absolute;left:var(--gutter);bottom:56px;margin:0}
+    .hv--4 .hv__act{position:absolute;left:0;right:0;bottom:44px;margin:0;justify-content:center;flex-direction:row-reverse}
+    .hv--4 .hv__place{position:absolute;right:var(--gutter);bottom:4px}
+  }
+
+  /* ——— 5. Karta na zdjęciu: wszystko w jednym szklanym panelu ——— */
+  .hv--5 .hv__text{margin-top:-96px;padding:24px 22px;border-radius:22px;background:rgba(22,28,36,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .hv--5 .hv__act{margin-top:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08)}
+  @media (min-width:900px){
+    .hv--5{--hs:clamp(2rem,2.6vw,2.75rem)}
+    .hv--5 .hv__person{position:absolute;left:46%;bottom:0;height:90%;width:auto;margin:0}
+    .hv--5 .hv__text{position:absolute;left:var(--gutter);top:50%;transform:translateY(-42%);margin:0;width:min(46vw,640px);padding:40px 44px;gap:20px}
+  }
+</style>
