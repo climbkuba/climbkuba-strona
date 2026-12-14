@@ -278,7 +278,7 @@ export const trening = {
 // Teksty robocze właściciela, do weryfikacji przez prawnika razem z polityką prywatności.
 export const cookies = {
   title: 'Cookies',
-  // Ostatnie zdanie wskazuje Politykę prywatności: link dojdzie, gdy powstanie strona polityki.
+  // Ostatnie zdanie wskazuje Politykę prywatności: w banerze staje się linkiem do PDF (src/scripts/consent.ts).
   text: 'Strona korzysta z plików cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z YouTube. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
   accept: 'Akceptuję',
   reject: 'Odrzucam',
