@@ -129,6 +129,11 @@ body:not(.t-home) .certs__eye{color:var(--text-2);background:rgba(255,255,255,.0
   .wh__l{position:absolute;left:var(--gutter);bottom:64px;margin:0;padding:0;width:min(34vw,520px)}
   .wh__r{position:absolute;right:var(--gutter);bottom:64px;padding:0;width:min(25vw,360px)}
   .wh__r .wh__cta{margin-top:20px}
+  /* symetria z paskiem u góry: wielkie słowo, lewy i prawy blok kończą się na tych samych krawędziach co logo i przycisk w pasku */
+  .wh__word{padding:0 calc(var(--gutter) + 24px)}
+  .wh__l{left:calc(var(--gutter) + 24px)}
+  .wh__r{right:calc(var(--gutter) + 24px);display:grid;justify-items:end;text-align:right}
+  .wh__r .wh__cta{justify-content:flex-end}
 }
 /* wejście: słowo, postać, potem tekst warstwami (krzywa expo) */
 .wh-js .wh__rv{opacity:0;transform:translateY(28px)}

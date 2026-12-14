@@ -171,6 +171,14 @@ p,li{color:var(--text-2)}
 .menu-open .sheet a{transform:none;opacity:1}
 .menu-open .sheet a[aria-disabled="true"]{opacity:.38}
 .menu-open .sheet a:nth-child(2){transition-delay:.05s}.menu-open .sheet a:nth-child(3){transition-delay:.1s}.menu-open .sheet a:nth-child(4){transition-delay:.15s}.menu-open .sheet a:nth-child(5){transition-delay:.2s}
+/* Strony z hero na cały ekran (główna, Fizjoterapia, Trening): pasek u góry ma te same krawędzie co treść hero
+   (logo nad lewym tekstem, przycisk nad prawym, oba 24 px od brzegu paska), linki dokładnie na środku */
+@media (min-width:1100px){
+  :is(.t-home,.t-fizjo,.t-trening) .nav__bar{max-width:none;padding:0 14px 0 24px}
+  :is(.t-home,.t-fizjo,.t-trening) .nav__cta{margin-right:10px}
+  :is(.t-home,.t-fizjo,.t-trening) .nav__links{position:absolute;left:50%;transform:translateX(-50%)}
+}
+@media (min-width:1100px){.t-home .nav__cta .btn{min-height:46px;padding:0 24px;font-size:.88rem;text-transform:none;letter-spacing:0;font-weight:700}}
 @media (max-width:899px){.nav__links{display:none}.burger{display:inline-flex}.nav__bar{padding:0 10px 0 20px}.nav__cta .btn{min-height:40px;padding:0 16px;font-size:.7rem}}
 
 /* ---------- hero podstron ---------- */
