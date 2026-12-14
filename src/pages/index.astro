@@ -14,7 +14,7 @@ import { business } from '../content/schema';
 
 const tiles = [
   {
-    n: 1, href: '/fizjoterapia/#umow', btn: 'Zarezerwuj termin', img: 'tasma-palec', pos: '50% 40%',
+    n: 1, href: '/fizjoterapia/#umow', btn: 'Zarezerwuj termin', img: 'tasma-palec', pos: '50% 62%',
     t: 'UMÓW WIZYTĘ U FIZJOTERAPEUTY',
     d: 'Boli Cię bark albo masz uraz wspinaczkowy, który nie chce odpuścić? Na pierwszej wizycie przejdziemy razem przez to, co się dzieje, i ułożymy plan dalszego działania. Termin wybierzesz w kalendarzu, stacjonarnie w Katowicach albo online.',
   },
@@ -63,7 +63,7 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
     <div class="lh__foot">
       <h1 class="lh__corners">
         <span class="lh__c lh__c--l"><span>Fizjoterapia</span> <span>barku i urazów</span> <span>wspinaczkowych</span></span>
-        <span class="lh__c lh__c--r"><span>Przygotowanie</span> <span>motoryczne i trening</span> <span>dla wspinaczy</span></span>
+        <span class="lh__c lh__c--r"><span>Przygotowanie</span> <span>motoryczne</span> <span>i trening</span> <span>dla wspinaczy</span></span>
       </h1>
       <a class="btn lh__go" href="#menu">Zacznijmy <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
     </div>
@@ -192,13 +192,14 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
   /* telefon: przycisk na środku pod postacią, pod nim dwa rogi obok siebie */
   .lh__foot{position:relative;z-index:4;display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:-76px;padding:0 var(--gutter) 28px;background:linear-gradient(to bottom,transparent,rgba(8,10,14,.97) 76px)}
   .lh__go{order:-1}
-  .lh__corners{display:flex;flex-direction:column;gap:14px;width:100%;margin:0;font:800 clamp(1.4rem,6.4vw,1.7rem)/1.08 var(--font);letter-spacing:-.02em;text-transform:none;color:var(--text)}
+  .lh__corners{display:flex;flex-direction:column;gap:18px;width:100%;margin:0;font:800 clamp(2rem,8.6vw,2.6rem)/1.02 var(--font);letter-spacing:-.04em;text-transform:none;color:var(--text)}
   /* pierwsze słowo w kolorze poświaty pod nim: fizjoterapia niebieska (lewa), przygotowanie pomarańczowe (prawa) */
   .lh__c > span:first-child{color:var(--blue-300)}
   .lh__c--r > span:first-child{color:var(--orange-500)}
   .lh__c{position:relative;display:block}
-  .lh__c > span{display:block;white-space:nowrap}
-  .lh__c--r{text-align:right;align-self:flex-end}
+  .lh__c{text-wrap:balance}
+  .lh__c > span{display:inline}
+  .lh__c--r{text-align:right;align-self:flex-end;max-width:11em}
   .lh__foot::before,.lh__foot::after{content:"";position:absolute;bottom:0;width:60%;height:140%;z-index:-1;pointer-events:none}
   .lh__foot::before{left:0;background:radial-gradient(90% 70% at 0% 100%,rgba(5,162,225,.30),transparent 75%)}
   .lh__foot::after{right:0;background:radial-gradient(90% 70% at 100% 100%,rgba(238,114,43,.24),transparent 75%)}
@@ -207,12 +208,15 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
     .lh{display:block;height:100svh;min-height:620px;max-height:1100px}
     .lh__stage{position:absolute;inset:0;min-height:0}
     .lh__stage::after{display:none}
-    .lh__word{top:calc(var(--nav-h) + 5vh)}
-    .lh__person{height:75%}
+    .lh__word{top:calc(var(--nav-h) + 3vh)}
+    .lh__person{height:82%;bottom:-4%}
     .lh__foot{position:absolute;inset:auto 0 0;display:block;margin:0;padding:0 var(--gutter) 40px;background:none;height:46%}
     .lh__c--r{align-self:auto}
-    .lh__corners{position:absolute;inset:auto var(--lh-r,var(--gutter)) 40px var(--lh-l,var(--gutter));flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px;width:auto;font-size:clamp(1.55rem,2.6vw,2.5rem);line-height:1.04}
-    .lh__go{position:absolute;left:50%;bottom:40px;transform:translateX(-50%)}
+    /* jak na Fizjoterapii i Treningu: hasło w lewym dole i w prawym dole, w tej samej wielkości co tam nagłówek hero */
+    .lh__corners{position:absolute;inset:auto var(--gutter) 64px var(--gutter);flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px;width:auto;font-size:clamp(2.6rem,3.9vw,4.25rem);line-height:1}
+    .lh__c{width:min(33vw,520px);max-width:none}
+    .lh__c > span{display:block}
+    .lh__go{position:absolute;left:50%;bottom:64px;transform:translateX(-50%)}
     .lh__go:active{transform:translateX(-50%) scale(.97)}
     .lh__foot::before,.lh__foot::after{width:40%;height:100%}
     .lh__foot::before{background:radial-gradient(100% 90% at 0% 100%,rgba(5,162,225,.40),rgba(5,162,225,.08) 50%,transparent 78%)}
@@ -277,8 +281,8 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
   .btns :global(.btn svg:first-child){width:18px;height:18px}
 
   /* ——— odstępy: na stronie głównej sekcje bliżej siebie ——— */
-  :global(.t-home main .section){padding-block:clamp(64px,8vw,120px)}
-  :global(.t-home main .section--tight){padding-block:clamp(48px,6vw,88px)}
+  :global(.t-home main .section){padding-block:clamp(56px,6vw,96px)}
+  :global(.t-home main .section--tight){padding-block:clamp(44px,5vw,72px)}
 
   /* ——— Trochę o mnie ——— */
   .about__t{color:var(--text)}
@@ -306,7 +310,9 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
     .op__h{font-size:clamp(2.3rem,3.6vw,3.2rem);padding-bottom:.08em}
     .op__wall{margin-top:28px}
     /* zdjęcie obok przycisków karuzeli, palec w górę na opinie */
-    .op__kuba{position:relative;z-index:0;width:340px;margin:-70px 1% 0 auto}
+    .op__kuba{position:relative;z-index:0;width:270px;margin:-56px 1% 0 auto}
+    /* mniej pustego miejsca pod zdjęciem wskazującym na opinie */
+    .op + .section{margin-top:-120px}
   }
 
   /* ——— Od czego zacząć ——— */
@@ -319,9 +325,9 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
   .back__btns{display:grid;gap:12px;margin-top:4px}
   .back__btns .btn{width:100%;justify-content:center}
   @media (min-width:768px){
-    .back{padding-top:190px}
+    .back{padding-top:160px}
     .back__bar{padding:44px 48px}
-    .back__kuba{width:300px;top:-190px;right:56px}
+    .back__kuba{width:250px;top:-160px;right:56px}
     .back__btns{display:flex;flex-wrap:wrap}
     .back__btns .btn{width:auto}
   }
@@ -335,8 +341,8 @@ const picSet = (x: (typeof tiles)[number]) => (x.yt ? undefined : `/img/${x.img}
     h.classList.add('lh-js');
     const fit = () => {
       const vw = h.clientWidth;
-      // mniejszy znak marki: na telefonie ok. 3/4 szerokości, na komputerze ok. 45%
-      const target = vw < 768 ? (vw - 32) * 0.78 : Math.min(vw * 0.46, 860);
+      // mały znak marki (uwaga kolegi: i tak wiadomo, na jaką stronę się weszło): telefon ok. 60% szerokości, komputer ok. 1/4
+      const target = vw < 768 ? (vw - 32) * 0.58 : Math.min(vw * 0.25, 420);
       hero.querySelectorAll<HTMLElement>('[data-fit]').forEach((el) => {
         const mark = el.querySelector<HTMLElement>('.lh__mark') || el;
         el.style.fontSize = '100px';
