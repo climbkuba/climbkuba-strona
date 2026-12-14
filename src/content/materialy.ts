@@ -285,7 +285,7 @@ export const mat = {
     toc: 'Spis treści', tags: 'Tagi', step: 'krok', of: 'z', hubsLabel: 'Tematy', catalog: 'Wszystkie materiały',
     minRead: 'min czytania', minFilm: 'min', pages: 'stron', pdfTag: 'PDF', filmTag: 'film',
     pathDone: 'Ścieżka ukończona', or: 'albo', mark: 'Oznacz jako', allMaterials: 'Wszystkie materiały',
-    date: '2026-11-14',
+    date: '2026-12-14',
   },
 };
 export const youtubeChannel = 'https://www.youtube.com/@climbkuba';

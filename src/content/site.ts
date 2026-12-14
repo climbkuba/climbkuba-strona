@@ -11,7 +11,7 @@ export const site = {
   calendarUrl: null as string | null,
   // Formularz Tally (zgłoszenie do programu). Do adresu dopisywany jest parametr zrodlo.
   tallyUrl: 'https://tally.so/r/Ge9jyQ' as string | null,
-  // Adres osadzenia formularza (ładowany dopiero po zgodzie w banerze cookies)
+  // Adres osadzenia formularza (ładuje się od razu, bez blokady w banerze cookies)
   tallyEmbed: 'https://tally.so/embed/Ge9jyQ?alignLeft=1&transparentBackground=1&dynamicHeight=1',
   tallyTitle: 'Zgłoszenie do programu treningowego',
 };
@@ -276,7 +276,7 @@ export const trening = {
 export const cookies = {
   title: 'Cookies',
   // Ostatnie zdanie wskazuje Politykę prywatności: link dojdzie, gdy powstanie strona polityki.
-  text: 'Strona korzysta z plików cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z opiniami. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
+  text: 'Strona korzysta z plików cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: kalendarz rezerwacji Google i filmy z opiniami. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
   accept: 'Akceptuję',
   reject: 'Odrzucam',
   blocked: {
