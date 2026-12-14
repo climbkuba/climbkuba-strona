@@ -25,7 +25,7 @@ export const spots = {
 };
 
 export const videos = [
-  { id: 'mBbMSTsFJ4k', title: 'Boli Cię bark, idziesz na rezonans i co dalej z tym wynikiem?', t: 1046 },
+  { id: '5omHGvj_VXI', title: 'Wzmocnij barki na ściance (bez siłowni)' },
   { id: 'deLpsq1WiNY', title: 'Pogoń za progresem we wspinaczce, o czym warto pamiętać!' },
   { id: 'HEYJh6UtNDE', title: 'Urazy troczków - wszystko co musisz wiedzieć!' },
 ];
