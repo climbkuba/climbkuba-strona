@@ -56,7 +56,7 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
             </div>
           </div>
           {m.yt ? (
-            <a class="mat__media" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen style={`view-transition-name:m-${m.slug}`}>
+            <a class="mat__media" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen data-yt={m.yt} data-yt-title={m.filmTitle || m.h1} style={`view-transition-name:m-${m.slug}`}>
               <img src={`${img}-960.webp`} srcset={`${img}-480.webp 480w, ${img}-960.webp 960w`} sizes="(min-width: 1000px) 560px, 92vw" width="960" height="540" alt={`Miniatura filmu: ${m.filmTitle || m.h1}`} fetchpriority="high" decoding="async" />
               <span class="mat__playbig" aria-hidden="true"><Icon name="play" /></span>
               <span class="mat__cap"><Icon name="yt" /><span>{mat.watch}</span>{m.minutes ? <span class="mat__dim">{`${m.minutes} ${mat.ui.minFilm}`}</span> : null}</span>

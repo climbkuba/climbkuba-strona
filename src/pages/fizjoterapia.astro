@@ -73,7 +73,7 @@ const jsonld = [
         </article>
       </div>
       <p class="quiet mt-m" data-reveal>{f.end.matBark.text} <a href={f.end.matBark.href}>{f.end.matBark.link}</a></p>
-      <a class="feature mt-l" href={featHref} target="_blank" rel="noopener" data-reveal="clip">
+      <a class="feature mt-l" href={featHref} target="_blank" rel="noopener" data-yt={feat.id} data-yt-title={feat.title} data-reveal="clip">
         <img src={`/img/yt-${feat.id}.webp`} width="1280" height="720" alt="" loading="lazy" decoding="async" />
         <span class="feature__body">
           <span class="yt__play" aria-hidden="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></span>

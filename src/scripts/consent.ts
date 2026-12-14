@@ -1,5 +1,5 @@
 // Baner cookies (biblioteka vanilla-cookieconsent, MIT). Wybór zapisuje się tylko w przeglądarce odwiedzającego.
-// Osadzenia (Facebook, kalendarz Google, formularz Tally) ładują się dopiero po kliknięciu "Akceptuję".
+// Osadzenia (Facebook, kalendarz Google, formularz Tally, filmy z YouTube) ładują się dopiero po kliknięciu "Akceptuję".
 // Link "Ustawienia cookies" w stopce (data-cc="show-consentModal") otwiera baner ponownie.
 import 'vanilla-cookieconsent/dist/cookieconsent.css';
 import * as CookieConsent from 'vanilla-cookieconsent';
@@ -80,8 +80,74 @@ function loadEmbeds() {
   dispatchEvent(new Event('ck-layout'));
 }
 
+/* ---------- Filmy z YouTube: odtwarzanie na miejscu ----------
+   Elementy z data-yt (miniatury) to zwykłe linki do YouTube. Po kliknięciu, jeśli jest zgoda na cookies,
+   w miejscu miniatury pojawia się odtwarzacz (youtube-nocookie.com) i film startuje. Bez zgody pokazujemy
+   prośbę o zgodę i link do YouTube. */
+const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+let pendingYt: HTMLElement | null = null;
+
+// Link zamieniamy na <div> o tych samych klasach (ramka odtwarzacza nie może być w środku linku)
+function ytShell(a: HTMLElement) {
+  const box = document.createElement('div');
+  box.className = a.className;
+  box.classList.add('yt-on');
+  const st = a.getAttribute('style');
+  if (st) box.setAttribute('style', st);
+  ['ytId', 'ytStart', 'ytTitle', 'ytHref'].forEach((k) => { if (a.dataset[k] !== undefined) box.dataset[k] = a.dataset[k]; });
+  box.dataset.ytId = a.dataset.yt || a.dataset.ytId || '';
+  box.dataset.ytHref = (a as HTMLAnchorElement).href || a.dataset.ytHref || '';
+  box.innerHTML = a.innerHTML;
+  a.replaceWith(box);
+  // w kafelkach z tytułem (rząd filmów) odtwarzacz wchodzi w miejsce miniatury, tytuł zostaje pod spodem
+  return { box, stage: (box.querySelector('.yt__thumb') as HTMLElement) || box };
+}
+
+function ytPlay(a: HTMLElement) {
+  const { box, stage } = a.classList.contains('yt-on') ? { box: a, stage: (a.querySelector('.yt__thumb') as HTMLElement) || a } : ytShell(a);
+  const id = box.dataset.ytId!;
+  const start = parseInt(box.dataset.ytStart || '0', 10);
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`;
+  f.title = box.dataset.ytTitle || 'Film na YouTube';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.className = 'yt-frame';
+  if (stage === box) [...box.children].forEach((c) => c.remove());
+  else stage.innerHTML = '';
+  stage.append(f);
+  dispatchEvent(new Event('ck-layout'));
+}
+
+function ytAsk(a: HTMLElement) {
+  const { box, stage } = a.classList.contains('yt-on') ? { box: a, stage: (a.querySelector('.yt__thumb') as HTMLElement) || a } : ytShell(a);
+  if (stage.querySelector('.yt-gate')) return;
+  const v = cookies.blocked.video;
+  const g = document.createElement('div');
+  g.className = 'yt-gate';
+  g.innerHTML = `<p>${esc(v.text)}</p><div class="yt-gate__act"><button class="btn btn--sm" type="button">${esc(v.btn)}</button><a class="gate__link" href="${esc(box.dataset.ytHref || '')}" target="_blank" rel="noopener">${esc(v.link)}</a></div>`;
+  g.querySelector('button')!.addEventListener('click', () => {
+    pendingYt = box;
+    CookieConsent.acceptCategory('embeds');
+  });
+  stage.append(g);
+  g.querySelector('button')!.focus();
+}
+
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-yt]');
+  if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (CookieConsent.acceptedCategory('embeds')) ytPlay(a);
+  else ytAsk(a);
+});
+
 const sync = () => {
-  if (CookieConsent.acceptedCategory('embeds')) loadEmbeds();
+  if (CookieConsent.acceptedCategory('embeds')) {
+    loadEmbeds();
+    if (pendingYt) { const b = pendingYt; pendingYt = null; ytPlay(b); }
+  }
   else if (root.classList.contains('embeds-on')) location.reload();
 };
 
