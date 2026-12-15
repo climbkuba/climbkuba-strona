@@ -103,6 +103,10 @@ import Icon from './Icon.astro';
     :global(.t-home main) .hh .hh__go{grid-area:go;order:0;justify-self:start;margin-top:4px}
     .hh .hh__loc{grid-area:loc;justify-self:end;font-size:clamp(.85rem,3.9vw,.95rem);margin-top:4px;white-space:nowrap}
   }
+  @media (max-width:349px){
+    .hh .hh__ui{grid-template-areas:"lab lab" "h h" "go go" "loc loc"}
+    .hh .hh__loc{justify-self:start;margin-top:0}
+  }
 </style>
 
 <script>
