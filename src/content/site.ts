@@ -191,7 +191,7 @@ export const trening = {
   pricing: {
     label: 'CENNIK',
     titleStat: 'WARIANTY I CENY',
-    titleOnline: 'CENA PROGRAMU',
+    titleOnline: 'CENNIK',
     leadStat: 'Warianty różnią się tym, ile planu robisz sam, a ile pod moim okiem. Pierwsze 4 tygodnie kosztują więcej, bo układam plan od zera, a spotkanie startowe trwa 2 h. Przy 12 tygodniach z góry płacisz mniej i masz zarezerwowane miejsce.',
     leadOnline: 'Pierwsze 4 tygodnie kosztują więcej, bo układam plan od zera, a spotkanie startowe trwa 1,5 h (kolejne konsultacje trwają 1 h). Przy 12 tygodniach z góry płacisz mniej i masz zarezerwowane miejsce.',
     plans: {

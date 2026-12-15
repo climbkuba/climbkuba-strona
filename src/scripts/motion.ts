@@ -66,7 +66,22 @@ function setMode(mode: string, byUser = false) {
     if (byUser) refreshSoon(60);
   });
 }
-$$('[data-mode-btn]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.modeBtn!, true)));
+// Po kliknięciu przełącznika zmienia się treść nad nim (inne nagłówki, karty), więc strona by „skakała”.
+// Pilnujemy, żeby kliknięty przycisk został dokładnie w tym samym miejscu na ekranie.
+function keepPlace(el: HTMLElement, top: number) {
+  const d = el.getBoundingClientRect().top - top;
+  if (Math.abs(d) < 1) return;
+  const y = window.scrollY + d;
+  if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+  else window.scrollTo(0, y);
+}
+$$('[data-mode-btn]').forEach((b) => b.addEventListener('click', () => {
+  const top = b.getBoundingClientRect().top;
+  setMode(b.dataset.modeBtn!, true);
+  keepPlace(b, top);
+  requestAnimationFrame(() => keepPlace(b, top));
+  setTimeout(() => keepPlace(b, top), 150);
+}));
 if ($('[data-mode-btn]')) setMode(root.dataset.mode || 'stat');
 addEventListener('resize', placeAllPills);
 document.fonts?.ready.then(placeAllPills);
