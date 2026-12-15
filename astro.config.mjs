@@ -48,5 +48,5 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { inlineStylesheets: 'auto' },
   // Mapa strony: /sitemap-index.xml (bez podstrony formularza zgłoszeniowego)
-  integrations: [sitemap({ filter: (page) => !page.includes('/trening/zgloszenie/') }), noDsStore, privacyPdf],
+  integrations: [sitemap({ filter: (page) => !page.includes('/trening/zgloszenie/') && !page.includes('/propozycje-') }), noDsStore, privacyPdf],
 });

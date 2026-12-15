@@ -1,0 +1,158 @@
+---
+// Hero strony głównej (układ 6): postać na środku, dwie specjalizacje po bokach, przycisk pod postacią.
+// m: numer propozycji układu na telefon (tylko podgląd /propozycje-telefon/), na stronie głównej brak.
+import Icon from './Icon.astro';
+interface Props { m?: number }
+const { m } = Astro.props;
+---
+<section class:list={["hh", m && `hh--m${m}`]} id="start" data-hh>
+  <i class="hh__light" aria-hidden="true"></i>
+  <figure class="hh__person"><img src="/img/hero/kuba.webp" width="1200" height="2000" alt="Jakub Urbańczyk, fizjoterapeuta i trener przygotowania motorycznego" fetchpriority="high" decoding="async" /></figure>
+  <i class="hh__shade" aria-hidden="true"></i>
+  <div class="hh__ui">
+    <h1 class="hh__h">
+      <span class="hh__g hh__g--l"><b><span>Fizjoterapia</span> <span>barku</span></b> <span class="hh__sub">i urazów wspinaczkowych</span></span>
+      <span class="hh__g hh__g--r"><b><span>Przygotowanie</span> <span>motoryczne</span></b> <span class="hh__sub">i trening dla wspinaczy</span></span>
+    </h1>
+    <div class="hh__bar">
+      <span class="hh__loc"><Icon name="pin" />Katowice / online</span>
+      <a class="btn hh__go" href="#menu">Zacznijmy <svg class="arr" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4v12M5 11l5 5 5-5"/></svg></a>
+      <span class="hh__lab">mgr fizjoterapii <b>Jakub Urbańczyk</b></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ——— Hero: postać na środku, dwie specjalizacje symetrycznie po bokach, przycisk pod postacią ———
+     Typografia: w każdej grupie gruby głos (800) i lekki (300) w stałej proporcji, ta sama skala po obu stronach;
+     krawędzie treści = krawędzie paska nawigacji (logo nad lewym napisem, przycisk nad prawym). */
+  .hh{position:relative;isolation:isolate;overflow:hidden;background:#0B0F14;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--gutter) 28px}
+  .hh__light{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+    radial-gradient(42% 46% at 50% 34%,rgba(5,162,225,.34),transparent 70%),
+    radial-gradient(60% 40% at 88% 6%,rgba(5,162,225,.30),transparent 70%),
+    radial-gradient(55% 50% at 4% 104%,rgba(238,114,43,.18),transparent 70%)}
+  .hh__person{position:absolute;z-index:-1;left:50%;top:calc(var(--nav-h) + 8px);height:74svh;aspect-ratio:1200/2000;margin:0;transform:translateX(-50%)}
+  .hh__person img{display:block;width:100%;height:100%}
+  .hh__shade{position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(11,15,20,.82) 42%,#0B0F14 78%)}
+  .hh__ui{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px}
+  .hh__h{margin:0;display:grid;gap:22px;text-transform:none}
+  .hh__g{display:grid;gap:.5rem}
+  .hh__g b{display:block;font:800 clamp(2rem,9.4vw,2.5rem)/.98 var(--font);letter-spacing:-.04em;color:var(--text)}
+  .hh__g b > span{display:block}
+  .hh__sub{font:300 clamp(1.2rem,5.4vw,1.45rem)/1.15 var(--font);letter-spacing:-.02em;color:var(--text-2)}
+  .hh__bar{display:grid;gap:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+  :global(.t-home main) .hh__go{order:-1;justify-self:stretch;min-height:62px;font-size:1.125rem;font-weight:700;text-transform:none;letter-spacing:0;margin-bottom:4px}
+  .hh__go .arr{width:20px;height:20px}
+  .hh__loc{display:inline-flex;align-items:center;gap:8px;font:500 1.0625rem/1.3 var(--font);color:var(--text-2)}
+  .hh__loc :global(svg){width:20px;height:20px;color:var(--blue-300);flex:none}
+  .hh__lab{font:500 1.0625rem/1.3 var(--font);color:var(--text-2)}
+  .hh__lab b{font-weight:700;color:var(--text)}
+
+  /* pasek u góry wyrównany do krawędzi treści hero: global.css (.t-home, .t-fizjo, .t-trening) */
+  @media (min-width:900px){
+    .hh{display:block;height:100svh;min-height:720px;max-height:1000px;padding:0}
+    .hh__person{top:calc(var(--nav-h) + 24px);height:118%}
+    .hh__shade{height:34%;background:linear-gradient(to bottom,transparent,rgba(11,15,20,.75) 60%,#0B0F14)}
+    .hh__ui{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0;padding:calc(var(--nav-h) + 24px) calc(var(--gutter) + 24px) 32px}
+    .hh__h{display:contents}
+    .hh__g{grid-row:1;align-self:center;margin-top:4vh;gap:.9rem}
+    .hh__g--l{grid-column:1;justify-self:start;text-align:left}
+    .hh__g--r{grid-column:2;justify-self:end;text-align:right}
+    .hh__g b{font-size:clamp(2.4rem,3.4vw,3.6rem);line-height:.96}
+    .hh__sub{font-size:clamp(1.3rem,1.8vw,1.9rem);line-height:1.12;white-space:nowrap}
+    .hh__bar{grid-column:1/-1;grid-row:2;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding-top:22px}
+    :global(.t-home main) .hh__go{order:0;justify-self:center;min-height:66px;padding:0 44px;font-size:1.1875rem;margin:0}
+    .hh__loc{justify-self:start;font-size:1.125rem}
+    .hh__loc :global(svg){width:22px;height:22px}
+    .hh__lab{justify-self:end;font-size:1.125rem}
+  }
+
+  /* jedno spokojne wejście: światło i postać, potem napisy, na końcu dolny pasek */
+  :global(.hh-js) .hh__person{opacity:0;transform:translate(-50%,6%)}
+  :global(.hh-js) .hh__light,:global(.hh-js) .hh__g,:global(.hh-js) .hh__bar{opacity:0}
+  :global(.hh-js) .hh__g{translate:0 12px}
+  :global(.hh-play) .hh__light{opacity:1;transition:opacity 1.6s ease-out}
+  :global(.hh-play) .hh__person{opacity:1;transform:translate(-50%,0);transition:transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.2s ease-out}
+  :global(.hh-play) .hh__g{opacity:1;translate:0 0;transition:opacity 1.2s ease-out .5s,translate 1.4s cubic-bezier(.16,1,.3,1) .5s}
+  :global(.hh-play) .hh__g--r{transition-delay:.65s}
+  :global(.hh-play) .hh__bar{opacity:1;transition:opacity 1s ease-out 1s}
+  @media (prefers-reduced-motion:reduce){
+    :global(.hh-js) .hh__person,:global(.hh-js) .hh__light,:global(.hh-js) .hh__g,:global(.hh-js) .hh__bar{opacity:1!important;transition:none!important;translate:none!important}
+    :global(.hh-js) .hh__person{transform:translateX(-50%)!important}
+  }
+
+
+  /* ——— PROPOZYCJE UKŁADU NA TELEFON (tylko podgląd /propozycje-telefon/1–3/) ——— */
+  @media (max-width:899px){
+    /* wspólne: przycisk „Zacznijmy” w pasku u góry pojawia się dopiero, gdy hero zniknie z ekranu (bez dwóch takich samych przycisków naraz) */
+    :global(html.hhm:not(.hh-past) .nav__cta .btn){opacity:0;visibility:hidden;transform:scale(.92)}
+    :global(html.hhm .nav__cta .btn){transition:opacity .3s ease,transform .3s ease,visibility .3s}
+    /* wspólne: normalnej wielkości przycisk zamiast paska na całą szerokość */
+    :global(.t-home main) .hh[class*="hh--m"] .hh__go{min-height:52px;padding:0 28px;font-size:1rem;margin:0}
+    .hh[class*="hh--m"] .hh__go .arr{width:18px;height:18px}
+
+    /* 1: zdjęcie u góry, tekst pod nim (nic nie zasłania koszulki); nazwisko jako mała etykieta nad specjalizacjami */
+    .hh--m1 .hh__person{height:50svh;top:calc(var(--nav-h) + 12px)}
+    .hh--m1 .hh__shade{height:60%;background:linear-gradient(to bottom,transparent,rgba(11,15,20,.92) 30%,#0B0F14 52%)}
+    .hh--m1 .hh__ui{gap:14px}
+    .hh--m1 .hh__bar{display:contents}
+    .hh--m1 .hh__lab{order:-1;font:600 .75rem/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-300)}
+    .hh--m1 .hh__lab b{font-weight:700;color:inherit}
+    .hh--m1 .hh__h{gap:16px}
+    .hh--m1 .hh__g{gap:.3rem}
+    .hh--m1 .hh__g b{font-size:clamp(1.55rem,7.2vw,1.85rem);line-height:1}
+    .hh--m1 .hh__sub{font-size:clamp(1rem,4.4vw,1.125rem)}
+    :global(.t-home main) .hh--m1 .hh__go{order:1;align-self:flex-start;margin-top:6px}
+    .hh--m1 .hh__loc{order:2;font-size:.95rem}
+
+    /* 2: jak na komputerze, tylko mniejsze: dwie grupy symetrycznie w dolnych rogach, przycisk na środku pod postacią */
+    .hh--m2 .hh__person{height:68svh}
+    .hh--m2 .hh__shade{height:44%}
+    .hh--m2 .hh__ui{gap:16px}
+    .hh--m2 .hh__h{grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+    .hh--m2 .hh__g{gap:.35rem}
+    .hh--m2 .hh__g--r{text-align:right}
+    .hh--m2 .hh__g b{font-size:clamp(1.02rem,4.8vw,1.25rem);line-height:1.02;letter-spacing:-.03em}
+    .hh--m2 .hh__sub{font-size:clamp(.82rem,3.7vw,.95rem);line-height:1.25;letter-spacing:-.01em}
+    .hh--m2 .hh__sub{max-width:9em}
+    .hh--m2 .hh__g--r .hh__sub{justify-self:end}
+    .hh--m2 .hh__bar{justify-items:center;text-align:center;gap:10px;padding-top:18px}
+    :global(.t-home main) .hh--m2 .hh__go{justify-self:center;margin-bottom:6px}
+    .hh--m2 .hh__loc,.hh--m2 .hh__lab{font-size:.92rem}
+
+    /* 3: krótka lista: każda specjalizacja w dwóch liniach między cienkimi kreskami, pod spodem przycisk i miejsce w jednym rzędzie */
+    .hh--m3 .hh__person{height:62svh}
+    .hh--m3 .hh__shade{height:52%}
+    .hh--m3 .hh__ui{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"lab lab" "h h" "go loc";gap:14px 16px;align-items:center}
+    .hh--m3 .hh__bar{display:contents}
+    .hh--m3 .hh__lab{grid-area:lab;font:600 .75rem/1.3 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-300)}
+    .hh--m3 .hh__lab b{font-weight:700;color:inherit}
+    .hh--m3 .hh__h{grid-area:h;gap:0}
+    .hh--m3 .hh__g{gap:.2rem;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
+    .hh--m3 .hh__g--r{border-bottom:1px solid rgba(255,255,255,.12)}
+    .hh--m3 .hh__g b{font-size:clamp(1.18rem,5.5vw,1.4rem);line-height:1.1;letter-spacing:-.03em}
+    .hh--m3 .hh__g b > span{display:inline}
+    .hh--m3 .hh__sub{font-size:clamp(.95rem,4.2vw,1.05rem)}
+    :global(.t-home main) .hh--m3 .hh__go{grid-area:go;order:0;justify-self:start;margin-top:4px}
+    .hh--m3 .hh__loc{grid-area:loc;justify-self:end;font-size:.95rem;margin-top:4px}
+  }
+</style>
+
+<script>
+  // Jedno spokojne wejście hero, gdy zdjęcie i fonty są gotowe (najpóźniej po 2,5 s)
+  const h = document.documentElement;
+  const hero = document.querySelector<HTMLElement>('[data-hh]');
+  if (hero) {
+    h.classList.add('hh-js');
+    const img = hero.querySelector('img');
+    const play = () => requestAnimationFrame(() => h.classList.add('hh-play'));
+    Promise.all([document.fonts.ready, img?.decode ? img.decode().catch(() => {}) : Promise.resolve()]).then(play);
+    setTimeout(() => h.classList.add('hh-play'), 2500);
+    // propozycje na telefon: przycisk w pasku u góry dopiero po przewinięciu za hero
+    if (hero.className.includes('hh--m')) {
+      h.classList.add('hhm');
+      const go = hero.querySelector('.hh__go');
+      if (go) new IntersectionObserver(([e]) => h.classList.toggle('hh-past', !e.isIntersecting && e.boundingClientRect.top < 0)).observe(go);
+    }
+  }
+</script>
