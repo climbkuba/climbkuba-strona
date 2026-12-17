@@ -314,3 +314,5 @@ body:not(.t-home) .checks.checks--x .dot svg{color:#FF6B70!important}
 .t-trening #start{padding-top:clamp(48px,5vw,72px)}
 /* strona główna, „Trochę o mnie”: na telefonie bez zdjęcia (hero pokazuje już to samo zdjęcie) */
 @media (max-width:899px){.omnie__photo{display:none}}
+/* na telefonie wyśrodkowane zdanie wyglądało nierówno: wyrównanie do lewej, na całą szerokość */
+@media (max-width:767px){.statement--mid{text-align:left;text-wrap:pretty;max-width:none}}
