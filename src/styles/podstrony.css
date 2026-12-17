@@ -308,3 +308,7 @@ body:not(.t-home) .checks.checks--x .dot svg{color:#FF6B70!important}
 .first--online .first__main{gap:0}
 /* „Dla kogo nie jest ten program”: ramka z cytatem po prawej tej samej wysokości co nagłówek i lista po lewej, tekst w środku ramki */
 @media (min-width:900px){.grid2--not{align-items:stretch}.grid2--not .place-ok{align-content:center}}
+/* Trening: mniej pustego miejsca wokół opinii z Facebooka (Zasady współpracy → opinie → Rozpocznij współpracę), prośba właściciela 17.12.2026 */
+.fbwall-near{margin-top:clamp(28px,4vw,40px)}
+.t-trening #cennik{padding-bottom:clamp(40px,5vw,64px)}
+.t-trening #start{padding-top:clamp(48px,5vw,72px)}
