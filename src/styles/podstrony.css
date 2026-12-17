@@ -306,3 +306,5 @@ body:not(.t-home) .checks.checks--x .dot svg{color:#FF6B70!important}
 /* „Zaczynamy od 4 tygodni” (Online): tekst po lewej, zdjęcie po prawej, bez rzędu kafelków */
 @media (min-width:900px){.first--online{grid-template-areas:"main photo";grid-template-rows:auto}.first--online .first__photo{min-height:380px}}
 .first--online .first__main{gap:0}
+/* „Dla kogo nie jest ten program”: ramka z cytatem po prawej tej samej wysokości co nagłówek i lista po lewej, tekst w środku ramki */
+@media (min-width:900px){.grid2--not{align-items:stretch}.grid2--not .place-ok{align-content:center}}
