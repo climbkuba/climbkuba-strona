@@ -287,3 +287,5 @@ body:not(.t-home) .checks.checks--x .dot{background:rgba(229,72,77,.18)!importan
 .head--fit{container-type:inline-size}
 .h1--fit{font-size:min(3rem,9.3cqi);line-height:1;white-space:nowrap}
 body:not(.t-home) .checks.checks--x .dot svg{color:#FF6B70!important}
+/* Fizjoterapia: „DLA KOGO NIE JEST / TA WSPÓŁPRACA” zawsze w dwóch linijkach (na wąskim ekranie napis się zmniejsza, zamiast łamać) */
+.h1--two{font-size:min(var(--fs-h1),9.3cqi);white-space:nowrap}

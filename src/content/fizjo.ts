@@ -80,15 +80,14 @@ export const fizjo = {
     under: 'Opinie pochodzą z mojego profilu na Facebooku.',
   },
   method: {
-    // Nagłówek i punkty po uwagach kolegi (17.12.2026): sekcja „Jak pracujemy” jako „Dla kogo ta współpraca nie jest”.
-    // Pogrubione początki punktów: propozycja zaakceptowana przez właściciela; dalsze zdania to jego wcześniejsze teksty.
-    title: 'Dla kogo ta współpraca nie jest',
+    // Nagłówek i kafle: teksty właściciela (17.12.2026), dwie linijki nagłówka jak w jego wersji.
+    title: ['Dla kogo nie jest', 'ta współpraca'],
     stages: ['Rehabilitacja', 'Trening', 'Przygotowanie motoryczne'],
     caption: 'Plan zaczyna się od ćwiczeń rehabilitacyjnych i z czasem coraz bardziej przypomina trening w Twoim sporcie.',
     points: [
-      { ic: 'refer', h: 'Szukasz zabiegów fizykalnych albo terapii manualnej.', t: 'Nie wykonuję ich. Jeśli taka forma pracy jest dla Ciebie ważna i widzę, że będzie korzystna w Twojej sytuacji, skieruję Cię do specjalisty, który zrobi to lepiej ode mnie.' },
-      { ic: 'load', h: 'Chcesz tylko przeczekać ból w odpoczynku.', t: 'Tkankę po urazie odbudowujemy obciążeniem dopasowanym do tego, co aktualnie toleruje, a potem obciążamy ją tak, jak wymaga tego sport, do którego wracasz.' },
-      { ic: 'proof', h: 'Szukasz metod bez potwierdzenia w badaniach.', t: 'Pracuję ćwiczeniami, bo w wielu dolegliwościach, zgodnie z aktualnymi wytycznymi i dowodami naukowymi, jest to interwencja pierwszego wyboru.' },
+      { ic: 'refer', h: 'Szukasz masaży albo zabiegów fizykalnych.', t: 'Nie wykonuję ich. Nie pracujemy na kozetce, tylko na sali treningowej. Jeśli taka forma pracy jest dla Ciebie ważna, skieruję Cię do specjalisty, który zrobi to lepiej ode mnie.' },
+      { ic: 'clock', h: 'Oczekujesz szybkiej poprawy w dolegliwościach przewlekłych.', t: 'Szybkie efekty czasem się zdarzają, ale bardzo rzadko. Wiele dolegliwości bólowych wymaga kilku tygodni rzetelnej pracy, a czasem dłużej, więc nie obiecuję szybkich efektów.' },
+      { ic: 'fork', h: 'Przychodzisz po konkretną terapię.', t: 'Fizjoterapia to nie koncert życzeń. Po diagnostyce przedstawiam Ci możliwe ścieżki zgodne z aktualnymi dowodami naukowymi, razem z plusami i minusami każdego z podejść. Decyzję, co wdrażamy, podejmujemy razem, w oparciu o Twoje preferencje, oczekiwania i stan zdrowia. Nie dostajesz gotowych rozwiązań.' },
     ],
     aLabel: 'W pracy stawiam na',
     // [na co stawiam, łącznik, zamiast czego]
