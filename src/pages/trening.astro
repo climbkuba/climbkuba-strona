@@ -15,16 +15,15 @@ import VideoOpinion from '../components/VideoOpinion.astro';
 import JakZaczac from '../components/JakZaczac.astro';
 import { videoOpinions } from '../content/opinie-wideo';
 import { fizjo } from '../content/fizjo';
-import { trening as t, spots, site, cookies } from '../content/site';
+import { trening as t, site, cookies } from '../content/site';
 
 const plans = t.pricing.plans;
 const zl = (n: number) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 const planList = [
-  { key: '1:1', v: 'stat', p: plans['1:1'], s: spots['1:1'] },
-  { key: 'hybryda', v: 'stat', p: plans.hybryda, s: spots.hybryda },
-  { key: 'online', v: 'online', p: plans.online, s: spots.online },
+  { key: '1:1', v: 'stat', p: plans['1:1'] },
+  { key: 'hybryda', v: 'stat', p: plans.hybryda },
+  { key: 'online', v: 'online', p: plans.online },
 ] as const;
-const spotOf = (k: string) => (spots as Record<string, { free: number | null; total: number }>)[k];
 
 // Plakietka pierwszego kroku rozbita na trzy pola: [liczba, podpis]
 const badge = t.intro.badge.split(' · ').map((part) => {
@@ -63,7 +62,7 @@ const jsonld = [
   description={t.hero.lead}
   current="trening"
   ogImage="/img/wspinanie-przewieszenie-1080.webp"
-  cta={{ href: '#start', label: t.how.title }}
+  cta={{ href: '/trening/zgloszenie/', label: t.hero.cta }}
 >
   <!-- 1. HERO: wielkie słowo za postacią, światło z góry, hasło w lewym dole, tekst i przycisk w prawym dole -->
   <section class="wh wh--o" data-wh>
@@ -76,13 +75,63 @@ const jsonld = [
     <div class="wh__r">
       <p class="wh__body wh__rv" style="--d:3">{t.hero.lead}</p>
       <div class="wh__cta wh__rv" style="--d:4">
-        <a class="btn" href="#start">{t.hero.cta} <Arrow /></a>
+        <a class="btn" href="/trening/zgloszenie/" data-track="cta_click" data-track-label="trening_hero">{t.hero.cta} <Arrow /></a>
         <span class="wh__note"><span data-v="stat">{t.hero.safeStat}</span><span data-v="online">{t.hero.safeOnline}</span></span>
       </div>
     </div>
   </section>
 
-  <!-- 4. PRZYKŁADOWE JEDNOSTKI -->
+  <!-- 2. KTO CIĘ PROWADZI (zaraz pod hero, uwagi kolegi 17.12.2026; na telefonie bez zdjęcia) -->
+  <section class="section section--tight">
+    <div class="wrap grid2 grid2--57 grid2--center">
+      <div class="frame frame--45 m-hide" data-reveal="clip" data-parallax="6">
+        <img src="/img/kuba-scianka.webp" width="1200" height="1799" alt="Jakub Urbańczyk na ściance boulderowej" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%" />
+      </div>
+      <div class="flow" style="--flow:26px">
+        <div class="head">
+          <h2 class="h1" data-split>{t.who.title[0]}<br />{t.who.title[1]}</h2>
+          <i class="rule" data-reveal="line"></i>
+        </div>
+        <p class="lead" data-reveal>{t.who.text}</p>
+        <p data-reveal><a class="tlink" href="/o-mnie/">{fizjo.about.more} <Arrow /></a></p>
+        <div>
+          <h3 class="h3" style="margin-bottom:16px">{t.who.recordsLabel}</h3>
+          <div class="stats">
+            {t.who.records.map((r) => (
+              <div class="stat" data-reveal>
+                <b>{r.pre}<span data-count={r.n}>{r.n}</span><small>kg</small></b>
+                <span>{r.l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. OPINIE (pod „Kto cię prowadzi”) -->
+  <section class="section section--tight" id="opinie">
+    <div class="wrap">
+      <div class="head">
+        <h2 class="h1" data-split>{t.proof.title}</h2>
+        <i class="rule" data-reveal="line"></i>
+      </div>
+      <div class="wall mt-l">
+        <div class="wall__video" data-reveal><VideoOpinion v={videoOpinions.trening[1]} /></div>
+        <div class="wall__msgs">
+          <div class="wall__col" data-drift="34">
+            <Msg n={3} data-reveal /><Msg n={5} data-reveal /><Msg n={2} data-reveal />
+          </div>
+          <div class="wall__col" data-drift="-34">
+            <Msg n={6} data-reveal /><Msg n={4} data-reveal /><Msg n={7} data-reveal />
+          </div>
+        </div>
+      </div>
+      <div class="center mt-l" data-reveal><Cta /></div>
+    </div>
+  </section>
+
+  <!-- 4. PRZYKŁADOWE JEDNOSTKI (pod opiniami) -->
   <section class="section" id="plan">
     <div class="wrap">
       <div class="grid2 grid2--center">
@@ -150,57 +199,7 @@ const jsonld = [
     </div>
   </section>
 
-  <!-- 5. OPINIE (pod przykładowymi jednostkami) -->
-  <section class="section section--tight" id="opinie">
-    <div class="wrap">
-      <div class="head">
-        <h2 class="h1" data-split>{t.proof.title}</h2>
-        <i class="rule" data-reveal="line"></i>
-      </div>
-      <div class="wall mt-l">
-        <div class="wall__video" data-reveal><VideoOpinion v={videoOpinions.trening[1]} /></div>
-        <div class="wall__msgs">
-          <div class="wall__col" data-drift="34">
-            <Msg n={3} data-reveal /><Msg n={5} data-reveal /><Msg n={2} data-reveal />
-          </div>
-          <div class="wall__col" data-drift="-34">
-            <Msg n={6} data-reveal /><Msg n={4} data-reveal /><Msg n={7} data-reveal />
-          </div>
-        </div>
-      </div>
-      <div class="center mt-l" data-reveal><Cta /></div>
-    </div>
-  </section>
-
-  <!-- 6. KTO CIĘ PROWADZI -->
-  <section class="section section--tight">
-    <div class="wrap grid2 grid2--57 grid2--center">
-      <div class="frame frame--45" data-reveal="clip" data-parallax="6">
-        <img src="/img/kuba-scianka.webp" width="1200" height="1799" alt="Jakub Urbańczyk na ściance boulderowej" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%" />
-      </div>
-      <div class="flow" style="--flow:26px">
-        <div class="head">
-          <h2 class="h1" data-split>{t.who.title[0]}<br />{t.who.title[1]}</h2>
-          <i class="rule" data-reveal="line"></i>
-        </div>
-        <p class="lead" data-reveal>{t.who.text}</p>
-        <p data-reveal><a class="tlink" href="/o-mnie/">{fizjo.about.more} <Arrow /></a></p>
-        <div>
-          <h3 class="h3" style="margin-bottom:16px">{t.who.recordsLabel}</h3>
-          <div class="stats">
-            {t.who.records.map((r) => (
-              <div class="stat" data-reveal>
-                <b>{r.pre}<span data-count={r.n}>{r.n}</span><small>kg</small></b>
-                <span>{r.l}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. 12 TYGODNI: przełącznik trybu (wspólny z cennikiem), role, cztery kafelki procesu -->
+  <!-- 5. 12 TYGODNI: przełącznik trybu (wspólny z cennikiem), role, cztery kafelki procesu -->
   <section class="section" id="proces">
     <div class="wrap">
       <div class="proc__top">
@@ -252,11 +251,10 @@ const jsonld = [
           </li>
         ))}
       </ol>
-      <p class="proc__after" data-reveal>{t.weeks.after}</p>
     </div>
   </section>
 
-  <!-- 8. PIERWSZY KROK + BEZPIECZNY START -->
+  <!-- 6. PIERWSZY KROK (ramka „Bezpieczny start” usunięta: powtarzała trening wstępny) -->
   <section class="section section--tight">
     <div class="wrap flow" style="--flow:18px">
       <div class="first card--ember glow" data-v="stat">
@@ -294,23 +292,16 @@ const jsonld = [
           <p class="lead">{t.intro.textOnline}</p>
         </div>
       </div>
-
-      <div class="safebox glow" data-reveal>
-        <h3 class="h3">{t.intro.safeLabel}</h3>
-        <ul class="checks safebox__list" data-list>
-          {t.intro.safe.map((s) => <li data-v={s.v || undefined}><Check /><span>{s.t}</span></li>)}
-        </ul>
-      </div>
       <div class="center mt-m" data-reveal><Cta /></div>
     </div>
   </section>
 
-  <!-- 10. DLA KOGO NIE -->
+  <!-- 7. DLA KOGO NIE (czerwone iksy) -->
   <section class="section section--tight">
     <div class="wrap grid2">
       <div class="flow" style="--flow:26px">
-        <div class="head">
-          <h2 class="h1" data-split>{t.not.title[0]}<br />{t.not.title[1]}</h2>
+        <div class="head head--fit">
+          <h2 class="h1 h1--fit" data-split>{t.not.title[0]}<br />{t.not.title[1]}</h2>
           <i class="rule" data-reveal="line"></i>
         </div>
         <p class="strong" data-reveal>{t.not.lead}</p>
@@ -322,7 +313,7 @@ const jsonld = [
     </div>
   </section>
 
-  <!-- 9. CENNIK -->
+  <!-- 8. CENNIK, pod nim zasady współpracy i opinie z Facebooka -->
   <section class="section" id="cennik">
     <div class="wrap">
       <div class="grid2 grid2--center">
@@ -344,13 +335,10 @@ const jsonld = [
 
       {(['stat', 'online'] as const).map((mode) => (
         <div class:list={['plans mt-l', mode === 'online' && 'plans--one']} data-v={mode}>
-          {planList.filter((x) => x.v === mode).map(({ p, s }, i) => (
+          {planList.filter((x) => x.v === mode).map(({ p }, i) => (
             <article class:list={['card card--lg plan glow', i === 0 && 'card--tone']} data-reveal={mode === 'stat' ? '' : undefined}>
               <div class="plan__top">
                 <h3 class="plan__name">{p.name}</h3>
-                {s.free !== null
-                  ? <span class="spots"><span class="spots__dots" aria-hidden="true">{Array.from({ length: s.total }).map((_, k) => <i class={k < (s.free ?? 0) ? 'free' : ''}></i>)}</span>{mode === 'stat' ? t.pricing.spotsStat : t.pricing.spotsOnline} {s.free} z {s.total}</span>
-                  : <span class="todo">licznik miejsc: do podania przez właściciela</span>}
               </div>
               <ul class="checks">{p.features.map((f) => <li><Check /><span>{f}</span></li>)}</ul>
               <div class="prows">
@@ -365,6 +353,9 @@ const jsonld = [
               </div>
             </article>
           ))}
+          {mode === 'online' && (
+            <figure class="plans__photo cut" data-reveal><img src="/img/trening-online.webp" width="1200" height="1500" alt="Jakub Urbańczyk z chwytotablicą przy biurku" loading="lazy" decoding="async" /></figure>
+          )}
         </div>
       ))}
 
@@ -373,7 +364,6 @@ const jsonld = [
         <p data-v="stat">{t.pricing.introFee}</p>
       </div>
 
-      <div class="mt-l"><FbWall group="trening" /></div>
 
       <div class="rules mt-l">
         <div class="faq__item">
@@ -389,13 +379,15 @@ const jsonld = [
           </div>
         </div>
       </div>
+
+      <div class="mt-xl"><FbWall group="trening" /></div>
     </div>
   </section>
 
-  <!-- JAK ZACZĄĆ (wspólna sekcja ze stroną Kontakt) -->
+  <!-- ROZPOCZNIJ WSPÓŁPRACĘ (dawne „Jak zacząć”, wspólna sekcja ze stroną Kontakt) -->
   <JakZaczac id="start" matLink />
 
-  <!-- 11. FAQ + przycisk -->
+  <!-- 10. FAQ + przycisk -->
   <section class="section section--tight">
     <div class="wrap wrap--narrow">
       <div class="head">

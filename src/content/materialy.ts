@@ -278,6 +278,8 @@ export const mat = {
   },
   next: 'Następny krok', prev: 'Poprzedni krok', backToPath: 'Wróć do ścieżki', pathLabel: 'Ścieżka', back: 'Wróć', related: 'Powiązane materiały',
   pdf: 'Pobierz PDF', watch: 'Obejrzyj na YouTube', subscribe: 'Subskrybuj kanał', subscribeLong: 'Subskrybuj kanał na YouTube',
+  // Uniwersalny przycisk na stronach Materiałów (pasek u góry, obok „Obejrzyj na YouTube” i w treści): prowadzi na Kontakt (słowa właściciela, 17.12.2026)
+  book: 'Umów wizytę', bookHref: '/kontakt/',
   // ramka autora (tekst właściciela, 16.11.2026)
   author: {
     name: 'Jakub Urbańczyk', role: 'fizjoterapeuta i trener przygotowania motorycznego',

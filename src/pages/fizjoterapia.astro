@@ -55,7 +55,7 @@ const jsonld = [
   <!-- 1b. POZNAJ MNIE (zaraz pod hero, w miejscu krótkiego wstępu z przyciskiem „Poznaj mnie”) -->
   <section class="section section--tight" id="poznaj">
     <div class="wrap grid2 grid2--57">
-      <figure class="cut"><picture><source media="(max-width: 899px)" srcset="/img/hero/kuba.webp" width="1200" height="2000" /><img src="/img/hero/kuba-wskazuje-bok.webp" width="1200" height="2045" alt="Jakub Urbańczyk" loading="lazy" decoding="async" /></picture></figure>
+      <figure class="cut m-hide"><picture><source media="(max-width: 899px)" srcset="/img/hero/kuba.webp" width="1200" height="2000" /><img src="/img/hero/kuba-wskazuje-bok.webp" width="1200" height="2045" alt="Jakub Urbańczyk" loading="lazy" decoding="async" /></picture></figure>
       <div class="flow" style="--flow:24px">
         <div class="head">
           <h2 class="display" data-split>{f.about.title}</h2>
@@ -76,7 +76,7 @@ const jsonld = [
         <h2 class="h1" data-split>{f.who.title}</h2>
         <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
       </div>
-      <div class="grid2 mt-l" style="gap:18px">
+      <div class="grid2 grid2--eq mt-l" style="gap:18px">
         <article class="card card--lg card--tone glow" data-reveal data-from="left">
           <p class="card__intro" data-reveal>{f.who.a.intro}</p>
           <ul class="checks mt-m" data-list>{f.who.a.items.map((it) => <li><Check /><span>{it}</span></li>)}</ul>
@@ -97,9 +97,8 @@ const jsonld = [
     </div>
 
     <div class="wrap mt-xl">
-      <p class="statement measure">{f.who.process[0]} {f.who.process[1]}</p>
+      <p class="statement measure statement--mid">{f.who.process[0]} {f.who.process[1]}</p>
     </div>
-    <div class="wrap mt-xl"><VoiceWall /></div>
   </section>
 
   <!-- 2b. OPINIE (wyżej, zaraz po Dla kogo) -->
@@ -109,7 +108,12 @@ const jsonld = [
         <h2 class="h1" data-split>{f.reviews.title}</h2>
         <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
       </div>
-      <div class="mt-l"><FbWall group="fizjo" /></div>
+      <!-- film z opinią po lewej, screeny wiadomości po prawej, pod spodem opinie z Facebooka (uwagi kolegi, 17.12.2026) -->
+      <div class="pair pair--wall mt-l">
+        <div class="pair__video" data-reveal><VideoOpinion v={videoOpinions.fizjo[0]} /></div>
+        <VoiceWall />
+      </div>
+      <div class="mt-xl"><FbWall group="fizjo" /></div>
       <p class="small mt-s">{f.reviews.under}</p>
       <div class="center mt-l" data-reveal><div class="cta"><a class="btn" href="#umow">{f.hero.cta} <Arrow /></a><p class="small">{f.hero.under}</p></div></div>
     </div>
@@ -124,7 +128,7 @@ const jsonld = [
           <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
         </div>
         <p class="lead" data-reveal>{f.visit.intro}</p>
-        <ol class="steps-nav" aria-hidden="true" data-reveal>
+        <ol class="steps-nav" aria-hidden="true" data-reveal data-steps-nav>
           {f.visit.steps.map((s, i) => <li><span>{String(i + 1).padStart(2, '0')}</span>{s.h}</li>)}
         </ol>
       </div>
@@ -159,19 +163,16 @@ const jsonld = [
     </div>
   </section>
 
-  <!-- 5. JAK PRACUJEMY -->
+  <!-- 5. DLA KOGO TA WSPÓŁPRACA NIE JEST (dawniej „Jak pracujemy”; film z opinią przeniesiony do sekcji Opinie) -->
   <section class="section">
     <div class="wrap">
       <div class="head">
-        <h2 class="display" data-split>{f.method.title}</h2>
+        <h2 class="h1" data-split>{f.method.title}</h2>
         <i class="rule" data-reveal="line" style="background:var(--blue-500)"></i>
       </div>
-      <div class="pair mt-l">
-        <div class="pair__video"><VideoOpinion v={videoOpinions.fizjo[0]} /></div>
-      <ul class="pts pair__pts" data-list>
-        {f.method.points.map((pt) => <li class="glow"><span class="icons__ic"><Icon name={pt.ic} /></span><p>{pt.t}</p></li>)}
+      <ul class="pts pts--not mt-l" data-list>
+        {f.method.points.map((pt) => <li class="glow"><span class="icons__ic"><Icon name={pt.ic} /></span><p><b>{pt.h}</b> {pt.t}</p></li>)}
       </ul>
-      </div>
     </div>
     <div class="wrap mt-xl">
       <span class="eyebrow" data-reveal>{f.method.aLabel}</span>
@@ -297,4 +298,5 @@ const jsonld = [
 
 <script>
   import '../scripts/subhero';
+  import '../scripts/stepsnav';
 </script>

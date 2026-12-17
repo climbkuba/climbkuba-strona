@@ -1,4 +1,4 @@
-// Jedno miejsce na teksty, ceny i licznik miejsc.
+// Jedno miejsce na teksty i ceny.
 // Wszystkie teksty pochodzą od właściciela (PDF-y oferty, dokumenty 00–06) i są wklejone bez zmian.
 // Braki oznaczone jako PLACEHOLDER (null) – wypełnia właściciel.
 
@@ -14,14 +14,6 @@ export const site = {
   // Adres osadzenia formularza (ładowany dopiero po zgodzie w banerze cookies)
   tallyEmbed: 'https://tally.so/embed/Ge9jyQ?alignLeft=1&transparentBackground=1&dynamicHeight=1',
   tallyTitle: 'Zgłoszenie do programu treningowego',
-};
-
-// Licznik wolnych miejsc: ręczny. Pokazuj tylko prawdziwe liczby.
-// Wartości z pliku poprawki-strony-trening.md (12.11.2026). null = nie pokazuj liczby.
-export const spots = {
-  '1:1': { free: 4, total: 5 },
-  hybryda: { free: 6 as number | null, total: 8 },
-  online: { free: 2 as number | null, total: 5 },
 };
 
 export const videos = [
@@ -165,9 +157,8 @@ export const trening = {
         check: 'podsumowanie po 8 tygodniach.',
       },
     ] as { h: string; tag?: string; from?: number; to?: number; p?: string; pStat?: string; pOnline?: string; check?: string; checkStat?: string; checkOnline?: string }[],
-    after: 'Możesz trenować dalej sam albo zaczynamy kolejny blok pod Twój sezon, wyjazd czy projekt. Wariant współpracy możesz wtedy zmienić.',
   },
-  // Sekcja 8 (pierwszy krok i bezpieczny start)
+  // Sekcja „Pierwszy krok” (ramka „Bezpieczny start” usunięta 17.12.2026)
   intro: {
     label: 'PIERWSZY KROK',
     titleStat: 'ZACZYNAMY OD TRENINGU WSTĘPNEGO',
@@ -179,13 +170,6 @@ export const trening = {
     next: 'jeśli wchodzisz we współpracę (1:1 albo Hybryda), 220 zł odliczam od pierwszej płatności, a ankietę wypełniasz po treningu wstępnym. Jeśli kończymy, płacisz tylko za tę godzinę.',
     titleOnline: 'ZACZYNAMY OD 4 TYGODNI',
     textOnline: 'Zaczynasz od konsultacji online (1,5 h), na której omawiamy plan i technikę ćwiczeń. Płacisz za pierwsze 4 tygodnie bez zobowiązania i po nich decydujesz, czy zostajesz.',
-    safeLabel: 'BEZPIECZNY START',
-    safe: [
-      { v: 'stat', t: 'Trening wstępny bez zobowiązań, a 220 zł odliczam od pierwszej płatności.' },
-      { v: '', t: 'Płacisz za 4 tygodnie bez zobowiązania albo za 12 tygodni z góry. Jeśli zapłacisz z góry i zrezygnujesz, zwracam pieniądze za bloki, których nie zakończyliśmy.' },
-      { v: 'stat', t: 'Gdy coś w planie nie gra, poprawiam to na najbliższym treningu.' },
-      { v: 'online', t: 'Po 2 tygodniach sprawdzam twój raport i poprawiam plan, jeśli coś nie gra.' },
-    ],
   },
   // Sekcja 9 (cennik)
   pricing: {
@@ -214,8 +198,6 @@ export const trening = {
     rowFirst: 'Pierwsze 4 tygodnie',
     rowNext: 'Kolejne 4 tygodnie',
     rowUpfront: '12 tygodni z góry',
-    spotsStat: 'Wolne miejsca:',
-    spotsOnline: 'Wolne miejsca w tym miesiącu:',
     allLabel: 'W każdym wariancie:',
     all: 'arkusz z planem i film do każdego ćwiczenia, analiza twoich filmików z ćwiczeń i wspinania, podsumowanie co 4 tygodnie.',
     introFee: 'Trening wstępny (220 zł) odliczam od pierwszej płatności, także przy 12 tygodniach z góry.',
@@ -260,14 +242,8 @@ export const trening = {
   },
   how: {
     label: 'START',
-    title: 'JAK ZACZĄĆ',
-    limitStat: 'W 1:1 prowadzę maksymalnie 5 osób, a w Hybrydzie 8, bo w prowadzenie każdego wspinacza chcę się zaangażować na 100%.',
-    limitOnline: 'Online biorę 5 nowych osób miesięcznie, bo w prowadzenie każdego wspinacza chcę się zaangażować na 100%.',
-    spots: [
-      { v: 'stat', key: '1:1', t: 'Trening 1:1 · wolne miejsca:' },
-      { v: 'stat', key: 'hybryda', t: 'Hybryda · wolne miejsca:' },
-      { v: 'online', key: 'online', t: 'Online · wolne miejsca w tym miesiącu:' },
-    ],
+    // „Jak zacząć” → „Rozpocznij współpracę” (słowa właściciela, 17.12.2026). Liczniki wolnych miejsc i zdanie o limicie usunięte.
+    title: 'ROZPOCZNIJ WSPÓŁPRACĘ',
     question: 'Masz pytanie, którego tu nie poruszyłem? Napisz, odpowiem, zanim podejmiesz decyzję.',
     // Duży przycisk prowadzący na podstronę z formularzem (słowa właściciela)
     formCta: 'Wypełnij formularz',
@@ -284,9 +260,22 @@ export const trening = {
 export const cookies = {
   title: 'Cookies',
   // Ostatnie zdanie wskazuje Politykę prywatności: w banerze staje się linkiem do PDF (src/scripts/consent.ts).
-  text: 'Strona korzysta z plików cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z YouTube. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
+  // Tekst z dopiskiem o Google Analytics i „Ustawieniach” (propozycja zaakceptowana przez właściciela 17.12.2026)
+  text: 'Strona korzysta z plików cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z YouTube, a ja zacznę zbierać statystyki odwiedzin w Google Analytics, żeby wiedzieć, które części strony są dla Ciebie przydatne. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. W „Ustawieniach” możesz wybrać tylko część z nich. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
   accept: 'Akceptuję',
   reject: 'Odrzucam',
+  settings: 'Ustawienia',
+  // Okno „Ustawienia” (propozycja zaakceptowana przez właściciela 17.12.2026)
+  prefs: {
+    title: 'Ustawienia cookies',
+    acceptAll: 'Akceptuję wszystkie',
+    rejectAll: 'Odrzucam wszystkie',
+    save: 'Zapisz wybór',
+    close: 'Zamknij',
+    necessary: { t: 'Niezbędne', d: 'Zapamiętują Twój wybór w tym oknie i ustawienia strony, np. wybrany tryb wizyty. Bez nich strona nie działa poprawnie.' },
+    embeds: { t: 'Zewnętrzne serwisy', d: 'Opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z YouTube. Po włączeniu te serwisy mogą zapisywać własne cookies.' },
+    analytics: { t: 'Statystyki (Google Analytics)', d: 'Pokazują mi, ile osób odwiedza stronę, skąd na nią trafiają i które podstrony oglądają. Nie używam tych danych do reklam.' },
+  },
   blocked: {
     fb: {
       text: 'Opinie z Facebooka wyświetlą się po zgodzie na cookies. Możesz je też przeczytać bezpośrednio na moim profilu na Facebooku.',

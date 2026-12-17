@@ -1,6 +1,7 @@
 // Baner cookies (biblioteka vanilla-cookieconsent, MIT). Wybór zapisuje się tylko w przeglądarce odwiedzającego.
-// Osadzenia (Facebook, kalendarz Google, formularz Tally, filmy z YouTube) i Google Analytics ładują się dopiero po kliknięciu "Akceptuję".
-// Po wycofaniu zgody cookies Google Analytics (_ga) są usuwane, a strona przeładowuje się bez nich.
+// Dwie zgody (okno „Ustawienia”): embeds = osadzenia (Facebook, kalendarz Google, formularz Tally, filmy z YouTube),
+// analytics = Google Analytics. „Akceptuję” włącza obie, „Odrzucam” żadnej. Po wycofaniu zgody na statystyki
+// cookies Google Analytics (_ga) są usuwane, a strona przeładowuje się bez nich.
 // Link "Ustawienia cookies" w stopce (data-cc="show-consentModal") otwiera baner ponownie.
 import 'vanilla-cookieconsent/dist/cookieconsent.css';
 import * as CookieConsent from 'vanilla-cookieconsent';
@@ -30,7 +31,7 @@ function loadFbSdk() {
   document.body.append(s);
 }
 
-// Google Analytics (przez Google Tag Manager): ładuje się dopiero po kliknięciu "Akceptuję".
+// Google Analytics (przez Google Tag Manager): ładuje się dopiero po zgodzie na statystyki.
 // Kod od właściciela; zgoda obejmuje tylko statystyki, bez reklam.
 const GTM_ID = 'GTM-MHZ7G96W';
 function loadAnalytics() {
@@ -49,7 +50,6 @@ function loadAnalytics() {
 }
 
 function loadEmbeds() {
-  loadAnalytics();
   if (root.classList.contains('embeds-on')) return;
   root.classList.add('embeds-on');
   // Ramki (np. kalendarz Google): adres trafia do strony dopiero teraz
@@ -155,11 +155,23 @@ function ytAsk(a: HTMLElement) {
   g.innerHTML = `<p>${esc(v.text)}</p><div class="yt-gate__act"><button class="btn btn--sm" type="button">${esc(v.btn)}</button><a class="gate__link" href="${esc(box.dataset.ytHref || '')}" target="_blank" rel="noopener">${esc(v.link)}</a></div>`;
   g.querySelector('button')!.addEventListener('click', () => {
     pendingYt = box;
-    CookieConsent.acceptCategory('embeds');
+    acceptEmbeds();
   });
   stage.append(g);
   g.querySelector('button')!.focus();
 }
+
+// Przyciski „Akceptuję i pokaż…” w miejscu zablokowanych elementów: włączają tylko zewnętrzne serwisy,
+// a wcześniejsza decyzja o statystykach zostaje bez zmian.
+function acceptEmbeds() {
+  const prev = CookieConsent.validConsent() ? CookieConsent.getUserPreferences().acceptedCategories : [];
+  CookieConsent.acceptCategory([...new Set([...prev, 'necessary', 'embeds'])]);
+  CookieConsent.hide();
+  CookieConsent.hidePreferences();
+}
+document.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('[data-accept-embeds]')) { e.preventDefault(); acceptEmbeds(); }
+});
 
 document.addEventListener('click', (e) => {
   const a = (e.target as HTMLElement).closest<HTMLElement>('a[data-yt]');
@@ -169,27 +181,33 @@ document.addEventListener('click', (e) => {
   else ytAsk(a);
 });
 
+function clearGa() {
+  const w = window as any;
+  if (typeof w.gtag === 'function') w.gtag('consent', 'update', { analytics_storage: 'denied' });
+  const host = location.hostname;
+  const domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+  document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
+    domains.forEach((d) => { document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ''}`; });
+  });
+}
+
 const sync = () => {
+  let reload = false;
   if (CookieConsent.acceptedCategory('embeds')) {
     loadEmbeds();
     if (pendingYt) { const b = pendingYt; pendingYt = null; ytPlay(b); }
-  }
-  else if (root.classList.contains('embeds-on')) {
-    // Wycofanie zgody: Google Analytics przestaje zapisywać, jego cookies znikają, strona ładuje się od nowa bez niego
-    const w = window as any;
-    if (typeof w.gtag === 'function') w.gtag('consent', 'update', { analytics_storage: 'denied' });
-    const host = location.hostname;
-    const domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
-    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
-      domains.forEach((d) => { document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ''}`; });
-    });
-    location.reload();
-  }
+  } else if (root.classList.contains('embeds-on')) reload = true;
+  if (CookieConsent.acceptedCategory('analytics')) loadAnalytics();
+  else if (document.getElementById('gtm-js')) { clearGa(); reload = true; }
+  // wycofana zgoda: strona ładuje się od nowa bez zewnętrznych elementów i bez statystyk
+  if (reload) location.reload();
 };
 
 // Po wysłaniu formularza Tally pokaż drogę z powrotem na stronę (podstrona zgłoszenia)
 addEventListener('message', (e) => {
   if (e.origin !== 'https://tally.so' || typeof e.data !== 'string' || !e.data.includes('Tally.FormSubmitted')) return;
+  // zdarzenie kluczowe w Google Analytics (wysyła się tylko przy zgodzie na statystyki)
+  (window as any).ckTrack?.('generate_lead', { form: 'trening' });
   const done = document.querySelector<HTMLElement>('[data-apply-done]');
   if (!done) return;
   done.hidden = false;
@@ -198,8 +216,17 @@ addEventListener('message', (e) => {
 });
 
 CookieConsent.run({
-  guiOptions: { consentModal: { layout: 'box', position: 'bottom right', equalWeightButtons: true, flipButtons: false } },
-  categories: { necessary: { enabled: true, readOnly: true }, embeds: { autoClear: { cookies: [{ name: /^_ga/ }] } } },
+  // revision 1: dodane statystyki (Google Analytics), więc wszyscy dostają baner jeszcze raz
+  revision: 1,
+  guiOptions: {
+    consentModal: { layout: 'box', position: 'bottom right', equalWeightButtons: true, flipButtons: false },
+    preferencesModal: { layout: 'box', equalWeightButtons: true, flipButtons: false },
+  },
+  categories: {
+    necessary: { enabled: true, readOnly: true },
+    embeds: {},
+    analytics: { autoClear: { cookies: [{ name: /^_ga/ }] } },
+  },
   onConsent: sync,
   onChange: sync,
   language: {
@@ -211,8 +238,20 @@ CookieConsent.run({
           description: bannerText,
           acceptAllBtn: cookies.accept,
           acceptNecessaryBtn: cookies.reject,
+          showPreferencesBtn: cookies.settings,
         },
-        preferencesModal: { sections: [] },
+        preferencesModal: {
+          title: cookies.prefs.title,
+          acceptAllBtn: cookies.prefs.acceptAll,
+          acceptNecessaryBtn: cookies.prefs.rejectAll,
+          savePreferencesBtn: cookies.prefs.save,
+          closeIconLabel: cookies.prefs.close,
+          sections: [
+            { title: cookies.prefs.necessary.t, description: cookies.prefs.necessary.d, linkedCategory: 'necessary' },
+            { title: cookies.prefs.embeds.t, description: cookies.prefs.embeds.d, linkedCategory: 'embeds' },
+            { title: cookies.prefs.analytics.t, description: cookies.prefs.analytics.d, linkedCategory: 'analytics' },
+          ],
+        },
       },
     },
   },

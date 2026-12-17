@@ -34,13 +34,15 @@ Formularz służy do zgłoszenia chęci współpracy (fizjoterapia lub trening) 
 
 - **Okres przechowywania:** dane usuwam niezwłocznie, gdy zrezygnujesz ze współpracy albo kontakt się zakończy; jeżeli nie odpowiadasz – po 30 dniach od mojej ostatniej próby kontaktu; jeżeli prosisz o kontakt w późniejszym terminie – do tego terminu, nie dłużej niż 6 miesięcy od zgłoszenia. Przy zgodzie marketingowej zachowuję wyłącznie dane kontaktowe i dowód zgody, do jej wycofania albo do zgłoszenia sprzeciwu. Jeżeli zostaniesz pacjentem lub klientem, dalsze zasady określa właściwy dokument z pkt 2.
 
+- **Źródło zgłoszenia:** jeżeli zaakceptujesz treści z zewnętrznych serwisów w banerze cookies (pkt 9.2), razem ze zgłoszeniem zapisuję, z której podstrony przeszedłeś do formularza (np. trening albo fizjoterapia). Podstawą jest art. 6 ust. 1 lit. f RODO – mój prawnie uzasadniony interes w sprawdzaniu, które części strony prowadzą do zgłoszeń. Tę informację przechowuję razem ze zgłoszeniem, przez ten sam okres.
+
 ## 3.2. Rezerwacja wizyty w kalendarzu online
 
 Wizytę możesz zarezerwować na stronie rezerwacji w Kalendarzu Google. Podajesz imię i nazwisko, adres e-mail, numer telefonu i wybierasz rodzaj wizyty. Strona rezerwacji nie zawiera pola na opis dolegliwości. Po rezerwacji otrzymujesz automatyczne potwierdzenie, a przy wizycie online także link do spotkania w Google Meet. Przed umówieniem wizyty online skontaktuj się ze mną, abyśmy ustalili, czy Twój problem można skonsultować na odległość.
 
 - **Podstawa prawna:** art. 6 ust. 1 lit. b RODO – działania przed zawarciem umowy i jej wykonanie.
 
-- **Okres przechowywania:** do realizacji rezerwacji i zakończenia związanej z nią korespondencji. Dane pacjentów są następnie przechowywane w dokumentacji medycznej na zasadach opisanych w Informacji o przetwarzaniu danych osobowych dla pacjentów.
+- **Okres przechowywania:** do realizacji rezerwacji i zakończenia związanej z nią korespondencji. Wpisy w Kalendarzu Google usuwam najpóźniej rok od daty wizyty. Dane pacjentów są następnie przechowywane w dokumentacji medycznej na zasadach opisanych w Informacji o przetwarzaniu danych osobowych dla pacjentów.
 
 ## 3.3. Kontakt e-mail, telefoniczny i przez komunikatory
 
@@ -80,11 +82,25 @@ Prowadzę profile w serwisach Instagram, Facebook i YouTube. Gdy obserwujesz pro
 
 Podczas odwiedzin strony dostawca hostingu automatycznie zapisuje w logach serwera dane techniczne, takie jak adres IP, typ przeglądarki, data i godzina wizyty oraz adres odwiedzanej podstrony.
 
+Korzystam też z Google Search Console, narzędzia Google, które pokazuje, jak strona wyświetla się w wyszukiwarce Google, np. po jakich hasłach ktoś ją znajduje. Search Console nie zapisuje niczego w Twojej przeglądarce i pokazuje mi tylko zbiorcze statystyki, bez danych o konkretnych osobach.
+
 - **Podstawa prawna:** art. 6 ust. 1 lit. f RODO – mój prawnie uzasadniony interes w udostępnianiu strony i zapewnieniu jej bezpieczeństwa.
 
-- **Okres przechowywania:** przez okres przechowywania logów przez dostawcę hostingu.
+- **Okres przechowywania:** przez czas potrzebny do zapewnienia działania i bezpieczeństwa strony, zgodnie z ustawieniami dostawcy hostingu.
 
-## 3.8. Roszczenia
+## 3.8. Statystyki odwiedzin strony (Google Analytics)
+
+Jeśli wyrazisz zgodę w banerze cookies, korzystam z Google Analytics 4, narzędzia Google Ireland Limited, które działa w moim imieniu jako podmiot przetwarzający. Dzięki niemu widzę, ile osób odwiedza stronę, skąd na nią trafiają (np. z wyszukiwarki, Instagrama albo YouTube), które podstrony i materiały oglądają, jak długo na nich zostają i czy korzystają z ważnych przycisków, np. rezerwacji wizyty, formularza zgłoszeniowego czy pobrania PDF.
+
+Google Analytics zbiera identyfikator przeglądarki zapisany w pliku cookie, informacje o urządzeniu i przeglądarce, przybliżoną lokalizację (miasto lub region ustalone na podstawie adresu IP) oraz informacje o Twojej aktywności na stronie. Adres IP nie jest zapisywany w Google Analytics. Na podstawie tych danych nie wiem, kim jesteś, nie łączę ich z innymi danymi o Tobie i nie używam ich do reklam: funkcje reklamowe są wyłączone.
+
+- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz ustawa – Prawo komunikacji elektronicznej).
+
+- **Okres przechowywania:** dane o aktywności przechowuję w Google Analytics przez 14 miesięcy. Pliki cookies Google Analytics zostają w przeglądarce do 2 lat albo do wycofania zgody, wtedy strona je usuwa.
+
+- **Wycofanie zgody:** w każdej chwili przez link „Ustawienia cookies” w stopce strony. Wycofanie zgody nie wpływa na zgodność z prawem przetwarzania przed jej wycofaniem.
+
+## 3.9. Roszczenia
 
 Dane mogę przetwarzać także w celu ustalenia, dochodzenia lub obrony przed roszczeniami (art. 6 ust. 1 lit. f RODO), w zakresie potrzebnym w konkretnej sprawie i do upływu terminu przedawnienia.
 
@@ -102,7 +118,7 @@ Dane przekazuję tylko podmiotom, z których usług korzystam przy prowadzeniu s
 | Meta Platforms Ireland Limited (Irlandia)                            | Instagram, Facebook, formularze w reklamach                                                                           |
 | WhatsApp Ireland Limited (Irlandia)                                  | komunikacja przez WhatsApp                                                                                            |
 | Apple Distribution International Limited (Irlandia)                  | komunikacja przez iMessage                                                                                            |
-| Google Ireland Limited (Irlandia)                                    | YouTube                                                                                                               |
+| Google Ireland Limited (Irlandia)                                    | YouTube; Google Analytics – statystyki odwiedzin strony, tylko po Twojej zgodzie                                      |
 
 Dane mogą też otrzymać organy publiczne, gdy obowiązek ich przekazania wynika z przepisów prawa.
 
@@ -144,17 +160,17 @@ Nie podejmuję wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym prz
 
 ## 9.1. Co zapisuje sama strona
 
-Strona nie używa plików cookies analitycznych ani reklamowych i nie śledzi Twojej aktywności. W Twojej przeglądarce zapisuje tylko informacje potrzebne do jej działania. Nie trafiają one do mnie ani do innych podmiotów.
+Strona nie używa plików cookies reklamowych. Bez Twojej zgody zapisuje w przeglądarce tylko informacje potrzebne do jej działania. Nie trafiają one do mnie ani do innych podmiotów.
 
-- **cc_cookie** (plik cookie) – zapamiętuje Twój wybór w banerze cookies (zgoda albo odmowa), żeby baner nie pojawiał się przy każdej wizycie. Przechowywany przez 6 miesięcy.
+- cc_cookie (plik cookie) – zapamiętuje Twój wybór w banerze cookies (zgoda albo odmowa), żeby baner nie pojawiał się przy każdej wizycie. Przechowywany przez 6 miesięcy.
 
-- **ck-mat-seen** (pamięć przeglądarki) – zapamiętuje, które materiały już otworzyłeś, żeby pokazać postęp w ścieżkach „Zacznij tutaj”. Zostaje, dopóki nie wyczyścisz danych przeglądarki.
+- ck-mat-seen (pamięć przeglądarki) – zapamiętuje, które materiały już otworzyłeś, żeby pokazać postęp w ścieżkach „Zacznij tutaj”. Zostaje, dopóki nie wyczyścisz danych przeglądarki.
 
-- **ck-path, ck-mode, ck-zrodlo** (pamięć sesji) – zapamiętują wybraną ścieżkę materiałów, wybrany tryb wizyty (stacjonarnie albo online) i stronę, z której przechodzisz do formularza. Znikają po zamknięciu karty.
+- ck-path, ck-mode (pamięć sesji) – zapamiętują wybraną ścieżkę materiałów i wybrany tryb wizyty (stacjonarnie albo online). Znikają po zamknięciu karty.
 
-- **Podstawa prawna:** zapisywanie tych informacji jest niezbędne do świadczenia usługi, o którą prosisz, dlatego nie wymaga zgody (ustawa – Prawo komunikacji elektronicznej).
+- **Podstawa prawna:** zapisywanie tych informacji jest niezbędne do świadczenia usługi, o którą prosisz, dlatego nie wymaga zgody (art. 399 ustawy – Prawo komunikacji elektronicznej).
 
-## 9.2. Treści z zewnętrznych serwisów, tylko po Twojej zgodzie
+## 9.2. Treści z zewnętrznych serwisów i źródło zgłoszenia, tylko po Twojej zgodzie
 
 Na stronie są elementy z zewnętrznych serwisów. Ładują się dopiero wtedy, gdy klikniesz „Akceptuję” w banerze cookies:
 
@@ -168,13 +184,25 @@ Na stronie są elementy z zewnętrznych serwisów. Ładują się dopiero wtedy, 
 
 Po załadowaniu te serwisy mogą zapisywać w Twojej przeglądarce własne pliki cookies i przetwarzać Twoje dane, np. adres IP i informacje o przeglądarce, jako odrębni administratorzy, na zasadach opisanych w swoich politykach prywatności.
 
+Po tej samej zgodzie strona zapisuje też w pamięci sesji ck-zrodlo – podstronę, z której przechodzisz do formularza (zob. pkt 3.1). Znika po zamknięciu karty.
+
 Jeżeli nie wyrazisz zgody, te elementy się nie ładują, a strona działa dalej. Zamiast nich widzisz informację z linkiem do danego serwisu.
 
-- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz ustawa – Prawo komunikacji elektronicznej).
+- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz art. 399 ustawy – Prawo komunikacji elektronicznej).
 
-- **Zmiana decyzji:** zgodę możesz w każdej chwili zmienić albo wycofać przez link „Ustawienia cookies” w stopce strony. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego wyświetlenia tych treści.
+- **Zmiana decyzji:** zgodę możesz w każdej chwili zmienić albo wycofać przez link „Ustawienia cookies” w stopce strony. Wycofanie zgody nie wpływa na zgodność z prawem wcześniejszego wyświetlenia tych treści. W oknie „Ustawienia” możesz osobno włączyć albo wyłączyć zewnętrzne serwisy i statystyki.
 
-## 9.3. Ustawienia przeglądarki
+## 9.3. Statystyki odwiedzin, tylko po Twojej zgodzie
+
+Gdy włączysz statystyki w banerze cookies, Google Analytics zapisuje w Twojej przeglądarce:
+
+- **_ga** – rozróżnia przeglądarki odwiedzające stronę. Przechowywany do 2 lat.
+
+- **_ga_2W1FVTWGSR** – zapamiętuje przebieg bieżącej wizyty. Przechowywany do 2 lat.
+
+Szczegóły w punkcie 3.8. Po wycofaniu zgody strona usuwa te pliki.
+
+## 9.4. Ustawienia przeglądarki
 
 Pliki cookies i dane zapisane przez stronę możesz w każdej chwili usunąć albo zablokować w ustawieniach swojej przeglądarki. Zablokowanie pliku cc_cookie sprawi, że baner cookies będzie się pojawiał przy każdej wizycie.
 
@@ -182,4 +210,4 @@ Pliki cookies i dane zapisane przez stronę możesz w każdej chwili usunąć al
 
 Politykę aktualizuję przy zmianie sposobu przetwarzania danych lub narzędzi, z których korzystam. Aktualna wersja jest zawsze dostępna na stronie climbkuba.pl.
 
-Polityka obowiązuje od 14 grudnia 2026 r.
+Polityka obowiązuje od 17 grudnia 2026 r.

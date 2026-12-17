@@ -1,11 +1,11 @@
 ---
-// Przycisk "Rozpocznij współpracę" + linijka o bezpiecznym starcie (zawsze razem, przewija do formularza).
+// Przycisk "Rozpocznij współpracę" + linijka o bezpiecznym starcie (zawsze razem, prowadzi od razu do strony z formularzem).
 import Arrow from './Arrow.astro';
 import { trening as t } from '../content/site';
 ---
 <div class="cta">
   <div class="btns">
-    <a class="btn" href="#start">{t.hero.cta} <Arrow /></a>
+    <a class="btn" href="/trening/zgloszenie/" data-track="cta_click" data-track-label="trening">{t.hero.cta} <Arrow /></a>
     <slot />
   </div>
   <p class="safe">

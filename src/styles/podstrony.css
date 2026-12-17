@@ -221,3 +221,69 @@ body:not(.t-home) .certs__eye{color:var(--text-2);background:rgba(255,255,255,.0
 .vrow--two{grid-template-columns:repeat(2,minmax(0,230px));justify-content:center;gap:12px}
 .vrow--two .vop__ic{width:52px;height:52px}
 @media (max-width:599px){.vrow--two .vop__meta{font-size:11px;letter-spacing:.06em;white-space:nowrap}.vrow--two .vop__ic{width:46px;height:46px}}
+
+/* ---------- poprawki po rozmowie z kolegą (17.12.2026) ---------- */
+/* na telefonie bez drugiego, prawie takiego samego zdjęcia zaraz pod hero */
+@media (max-width:899px){.m-hide{display:none!important}}
+/* „Dla kogo jest ta wizyta”: obie karty tej samej wysokości */
+@media (min-width:900px){.grid2--eq{align-items:stretch}}
+/* zdanie o procesie treningowym na środku strony */
+.statement--mid{margin-inline:auto;text-align:center;text-wrap:balance}
+/* Opinie: film po lewej, screeny wiadomości po prawej */
+.pair--wall{align-items:start}
+.pair--wall .vwall{max-width:none;margin:0;width:100%}
+@media (min-width:900px){.pair--wall .pair__video{position:sticky;top:calc(var(--nav-h) + 40px)}}
+/* „Dla kogo ta współpraca nie jest”: pogrubiony początek punktu */
+.pts--not p b{display:block;margin-bottom:6px;font-weight:800;color:var(--text);letter-spacing:-.01em}
+/* „Jak wygląda wizyta”: podświetlony etap, na którym jest czytelnik */
+@media (min-width:900px){
+  .steps-nav li{position:relative;transition:color .3s var(--ease-out),padding-left .3s var(--ease-out)}
+  .steps-nav li::before{content:"";position:absolute;left:0;top:50%;width:3px;height:0;border-radius:2px;background:var(--blue-500);transform:translateY(-50%);transition:height .3s var(--ease-out)}
+  .steps-nav li.is-on{color:var(--text);padding-left:14px}
+  .steps-nav li.is-on::before{height:60%}
+}
+/* Trening: „Dla kogo nie jest ten program” z czerwonymi iksami */
+body:not(.t-home) .checks.checks--x .dot{background:rgba(229,72,77,.18)!important;color:#FF6B70!important;box-shadow:inset 0 0 0 1px rgba(229,72,77,.45)}
+/* Cennik online: zdjęcie po prawej zamiast pustego miejsca */
+.plans__photo{margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/5;max-height:640px}
+.plans__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+@media (min-width:900px){.plans--one{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:stretch}.plans--one .plans__photo{position:relative;aspect-ratio:auto;max-height:none;min-height:100%}.plans--one .plans__photo img{position:absolute;inset:0;object-position:50% 30%}}
+@media (max-width:899px){.plans__photo{aspect-ratio:4/5}}
+/* „Rozpocznij współpracę”: linijka pod przyciskiem formularza wyśrodkowana także na telefonie */
+.gocta .safe{text-align:center}
+/* okrągła ikonka Instagrama zamiast przycisku z napisem */
+.icbtn{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid var(--border-strong,rgba(255,255,255,.18));color:var(--text);background:rgba(255,255,255,.03);transition:background .25s var(--ease-out),border-color .25s var(--ease-out),transform .2s var(--ease-out)}
+.icbtn .ic{width:24px;height:24px}
+.icbtn:hover{background:rgba(5,162,225,.12);border-color:var(--blue-500)}
+.icbtn:active{transform:scale(.96)}
+.icbtn:focus-visible{outline:2px solid var(--blue-300);outline-offset:3px}
+/* strona formularza: dwie opinie wideo z boku */
+.apply__side--video{grid-auto-columns:min(70%,260px);align-items:start}
+@media (min-width:900px){.apply__side--video{grid-auto-columns:auto;padding-top:86px}}
+/* telefon: opinie przewijają się płynnie (bez maski i dużych rozmytych cieni, które telefon przeliczał przy każdym ruchu palca; przyciąganie do karty łagodniejsze) */
+@media (max-width:899px){
+  .fbwall__list{-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}
+  .fbwall__item{transition:opacity .4s var(--ease-out),scale .4s var(--ease-out)}
+  .fbwall__item.is-on{box-shadow:0 0 0 1px rgba(var(--tone),.5)}
+  .wall__msgs{scroll-snap-type:x proximity}
+}
+/* „Rozpocznij współpracę”: screeny wiadomości pod pytaniem i Instagramem (po lewej), opinie wideo po prawej */
+.go__msgs{display:grid;gap:14px;grid-auto-flow:column;grid-auto-columns:min(80%,300px);overflow-x:auto;scroll-snap-type:x proximity;padding:8px var(--gutter) 16px;margin:8px calc(var(--gutter)*-1) 0;scrollbar-width:none;align-items:center}
+.go__msgs::-webkit-scrollbar{display:none}
+.go__msgs .msgf{scroll-snap-align:center;margin:0}
+@media (min-width:900px){
+  .go__msgs{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;padding:0;margin:clamp(20px,3vw,36px) 0 0;gap:18px;max-width:360px}
+  /* prawa kolumna (filmy + przycisk formularza) jedzie razem ze screenami */
+  .go:has(.go__msgs) .go__form{position:sticky;top:calc(var(--nav-h) + 32px)}
+  .go__msgs .msgf:nth-child(odd){transform:rotate(-1.2deg)}
+  .go__msgs .msgf:nth-child(even){transform:rotate(1deg);margin-left:clamp(16px,3vw,48px)}
+}
+/* telefon, strona Trening: „Rozpocznij współpracę” w menu w dwóch linijkach, żeby ikonka menu mieściła się na ekranie */
+@media (max-width:430px){.t-trening .nav__cta .btn{white-space:normal;line-height:1.15;max-width:122px;text-align:center;padding:4px 12px}}
+/* telefon: screeny pod „Rozpocznij współpracę” wyrównane do góry */
+@media (max-width:899px){.go__msgs{align-items:start}}
+/* „Dla kogo nie jest ten program”: zawsze dwie linijki (DLA KOGO NIE JEST / TEN PROGRAM).
+   Wielkość liczona od szerokości kolumny, najwyżej 48 px, żeby pierwsza linijka nie łamała się na dwie. */
+.head--fit{container-type:inline-size}
+.h1--fit{font-size:min(3rem,9.3cqi);line-height:1;white-space:nowrap}
+body:not(.t-home) .checks.checks--x .dot svg{color:#FF6B70!important}

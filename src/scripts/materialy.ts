@@ -5,10 +5,12 @@ import Fuse from 'fuse.js';
 const $ = <T extends HTMLElement>(s: string, c: ParentNode = document) => c.querySelector<T>(s);
 const $$ = <T extends HTMLElement>(s: string, c: ParentNode = document) => Array.from(c.querySelectorAll<T>(s));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none), (max-width: 899px)').matches;
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 const vt = (fn: () => void) => {
   const d = document as any;
-  if (reduced || !d.startViewTransition) return fn();
+  // na ekranach dotykowych bez animowanego przejścia: na części telefonów migało (uwagi kolegi, 17.12.2026)
+  if (reduced || touch || !d.startViewTransition) return fn();
   // szybkie kolejne zmiany przerywają poprzednie przejście: to nie błąd, więc wyciszamy odrzucone obietnice
   // Zabezpieczenie: jeśli przeglądarka nie uruchomi animowanej zmiany (karta w tle, trwa inne przejście),
   // zmiana i tak się wykona, najpóźniej po 180 ms. Dzięki temu zakładki i filtry działają zawsze.
@@ -23,21 +25,12 @@ const vt = (fn: () => void) => {
   } catch { once(); }
 };
 
-/* ---------- pomiar: jedno miejsce na zdarzenia ---------- */
-// Analityka nie jest jeszcze podłączona (decyzja przy publikacji). Zdarzenia trafiają do Plausible albo dataLayer,
-// jeśli któreś z nich istnieje na stronie; inaczej nic się nie wysyła.
+/* ---------- pomiar ---------- */
+// Zdarzenia trafiają do Google Analytics (tylko po zgodzie na statystyki) przez src/scripts/analytics.ts.
+// Kliknięcia w elementy z data-track obsługuje tamten skrypt na wszystkich stronach; tu zostają zdarzenia bez kliknięcia w link.
 function track(name: string, props: Record<string, string> = {}) {
-  try {
-    const w = window as any;
-    if (typeof w.plausible === 'function') w.plausible(name, { props });
-    if (Array.isArray(w.dataLayer)) w.dataLayer.push({ event: name, ...props });
-  } catch {}
+  try { (window as any).ckTrack?.(name, props); } catch {}
 }
-document.addEventListener('click', (e) => {
-  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
-  if (!el) return;
-  track(el.dataset.track!, { label: el.dataset.trackLabel || el.getAttribute('href') || '', page: location.pathname });
-});
 
 /* ---------- "obejrzane / przeczytane" ---------- */
 const KEY = 'ck-mat-seen';

@@ -1,5 +1,5 @@
 ---
-// Podstrona Kontakt (po uwagach kolegi, grudzień 2026): dane kontaktowe, kalendarz rezerwacji i sekcja „Jak zacząć” z przyciskiem do formularza w jednym miejscu.
+// Podstrona Kontakt (po uwagach kolegi, grudzień 2026): kalendarz rezerwacji (na górze, tytuł strony), dane kontaktowe i sekcja zgłoszenia na trening.
 // Wszystkie teksty to istniejące teksty właściciela (fizjo.end.contact, fizjo.book, site.tallyTitle). Kalendarz i formularz ładują się po zgodzie na cookies.
 import Base from '../layouts/Base.astro';
 import Contact from '../components/Contact.astro';
@@ -15,18 +15,19 @@ const [bookMain, bookTail] = [f.book.text.slice(0, f.book.text.lastIndexOf(' (')
 <Base title={`${c.label} | ClimbKuba`} description={c.where} current="contact" contact={false}
   jsonld={[breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: c.label, url: '/kontakt/' }])]}>
   <div class="kpage">
-    <Contact page />
-
     <section class="section section--tight" id="umow">
       <div class="wrap">
         <div class="head">
-          <h2 class="display">{f.book.title}</h2>
+          <h1 class="display">{f.book.title}</h1>
           <i class="rule" style="background:var(--blue-500)"></i>
         </div>
         <p class="lead measure mt-m">{bookMain} <span class="nowrap">{bookTail}</span></p>
         <Booking />
       </div>
     </section>
+
+    <!-- Dane kontaktowe zaraz pod kalendarzem (uwagi kolegi, 17.12.2026: najpierw „Umów wizytę”, potem kontakt) -->
+    <Contact />
 
     <!-- Zgłoszenie na trening: układ sekcji „Jak zacząć” ze strony Trening, z nagłówkiem i opisem kafla „Trenujmy razem” (prośba właściciela, 15.12.2026) -->
     <JakZaczac id="zgloszenie" title={trenujmyRazem.t} lead={trenujmyRazem.d} />

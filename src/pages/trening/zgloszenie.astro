@@ -1,11 +1,12 @@
 ---
-// Osobna podstrona z formularzem zgłoszeniowym (Tally). Formularz dominuje na stronie, opinie stoją z boku.
+// Osobna podstrona z formularzem zgłoszeniowym (Tally). Formularz dominuje na stronie, z boku dwie opinie wideo (zamiast screenów, uwagi kolegi 17.12.2026).
 // Formularz ładuje się dopiero po zgodzie w banerze cookies; bez zgody jest link do otwarcia w nowej karcie.
 import Base from '../../layouts/Base.astro';
 import Arrow from '../../components/Arrow.astro';
 import Gate from '../../components/Gate.astro';
 import Icon from '../../components/Icon.astro';
-import Msg from '../../components/Msg.astro';
+import VideoOpinion from '../../components/VideoOpinion.astro';
+import { videoOpinions } from '../../content/opinie-wideo';
 import Yt from '../../components/Yt.astro';
 import { site, cookies, videos, trening as t } from '../../content/site';
 ---
@@ -28,10 +29,9 @@ import { site, cookies, videos, trening as t } from '../../content/site';
           </div>
         </div>
       </div>
-      <aside class="apply__side" aria-label="Opinie">
-        <Msg n={1} eager />
-        <Msg n={4} />
-        <Msg n={7} />
+      <aside class="apply__side apply__side--video" aria-label="Opinie">
+        <VideoOpinion v={videoOpinions.trening[0]} />
+        <VideoOpinion v={videoOpinions.trening[2]} />
       </aside>
     </div>
   </section>

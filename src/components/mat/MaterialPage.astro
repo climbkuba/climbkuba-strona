@@ -8,7 +8,7 @@ import MatCard from './MatCard.astro';
 import MatEnd from './MatEnd.astro';
 import MatBack from './MatBack.astro';
 import PathBar from './PathBar.astro';
-import { bySlug, hubOf, kinds, mat, metaOf, pathSpots, playlistOf, thumbOf, watchUrl, youtubeChannel } from '../../content/materialy';
+import { bySlug, collabs, hubOf, kinds, mat, metaOf, pathSpots, playlistOf, thumbOf, watchUrl, youtubeChannel } from '../../content/materialy';
 import { article, breadcrumbs, faqPage } from '../../content/schema';
 import '../../styles/materialy.css';
 
@@ -20,6 +20,8 @@ const next = pathSpots(m.slug);
 const k = kinds[m.kind];
 const related = m.related.map(bySlug);
 const faq = m.sections.find((s) => s.kind === 'faq');
+// ramka „Umów wizytę” w treści (przed FAQ): istniejące zdanie właściciela o współpracy z pola `wspolpraca`
+const consult = m.collab ? collabs[m.collab] : null;
 const pl = playlistOf(m.playlist);
 // film: długość filmu i czas czytania opisu (co najmniej 5 min); pozostałe: PDF + czas czytania
 // części opisu stoją obok siebie z odstępem, bez kropek między nimi
@@ -30,7 +32,7 @@ const jsonld: object[] = [
 ];
 if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text }))));
 ---
-<Base title={m.title} description={m.description} current="mat" contact="compact" ogImage={`${img}-960.webp`} ogType="article" jsonld={jsonld}>
+<Base title={m.title} description={m.description} current="mat" cta={{ href: mat.bookHref, label: mat.book }} contact="compact" ogImage={`${img}-960.webp`} ogType="article" jsonld={jsonld}>
   <article class="mat" data-mat={m.slug} data-kind={m.kind}>
     <header class="mat__hero">
       <div class="wrap">
@@ -52,7 +54,7 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
             <div class="btns mat__cta">
               {m.yt && <a class="btn" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{mat.watch}</a>}
               {m.pdf && <a class:list={['btn', m.yt && 'btn--ghost']} href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen><Icon name="download" />{mat.pdf}</a>}
-              {m.kind === 'film' && <a class="btn btn--ghost" href={`${youtubeChannel}?sub_confirmation=1`} target="_blank" rel="noopener" data-track="subscribe_click">{mat.subscribe}</a>}
+              <a class="btn btn--ghost" href={mat.bookHref} data-track="cta_click" data-track-label="material_gora">{mat.book}</a>
             </div>
           </div>
           {m.yt ? (
@@ -81,8 +83,10 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
         </details>
       </nav>
       <div class="paper" data-article>
-        {m.sections.map((s) => (
+        {m.sections.map((s, si) => (
           s.kind === 'faq' ? (
+            <>
+            {consult && <aside class="mbook" aria-label={mat.book}><p>{consult.text}</p><a class="btn btn--orange" href={mat.bookHref} data-track="cta_click" data-track-label="material_srodek">{mat.book} <Arrow /></a></aside>}
             <section class="paper__sec" id={s.id}>
               <h2>{s.title}</h2>
               <div class="pfaq">
@@ -94,11 +98,15 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
                 ))}
               </div>
             </section>
+            </>
           ) : (
+            <>
             <section class:list={['paper__sec', s.kind === 'important' && 'warn']} id={s.id}>
               <h2>{s.kind === 'important' && <Icon name="info" />}{s.title}</h2>
               {s.blocks.map((b) => (b.t === 'p' ? <p set:html={b.html} /> : <ul class="plist">{b.items.map((it) => <li set:html={it} />)}</ul>))}
             </section>
+            {consult && !faq && si === 0 && <aside class="mbook" aria-label={mat.book}><p>{consult.text}</p><a class="btn btn--orange" href={mat.bookHref} data-track="cta_click" data-track-label="material_srodek">{mat.book} <Arrow /></a></aside>}
+            </>
           )
         ))}
         {k.pdf && k.film && (

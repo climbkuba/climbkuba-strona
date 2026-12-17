@@ -80,13 +80,15 @@ export const fizjo = {
     under: 'Opinie pochodzą z mojego profilu na Facebooku.',
   },
   method: {
-    title: 'Jak pracujemy',
+    // Nagłówek i punkty po uwagach kolegi (17.12.2026): sekcja „Jak pracujemy” jako „Dla kogo ta współpraca nie jest”.
+    // Pogrubione początki punktów: propozycja zaakceptowana przez właściciela; dalsze zdania to jego wcześniejsze teksty.
+    title: 'Dla kogo ta współpraca nie jest',
     stages: ['Rehabilitacja', 'Trening', 'Przygotowanie motoryczne'],
     caption: 'Plan zaczyna się od ćwiczeń rehabilitacyjnych i z czasem coraz bardziej przypomina trening w Twoim sporcie.',
     points: [
-      { ic: 'load', t: 'Tkankę po urazie odbudowujemy obciążeniem dopasowanym do tego, co aktualnie toleruje, a potem obciążamy ją tak, jak wymaga tego sport, do którego wracasz.' },
-      { ic: 'proof', t: 'Pracuję ćwiczeniami, bo w wielu dolegliwościach, zgodnie z aktualnymi wytycznymi i dowodami naukowymi, jest to interwencja pierwszego wyboru.' },
-      { ic: 'refer', t: 'Nie wykonuję zabiegów fizykalnych ani terapii manualnej. Jeśli taka forma pracy jest dla Ciebie ważna i widzę, że będzie korzystna w Twojej sytuacji, skieruję Cię do specjalisty, który zrobi to lepiej ode mnie.' },
+      { ic: 'refer', h: 'Szukasz zabiegów fizykalnych albo terapii manualnej.', t: 'Nie wykonuję ich. Jeśli taka forma pracy jest dla Ciebie ważna i widzę, że będzie korzystna w Twojej sytuacji, skieruję Cię do specjalisty, który zrobi to lepiej ode mnie.' },
+      { ic: 'load', h: 'Chcesz tylko przeczekać ból w odpoczynku.', t: 'Tkankę po urazie odbudowujemy obciążeniem dopasowanym do tego, co aktualnie toleruje, a potem obciążamy ją tak, jak wymaga tego sport, do którego wracasz.' },
+      { ic: 'proof', h: 'Szukasz metod bez potwierdzenia w badaniach.', t: 'Pracuję ćwiczeniami, bo w wielu dolegliwościach, zgodnie z aktualnymi wytycznymi i dowodami naukowymi, jest to interwencja pierwszego wyboru.' },
     ],
     aLabel: 'W pracy stawiam na',
     // [na co stawiam, łącznik, zamiast czego]

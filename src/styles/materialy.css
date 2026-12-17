@@ -330,7 +330,7 @@
 .mback .ic{width:18px;height:18px;transition:transform var(--t-base) var(--ease-out)}
 .mback:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .mback:hover .ic{transform:translateX(-3px)}
-.pbar{display:grid;gap:10px;margin:0 0 22px;padding:14px 16px;border-radius:var(--r-md);border:1px solid rgba(238,114,43,.34);background:rgba(238,114,43,.07)}
+.pbar{display:grid;gap:10px;margin:0 0 22px;padding:14px 16px;border-radius:var(--r-md);border:1px solid rgba(217,96,28,.35);background:rgba(238,114,43,.08)}
 .pbar[hidden]{display:none}
 .pbar__where{display:flex;align-items:flex-start;gap:10px;font:500 .9rem/1.4 var(--font);color:var(--text-2)}
 .pbar__where .ic{flex:none;width:20px;height:20px;color:var(--orange-300)}
@@ -347,3 +347,20 @@
 .nextstep__where{display:flex;flex-wrap:wrap;gap:2px 14px}
 .nextstep__where span+span{color:var(--text-2)}
 .pbar__step{margin-left:12px;color:var(--text-2)}
+
+/* ---------- poprawki po rozmowie z kolegą (17.12.2026) ---------- */
+/* ramka „Umów wizytę” w treści materiału, przed najczęstszymi pytaniami */
+.mbook{display:grid;gap:16px;justify-items:start;margin:clamp(28px,4vw,44px) 0;padding:clamp(20px,3vw,28px);border-radius:var(--r-md);border:1px solid rgba(217,96,28,.35);background:rgba(238,114,43,.08)}
+.mbook p{margin:0;color:inherit;font-size:1.02rem;line-height:1.55;text-wrap:pretty}
+.paper .mbook .btn,.paper .mbook .btn:hover{color:#fff;text-decoration:none}
+/* telefon: bez paska ścieżki u góry materiału (zajmował pół ekranu, ten sam krok jest na dole strony) */
+@media (max-width:859px){.pbar{display:none!important}}
+/* telefon i tablet: zdjęcia materiałów pod nagłówkiem strony głównej Materiałów (wcześniej były tylko na komputerze) */
+@media (max-width:999px){
+  .mhero__stack{display:block;position:relative;width:100%;max-width:520px;aspect-ratio:1/.78;margin:clamp(20px,5vw,32px) auto 0}
+  .mhero__shot{position:absolute;width:72%;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 22px 60px rgba(0,0,0,.55)}
+  .mhero__shot img{display:block;width:100%;height:auto}
+  .mhero__shot--1{left:0;top:0;rotate:-4deg;z-index:1}
+  .mhero__shot--2{right:0;top:24%;rotate:3deg;z-index:2}
+  .mhero__shot--3{left:9%;bottom:0;rotate:-1.5deg;z-index:3}
+}
