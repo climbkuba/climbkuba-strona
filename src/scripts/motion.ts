@@ -451,7 +451,7 @@ $$('[data-fbwall]').forEach((wall) => {
   // Karuzela płynie sama (powoli w bok, na końcu zawraca). Zatrzymuje się pod kursorem, przy dotyku i po kliknięciu strzałki.
   if (!reduced) {
     const SPEED = 34; // pikseli na sekundę
-    let dir = 1, pos = 0, last = 0, hold = 0, hover = false, visible = false, running = false, stopped = false;
+    let dir = 1, pos = 0, last = 0, hold = 0, hover = false, visible = false, running = false, stopped = false, wrote = -1;
     const pause = (ms: number) => { hold = performance.now() + ms; };
     const setRun = (on: boolean) => {
       if (on === running) return;
@@ -465,12 +465,16 @@ $$('[data-fbwall]').forEach((wall) => {
       last = t;
       const max = rail.scrollWidth - rail.clientWidth;
       const on = visible && entered && !hover && !stopped && t > hold && max > 0 && !document.hidden;
+      // ręczne przesunięcie palcem (także po osadzonym poście z Facebooka, który połyka dotyk):
+      // pozycja różni się od tej ustawionej przez karuzelę, więc oddajemy sterowanie użytkownikowi
+      if (running && wrote >= 0 && Math.abs(rail.scrollLeft - wrote) > 2) { pause(7000); wrote = -1; setRun(false); return; }
       setRun(on);
-      if (!on) return;
+      if (!on) { wrote = -1; return; }
       pos += (dir * SPEED * dt) / 1000;
       if (pos >= max) { pos = max; dir = -1; pause(1400); }
       else if (pos <= 0) { pos = 0; dir = 1; pause(1400); }
       rail.scrollLeft = pos;
+      wrote = rail.scrollLeft;
     };
     requestAnimationFrame(tick);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 }).observe(rail);
