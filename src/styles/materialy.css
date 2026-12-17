@@ -364,3 +364,17 @@
   .mhero__shot--2{right:0;top:24%;rotate:3deg;z-index:2}
   .mhero__shot--3{left:9%;bottom:0;rotate:-1.5deg;z-index:3}
 }
+
+/* ---------- kafle tematów na telefonie: bez migania przy przewijaniu ----------
+   Rozmycie zdjęć (filter: blur), rozmyte tło strzałki (backdrop-filter) i zmniejszanie kafla
+   przy dotyku sprawiały, że przeglądarka telefonu przerysowywała kafle w każdej klatce przewijania.
+   Na ekranach dotykowych: zdjęcia bez rozmycia (ciemniejsze, żeby napis był czytelny),
+   strzałka na pełnym tle, kafel się nie rusza. */
+@media (hover:none),(max-width:899px){
+  .hub{transition:border-color .3s;transform:none!important;-webkit-tap-highlight-color:transparent}
+  .hub:active{transform:none;border-color:rgba(var(--tone),.55)}
+  .hub__thumbs{filter:none;scale:1;opacity:.22;transition:none;transform:none!important}
+  .hub__go{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.14);transition:none}
+  .hub--bark .hub__go{background:var(--blue-700)}
+  .hub.glow::after{display:none}
+}
