@@ -57,11 +57,10 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
             <h1 class="mat__h1">{m.h1}</h1>
             {m.intro.map((p) => <p class="lead">{p}</p>)}
             <div class="btns mat__cta">
-              {/* przy treningu najważniejszy jest pomarańczowy „Rozpocznij współpracę” po lewej, YouTube i PDF obok w czarnym obrysie */}
-              {train && <a class="btn btn--orange" href={cta.href} data-track="cta_click" data-track-label="material_gora">{cta.label}</a>}
-              {m.yt && <a class:list={['btn', train && 'btn--ghost']} href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{mat.watch}</a>}
-              {m.pdf && <a class:list={['btn', (m.yt || train) && 'btn--ghost']} href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen><Icon name="download" />{mat.pdf}</a>}
-              {!train && <a class="btn btn--ghost" href={cta.href} data-track="cta_click" data-track-label="material_gora">{cta.label}</a>}
+              {/* najważniejszy jest pomarańczowy przycisk współpracy po lewej („Rozpocznij współpracę” przy treningu, „Umów wizytę” w pozostałych), YouTube i PDF obok w czarnym obrysie (prośba właściciela 17.12.2026) */}
+              <a class="btn btn--orange" href={cta.href} data-track="cta_click" data-track-label="material_gora">{cta.label}</a>
+              {m.yt && <a class="btn btn--ghost" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{mat.watch}</a>}
+              {m.pdf && <a class="btn btn--ghost" href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen><Icon name="download" />{mat.pdf}</a>}
             </div>
           </div>
           {m.yt ? (
