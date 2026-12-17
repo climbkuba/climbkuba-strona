@@ -1,11 +1,13 @@
 ---
 // Zakończenie każdej podstrony Materiałów: ramka autora, subskrypcja kanału i jedna linijka o współpracy.
 // Teksty: właściciel (16.11.2026). Linijka zależy od tematu strony (pole `wspolpraca` w pliku materiału).
-import { mat, collabs, youtubeChannel } from '../../content/materialy';
+import { mat, collabs, ctaFor, youtubeChannel } from '../../content/materialy';
 import Icon from '../Icon.astro';
 import Arrow from '../Arrow.astro';
 interface Props { collab?: string }
 const c = Astro.props.collab ? collabs[Astro.props.collab] : null;
+// przycisk obok „Subskrybuj”: trening = „Rozpocznij współpracę” (formularz), fizjoterapia = przycisk „Fizjoterapia”, bez tematu = „Umów wizytę” (prośba właściciela 17.12.2026)
+const go = Astro.props.collab === 'trening' ? ctaFor('trening') : c ? { label: c.link, href: c.href, track: 'consult' } : ctaFor();
 // pod zdaniem o współpracy jest przycisk z nazwą podstrony (Fizjoterapia / Trening) i strzałką (decyzja właściciela 30.11.2026)
 ---
 <div class="mend">
@@ -16,8 +18,8 @@ const c = Astro.props.collab ? collabs[Astro.props.collab] : null;
     <a class="author__link" href={mat.author.href} data-track="author_link">{mat.author.link} <Arrow /></a>
   </aside>
   {c && <p class="mend__consult">{c.text}</p>}
-  {c && <a class="btn btn--orange mend__go" href={c.href} data-track="consult_click">{c.link} <Arrow /></a>}
   <div class="mend__cta">
+    <a class="btn btn--orange mend__go" href={go.href} data-track="cta_click" data-track-label={`material_dol_${go.track}`}>{go.label} <Arrow /></a>
     <a class="btn btn--yt" href={`${youtubeChannel}?sub_confirmation=1`} target="_blank" rel="noopener" data-track="subscribe_click"><Icon name="yt" />{mat.subscribeLong}</a>
   </div>
   <p class="mend__note">{mat.footnote[0]}<br />{mat.footnote[1]}</p>

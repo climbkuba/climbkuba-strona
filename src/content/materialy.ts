@@ -280,6 +280,8 @@ export const mat = {
   pdf: 'Pobierz PDF', watch: 'Obejrzyj na YouTube', subscribe: 'Subskrybuj kanał', subscribeLong: 'Subskrybuj kanał na YouTube',
   // Uniwersalny przycisk na stronach Materiałów (pasek u góry, obok „Obejrzyj na YouTube” i w treści): prowadzi na Kontakt (słowa właściciela, 17.12.2026)
   book: 'Umów wizytę', bookHref: '/kontakt/',
+  // materiały treningowe (współpraca „trening”): „Rozpocznij współpracę” od razu do formularza (prośba właściciela 17.12.2026; tekst z przycisku strony Trening)
+  start: 'Rozpocznij współpracę', startHref: '/trening/zgloszenie/',
   // ramka autora (tekst właściciela, 16.11.2026)
   author: {
     name: 'Jakub Urbańczyk', role: 'fizjoterapeuta i trener przygotowania motorycznego',
@@ -309,3 +311,8 @@ export const metaOf = (m: Material) =>
     : kinds[m.kind].film
       ? [`${mat.ui.pdfTag} + ${mat.ui.filmTag}`, `${m.readMin} ${mat.ui.minRead}`]
       : [mat.ui.pdfTag, ...(m.pdfPages ? [`${m.pdfPages} ${mat.ui.pages}`] : []), `${m.readMin} ${mat.ui.minRead}`];
+
+/** Główny przycisk na stronach Materiałów: przy treningu „Rozpocznij współpracę” (formularz), w pozostałych „Umów wizytę” (Kontakt). */
+export const ctaFor = (collab?: string) => collab === 'trening'
+  ? { label: mat.start, href: mat.startHref, track: 'formularz' }
+  : { label: mat.book, href: mat.bookHref, track: 'umow' };

@@ -378,3 +378,16 @@
   .hub--bark .hub__go{background:var(--blue-700)}
   .hub.glow::after{display:none}
 }
+
+/* ---------- przyciski materiału (prośba właściciela 17.12.2026) ----------
+   góra: „Obejrzyj na YouTube”, „Pobierz PDF” i „Umów wizytę” / „Rozpocznij współpracę” w jednym rzędzie, trochę mniejsze;
+   dół: przycisk współpracy obok „Subskrybuj kanał na YouTube” */
+@media (min-width:600px){
+  .mat__cta{flex-wrap:nowrap;gap:10px}
+  .mat__cta .btn{min-height:48px;padding:0 20px;font-size:.92rem;white-space:nowrap;flex:0 1 auto}
+  .mat__cta .btn .ic{width:18px;height:18px}
+}
+.mend__cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:12px}
+.mend__cta .btn{min-height:54px;margin:0}
+.mend__go{justify-self:auto;margin-top:0}
+@media (max-width:599px){.mend__cta{flex-direction:column;align-items:center}}

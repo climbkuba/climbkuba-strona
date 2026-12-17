@@ -10,12 +10,13 @@ import Msg from './Msg.astro';
 import { trening as t, site } from '../content/site';
 import { sierotki } from '../content/typo';
 // title/lead: inny nagłówek i opis zamiast „Rozpocznij współpracę” (Kontakt: „Trenujmy razem” z menu strony głównej)
-interface Props { id: string; matLink?: boolean; title?: string; lead?: string }
-const { id, matLink = false, title = t.how.title, lead } = Astro.props;
+// msgs: screeny wiadomości pod Instagramem (strona Trening); na Kontakcie bez screenów (prośba właściciela, 17.12.2026)
+interface Props { id: string; matLink?: boolean; title?: string; lead?: string; msgs?: boolean }
+const { id, matLink = false, title = t.how.title, lead, msgs = false } = Astro.props;
 ---
   <section class="section" id={id}>
     <div class="wrap">
-      <div class="go">
+      <div class:list={['go', msgs ? 'go--msgs' : 'go--plain']}>
         <div class="go__info flow" style="--flow:24px">
           <div class="head">
             <h2 class="display" data-split>{title}</h2>
@@ -39,12 +40,14 @@ const { id, matLink = false, title = t.how.title, lead } = Astro.props;
           <div class="btns">
             <a class="icbtn" href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram @climbkuba" data-track="contact_click" data-track-label="instagram"><Icon name="insta" /></a>
           </div>
-          <!-- screeny wiadomości od podopiecznych w pustym miejscu pod pytaniem (prośba właściciela, 17.12.2026); wcześniej były na stronie formularza -->
-          <div class="go__msgs" aria-label="Opinie">
-            <Msg n={1} />
-            <Msg n={4} />
-            <Msg n={7} />
-          </div>
+          {msgs && (
+            <!-- screeny wiadomości: dwa mniejsze po lewej, większy (Artur Iwański) po prawej, razem z filmami tworzą równy blok -->
+            <div class="go__msgs" aria-label="Opinie">
+              <Msg n={1} class="go__m1" />
+              <Msg n={4} class="go__m4" />
+              <Msg n={7} class="go__m7" />
+            </div>
+          )}
         </div>
       </div>
       {matLink && (

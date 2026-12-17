@@ -258,7 +258,7 @@ body:not(.t-home) .checks.checks--x .dot{background:rgba(229,72,77,.18)!importan
 .icbtn:active{transform:scale(.96)}
 .icbtn:focus-visible{outline:2px solid var(--blue-300);outline-offset:3px}
 /* strona formularza: dwie opinie wideo z boku */
-.apply__side--video{grid-auto-columns:min(70%,260px);align-items:start}
+.apply__side--video{grid-auto-columns:min(70%,260px);align-items:start;justify-content:center}
 @media (min-width:900px){.apply__side--video{grid-auto-columns:auto;padding-top:86px}}
 /* telefon: opinie przewijają się płynnie (bez maski i dużych rozmytych cieni, które telefon przeliczał przy każdym ruchu palca; przyciąganie do karty łagodniejsze) */
 @media (max-width:899px){
@@ -272,14 +272,28 @@ body:not(.t-home) .checks.checks--x .dot{background:rgba(229,72,77,.18)!importan
 .go__msgs::-webkit-scrollbar{display:none}
 .go__msgs .msgf{scroll-snap-align:center;margin:0}
 @media (min-width:900px){
-  .go__msgs{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;padding:0;margin:clamp(20px,3vw,36px) 0 0;gap:18px;max-width:360px}
-  /* prawa kolumna (filmy + przycisk formularza) jedzie razem ze screenami */
-  .go:has(.go__msgs) .go__form{position:sticky;top:calc(var(--nav-h) + 32px)}
-  .go__msgs .msgf:nth-child(odd){transform:rotate(-1.2deg)}
-  .go__msgs .msgf:nth-child(even){transform:rotate(1deg);margin-left:clamp(16px,3vw,48px)}
+  /* obie kolumny tej samej wysokości: lewa (nagłówek, pytanie, screeny) i prawa (filmy, przycisk formularza) */
+  .go{align-items:stretch}
+  .go__ask{display:flex;flex-direction:column}
+  .go__ask .btns{margin-bottom:0}
+  .go__form{display:flex;flex-direction:column}
+  .go__form .gocta{flex:1;align-content:center}
+  .go .vrow--two{grid-template-columns:repeat(2,minmax(0,var(--vw,260px)))}
+  /* screeny: dwa mniejsze w lewej kolumnie, większy w prawej, dół równo z przyciskiem formularza */
+  .go__msgs{grid-auto-flow:row;grid-auto-columns:auto;overflow:visible;padding:0;margin:auto 0 0;padding-top:clamp(20px,3vw,32px);gap:16px 18px;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.38fr);grid-template-areas:"a c" "b c";align-items:start}
+  .go__m1{grid-area:a}.go__m4{grid-area:b}.go__m7{grid-area:c;align-self:end}
+  .go__msgs .msgf{transform:none}
+  .go__m1{transform:rotate(-1.2deg)!important}.go__m7{transform:rotate(1deg)!important}
+  /* Kontakt (bez screenów): większy tekst i odstępy, pytanie z Instagramem na dole, równo z dolną krawędzią okienka formularza */
+  .go--plain .go__info{--flow:30px!important}
+  .go--plain .go__info .lead{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.6}
+  .go--plain .go__ask{justify-content:flex-end;--flow:22px!important}
+  .go--plain .go__ask p{font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.55}
+  .go--plain .vrow--two{--vw:236px}
 }
 /* telefon, strona Trening: „Rozpocznij współpracę” w menu w dwóch linijkach, żeby ikonka menu mieściła się na ekranie */
-@media (max-width:430px){.t-trening .nav__cta .btn{white-space:normal;line-height:1.15;max-width:122px;text-align:center;padding:4px 12px}}
+@media (max-width:430px){.t-trening .nav__cta .btn,.nav__cta--long .btn{white-space:normal;line-height:1.15;max-width:122px;text-align:center;padding:4px 12px}}
 /* telefon: screeny pod „Rozpocznij współpracę” wyrównane do góry */
 @media (max-width:899px){.go__msgs{align-items:start}}
 /* „Dla kogo nie jest ten program”: zawsze dwie linijki (DLA KOGO NIE JEST / TEN PROGRAM).

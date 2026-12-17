@@ -85,7 +85,7 @@ const links = [
           <a href={l.href} aria-current={l.key === current ? 'page' : undefined} aria-disabled={l.built ? undefined : 'true'} tabindex={l.built ? undefined : -1}>{l.label}</a>
         ))}
       </nav>
-      <div class="nav__cta">
+      <div class:list={['nav__cta', cta && cta.label.length > 14 && 'nav__cta--long']}>
         {cta && <a class="btn btn--sm" href={cta.href}>{cta.label}</a>}
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
       </div>
