@@ -22,7 +22,11 @@ const related = m.related.map(bySlug);
 const faq = m.sections.find((s) => s.kind === 'faq');
 // ramka „Umów wizytę” w treści (przed FAQ): istniejące zdanie właściciela o współpracy z pola `wspolpraca`
 const consult = m.collab ? collabs[m.collab] : null;
-const cta = ctaFor(m.collab);
+// materiał treningowy (temat „trening” albo współpraca „trening”): u góry i w menu „Rozpocznij współpracę” do formularza (prośba właściciela 17.12.2026)
+const train = m.collab === 'trening' || m.hub === 'trening';
+const cta = ctaFor(train ? 'trening' : m.collab);
+// ramka w treści zostaje zgodna ze swoim zdaniem (fizjoterapia → Umów wizytę)
+const book = ctaFor(m.collab);
 const pl = playlistOf(m.playlist);
 // film: długość filmu i czas czytania opisu (co najmniej 5 min); pozostałe: PDF + czas czytania
 // części opisu stoją obok siebie z odstępem, bez kropek między nimi
@@ -53,9 +57,11 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
             <h1 class="mat__h1">{m.h1}</h1>
             {m.intro.map((p) => <p class="lead">{p}</p>)}
             <div class="btns mat__cta">
-              {m.yt && <a class="btn" href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{mat.watch}</a>}
-              {m.pdf && <a class:list={['btn', m.yt && 'btn--ghost']} href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen><Icon name="download" />{mat.pdf}</a>}
-              <a class="btn btn--ghost" href={cta.href} data-track="cta_click" data-track-label="material_gora">{cta.label}</a>
+              {/* przy treningu najważniejszy jest pomarańczowy „Rozpocznij współpracę” po lewej, YouTube i PDF obok w czarnym obrysie */}
+              {train && <a class="btn btn--orange" href={cta.href} data-track="cta_click" data-track-label="material_gora">{cta.label}</a>}
+              {m.yt && <a class:list={['btn', train && 'btn--ghost']} href={watchUrl(m.yt)} target="_blank" rel="noopener" data-track="youtube_click" data-mark-seen><Icon name="yt" />{mat.watch}</a>}
+              {m.pdf && <a class:list={['btn', (m.yt || train) && 'btn--ghost']} href={`/pdf/${m.pdf}`} download data-track="pdf_download" data-mark-seen><Icon name="download" />{mat.pdf}</a>}
+              {!train && <a class="btn btn--ghost" href={cta.href} data-track="cta_click" data-track-label="material_gora">{cta.label}</a>}
             </div>
           </div>
           {m.yt ? (
@@ -87,7 +93,7 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
         {m.sections.map((s, si) => (
           s.kind === 'faq' ? (
             <>
-            {consult && <aside class="mbook" aria-label={cta.label}><p>{consult.text}</p><a class="btn btn--orange" href={cta.href} data-track="cta_click" data-track-label="material_srodek">{cta.label} <Arrow /></a></aside>}
+            {consult && <aside class="mbook" aria-label={book.label}><p>{consult.text}</p><a class="btn btn--orange" href={book.href} data-track="cta_click" data-track-label="material_srodek">{book.label} <Arrow /></a></aside>}
             <section class="paper__sec" id={s.id}>
               <h2>{s.title}</h2>
               <div class="pfaq">
@@ -106,7 +112,7 @@ if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text
               <h2>{s.kind === 'important' && <Icon name="info" />}{s.title}</h2>
               {s.blocks.map((b) => (b.t === 'p' ? <p set:html={b.html} /> : <ul class="plist">{b.items.map((it) => <li set:html={it} />)}</ul>))}
             </section>
-            {consult && !faq && si === 0 && <aside class="mbook" aria-label={cta.label}><p>{consult.text}</p><a class="btn btn--orange" href={cta.href} data-track="cta_click" data-track-label="material_srodek">{cta.label} <Arrow /></a></aside>}
+            {consult && !faq && si === 0 && <aside class="mbook" aria-label={book.label}><p>{consult.text}</p><a class="btn btn--orange" href={book.href} data-track="cta_click" data-track-label="material_srodek">{book.label} <Arrow /></a></aside>}
             </>
           )
         ))}
