@@ -18,7 +18,7 @@ import { site, cookies, videos, trening as t } from '../../content/site';
         <h1 class="eyebrow">{site.tallyTitle}</h1>
         <div class="apply__card">
           <div class="embed embed--tally" data-embed="tally" data-src={site.tallyEmbed} data-title={site.tallyTitle}>
-            <Gate text={cookies.blocked.form.text} btn={cookies.blocked.form.btn} link={cookies.blocked.form.link} href={`${site.tallyUrl}?zrodlo=strona`} />
+            <Gate text={cookies.blocked.form.text} btn={cookies.blocked.form.btn} link={cookies.blocked.form.link} href={site.tallyUrl} />
           </div>
         </div>
         <!-- Pokazuje się po wysłaniu formularza: droga z powrotem na stronę i darmowe materiały -->

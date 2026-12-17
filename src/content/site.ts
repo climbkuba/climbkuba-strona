@@ -261,7 +261,7 @@ export const cookies = {
   title: 'Cookies',
   // Ostatnie zdanie wskazuje Politykę prywatności: w banerze staje się linkiem do PDF (src/scripts/consent.ts).
   // Tekst z dopiskiem o Google Analytics i „Ustawieniach” (propozycja zaakceptowana przez właściciela 17.12.2026)
-  text: 'Strona korzysta z plików cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z YouTube, a ja zacznę zbierać statystyki odwiedzin w Google Analytics, żeby wiedzieć, które części strony są dla Ciebie przydatne. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. W „Ustawieniach” możesz wybrać tylko część z nich. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
+  text: 'Poza plikami niezbędnymi do działania strony korzystam z cookies tylko za Twoją zgodą. Po zgodzie wyświetlą się elementy z zewnętrznych serwisów: opinie z Facebooka, kalendarz rezerwacji Google, formularz Tally i filmy z YouTube, a ja zacznę zbierać statystyki odwiedzin w Google Analytics, żeby wiedzieć, które części strony są dla Ciebie przydatne. Te serwisy mogą zapisywać własne cookies i przetwarzać Twoje dane według swoich zasad. Jeśli odrzucisz zgodę, strona dalej działa, tylko bez tych elementów. W „Ustawieniach” możesz wybrać tylko część z nich. Zgodę możesz zmienić w każdej chwili w stopce strony. Szczegóły znajdziesz w Polityce prywatności.',
   accept: 'Akceptuję',
   reject: 'Odrzucam',
   settings: 'Ustawienia',
@@ -278,25 +278,25 @@ export const cookies = {
   },
   blocked: {
     fb: {
-      text: 'Opinie z Facebooka wyświetlą się po zgodzie na cookies. Możesz je też przeczytać bezpośrednio na moim profilu na Facebooku.',
+      text: 'Opinie z Facebooka wyświetlą się po zgodzie na zewnętrzne serwisy (Facebook, Google, Tally, YouTube). Możesz je też przeczytać bezpośrednio na moim profilu na Facebooku.',
       btn: 'Akceptuję i pokaż opinie',
       link: 'Otwórz profil na Facebooku',
       href: 'https://www.facebook.com/profile.php?id=61578811006865&locale=pl_PL' as string | null,
       hrefTodo: 'link do profilu: do uzupełnienia',
     },
     calendar: {
-      text: 'Kalendarz wyświetli się po zgodzie na cookies. Możesz też otworzyć go w nowej karcie i umówić się tam.',
+      text: 'Kalendarz wyświetli się po zgodzie na zewnętrzne serwisy (Facebook, Google, Tally, YouTube). Możesz też otworzyć go w nowej karcie i umówić się tam.',
       btn: 'Akceptuję i pokaż kalendarz',
       link: 'Otwórz kalendarz w nowej karcie',
     },
     form: {
-      text: 'Formularz wyświetli się po zgodzie na cookies. Możesz też otworzyć go w nowej karcie.',
+      text: 'Formularz wyświetli się po zgodzie na zewnętrzne serwisy (Facebook, Google, Tally, YouTube). Możesz też otworzyć go w nowej karcie.',
       btn: 'Akceptuję i pokaż formularz',
       link: 'Otwórz formularz w nowej karcie',
       hrefTodo: 'link do formularza: do uzupełnienia',
     },
     video: {
-      text: 'Film wyświetli się po zgodzie na cookies.',
+      text: 'Film wyświetli się po zgodzie na zewnętrzne serwisy (Facebook, Google, Tally, YouTube).',
       btn: 'Akceptuję i pokaż film',
       link: 'Obejrzyj na YouTube',
     },

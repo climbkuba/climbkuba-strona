@@ -27,24 +27,7 @@ const refreshSoon = (ms = 380) => {
 /* 1. Interakcje (działają także bez animacji)                         */
 /* ------------------------------------------------------------------ */
 
-// Skąd przyszedł odwiedzający: parametr ?zrodlo= z adresu strony, a gdy go nie ma: "strona"
-(window as any).__zrodlo = () => {
-  let z = '';
-  try { z = new URLSearchParams(location.search).get('zrodlo') || sessionStorage.getItem('ck-zrodlo') || ''; } catch {}
-  z = z.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
-  return z || 'strona';
-};
-// Znacznik źródła (?zrodlo=instagram) – zapamiętany dla formularza Tally.
-try {
-  const z = new URLSearchParams(location.search).get('zrodlo');
-  if (z) sessionStorage.setItem('ck-zrodlo', z);
-} catch {}
-// Link "Otwórz formularz w nowej karcie" dostaje ten sam parametr zrodlo co osadzony formularz
-$$('a[href^="https://tally.so/r/"]').forEach((a) => {
-  const u = new URL((a as HTMLAnchorElement).href);
-  u.searchParams.set('zrodlo', (window as any).__zrodlo());
-  (a as HTMLAnchorElement).href = u.href;
-});
+// Źródło wejścia (?zrodlo=) dla formularza Tally: obsługiwane w consent.ts, tylko po zgodzie na statystyki.
 
 // Segmenty z przesuwaną pigułką
 function placePill(seg: HTMLElement) {

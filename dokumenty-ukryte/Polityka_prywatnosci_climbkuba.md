@@ -34,7 +34,7 @@ Formularz służy do zgłoszenia chęci współpracy (fizjoterapia lub trening) 
 
 - **Okres przechowywania:** dane usuwam niezwłocznie, gdy zrezygnujesz ze współpracy albo kontakt się zakończy; jeżeli nie odpowiadasz – po 30 dniach od mojej ostatniej próby kontaktu; jeżeli prosisz o kontakt w późniejszym terminie – do tego terminu, nie dłużej niż 6 miesięcy od zgłoszenia. Przy zgodzie marketingowej zachowuję wyłącznie dane kontaktowe i dowód zgody, do jej wycofania albo do zgłoszenia sprzeciwu. Jeżeli zostaniesz pacjentem lub klientem, dalsze zasady określa właściwy dokument z pkt 2.
 
-- **Źródło zgłoszenia:** jeżeli zaakceptujesz treści z zewnętrznych serwisów w banerze cookies (pkt 9.2), razem ze zgłoszeniem zapisuję, z której podstrony przeszedłeś do formularza (np. trening albo fizjoterapia). Podstawą jest art. 6 ust. 1 lit. f RODO – mój prawnie uzasadniony interes w sprawdzaniu, które części strony prowadzą do zgłoszeń. Tę informację przechowuję razem ze zgłoszeniem, przez ten sam okres.
+- **Źródło zgłoszenia:** jeżeli włączysz statystyki w banerze cookies (pkt 9.3), razem ze zgłoszeniem zapisuję, z której podstrony przeszedłeś do formularza (np. trening albo fizjoterapia). Podstawą jest art. 6 ust. 1 lit. f RODO – mój prawnie uzasadniony interes w sprawdzaniu, które części strony prowadzą do zgłoszeń. Tę informację przechowuję razem ze zgłoszeniem, przez ten sam okres.
 
 ## 3.2. Rezerwacja wizyty w kalendarzu online
 
@@ -84,7 +84,7 @@ Podczas odwiedzin strony dostawca hostingu automatycznie zapisuje w logach serwe
 
 Korzystam też z Google Search Console, narzędzia Google, które pokazuje, jak strona wyświetla się w wyszukiwarce Google, np. po jakich hasłach ktoś ją znajduje. Search Console nie zapisuje niczego w Twojej przeglądarce i pokazuje mi tylko zbiorcze statystyki, bez danych o konkretnych osobach.
 
-- **Podstawa prawna:** art. 6 ust. 1 lit. f RODO – mój prawnie uzasadniony interes w udostępnianiu strony i zapewnieniu jej bezpieczeństwa.
+- **Podstawa prawna:** art. 6 ust. 1 lit. f RODO – mój prawnie uzasadniony interes w udostępnianiu strony, zapewnieniu jej bezpieczeństwa i sprawdzaniu, jak wyświetla się w wyszukiwarce.
 
 - **Okres przechowywania:** przez czas potrzebny do zapewnienia działania i bezpieczeństwa strony, zgodnie z ustawieniami dostawcy hostingu.
 
@@ -94,7 +94,7 @@ Jeśli wyrazisz zgodę w banerze cookies, korzystam z Google Analytics 4, narzę
 
 Google Analytics zbiera identyfikator przeglądarki zapisany w pliku cookie, informacje o urządzeniu i przeglądarce, przybliżoną lokalizację (miasto lub region ustalone na podstawie adresu IP) oraz informacje o Twojej aktywności na stronie. Adres IP nie jest zapisywany w Google Analytics. Na podstawie tych danych nie wiem, kim jesteś, nie łączę ich z innymi danymi o Tobie i nie używam ich do reklam: funkcje reklamowe są wyłączone.
 
-- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz ustawa – Prawo komunikacji elektronicznej).
+- **Podstawa prawna:** Twoja zgoda (art. 6 ust. 1 lit. a RODO oraz art. 399 ustawy – Prawo komunikacji elektronicznej).
 
 - **Okres przechowywania:** dane o aktywności przechowuję w Google Analytics przez 14 miesięcy. Pliki cookies Google Analytics zostają w przeglądarce do 2 lat albo do wycofania zgody, wtedy strona je usuwa.
 
@@ -170,7 +170,7 @@ Strona nie używa plików cookies reklamowych. Bez Twojej zgody zapisuje w przeg
 
 - **Podstawa prawna:** zapisywanie tych informacji jest niezbędne do świadczenia usługi, o którą prosisz, dlatego nie wymaga zgody (art. 399 ustawy – Prawo komunikacji elektronicznej).
 
-## 9.2. Treści z zewnętrznych serwisów i źródło zgłoszenia, tylko po Twojej zgodzie
+## 9.2. Treści z zewnętrznych serwisów, tylko po Twojej zgodzie
 
 Na stronie są elementy z zewnętrznych serwisów. Ładują się dopiero wtedy, gdy klikniesz „Akceptuję” w banerze cookies:
 
@@ -183,8 +183,6 @@ Na stronie są elementy z zewnętrznych serwisów. Ładują się dopiero wtedy, 
 - filmy z YouTube – Google Ireland Limited (odtwarzacz w trybie ograniczonych plików cookies, film ładuje się dopiero po kliknięciu).
 
 Po załadowaniu te serwisy mogą zapisywać w Twojej przeglądarce własne pliki cookies i przetwarzać Twoje dane, np. adres IP i informacje o przeglądarce, jako odrębni administratorzy, na zasadach opisanych w swoich politykach prywatności.
-
-Po tej samej zgodzie strona zapisuje też w pamięci sesji ck-zrodlo – podstronę, z której przechodzisz do formularza (zob. pkt 3.1). Znika po zamknięciu karty.
 
 Jeżeli nie wyrazisz zgody, te elementy się nie ładują, a strona działa dalej. Zamiast nich widzisz informację z linkiem do danego serwisu.
 
@@ -199,6 +197,8 @@ Gdy włączysz statystyki w banerze cookies, Google Analytics zapisuje w Twojej 
 - **_ga** – rozróżnia przeglądarki odwiedzające stronę. Przechowywany do 2 lat.
 
 - **_ga_2W1FVTWGSR** – zapamiętuje przebieg bieżącej wizyty. Przechowywany do 2 lat.
+
+Po tej samej zgodzie strona zapisuje też w pamięci sesji ck-zrodlo – podstronę, z której przechodzisz do formularza (zob. pkt 3.1). Znika po zamknięciu karty.
 
 Szczegóły w punkcie 3.8. Po wycofaniu zgody strona usuwa te pliki.
 

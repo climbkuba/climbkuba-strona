@@ -49,6 +49,32 @@ function loadAnalytics() {
   document.head.append(s);
 }
 
+/* ---------- Źródło wejścia (?zrodlo=instagram) dla formularza Tally ----------
+   Tylko po zgodzie na statystyki: wtedy parametr z adresu zapisuje się w pamięci sesji (ck-zrodlo)
+   i trafia do formularza. Bez tej zgody nic nie jest zapisywane ani przekazywane do Tally,
+   a po wycofaniu zgody zapis jest usuwany. */
+const stats = () => CookieConsent.acceptedCategory('analytics');
+function zrodlo(): string {
+  if (!stats()) return '';
+  let z = '';
+  try {
+    const q = new URLSearchParams(location.search).get('zrodlo');
+    if (q) sessionStorage.setItem('ck-zrodlo', q);
+    z = q || sessionStorage.getItem('ck-zrodlo') || '';
+  } catch {}
+  z = z.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+  return z || 'strona';
+}
+// Link „Otwórz formularz w nowej karcie”: parametr zrodlo tylko przy zgodzie na statystyki
+function tallyLinks() {
+  const z = zrodlo();
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="https://tally.so/r/"]').forEach((a) => {
+    const u = new URL(a.href);
+    if (z) u.searchParams.set('zrodlo', z); else u.searchParams.delete('zrodlo');
+    a.href = u.href;
+  });
+}
+
 function loadEmbeds() {
   if (root.classList.contains('embeds-on')) return;
   root.classList.add('embeds-on');
@@ -61,7 +87,8 @@ function loadEmbeds() {
     if (box.dataset.embed === 'tally') {
       // Formularz Tally: do adresu dopisujemy źródło wejścia; skrypt Tally dopasowuje wysokość ramki do treści
       const u = new URL(box.dataset.src!);
-      u.searchParams.set('zrodlo', (window as any).__zrodlo ? (window as any).__zrodlo() : 'strona');
+      const z = zrodlo();
+      if (z) u.searchParams.set('zrodlo', z); else u.searchParams.delete('zrodlo');
       f.loading = 'eager'; // formularz jest główną treścią podstrony: bez odraczania
       f.src = u.href; // adres od razu; skrypt Tally podłącza się do ramki i dopasowuje jej wysokość
       f.width = '100%';
@@ -198,7 +225,11 @@ const sync = () => {
     if (pendingYt) { const b = pendingYt; pendingYt = null; ytPlay(b); }
   } else if (root.classList.contains('embeds-on')) reload = true;
   if (CookieConsent.acceptedCategory('analytics')) loadAnalytics();
-  else if (document.getElementById('gtm-js')) { clearGa(); reload = true; }
+  else {
+    try { sessionStorage.removeItem('ck-zrodlo'); } catch {}
+    if (document.getElementById('gtm-js')) { clearGa(); reload = true; }
+  }
+  tallyLinks();
   // wycofana zgoda: strona ładuje się od nowa bez zewnętrznych elementów i bez statystyk
   if (reload) location.reload();
 };
