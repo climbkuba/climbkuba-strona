@@ -986,6 +986,8 @@ p,li{color:var(--text-2)}
 #cc-main .pm__section-title{font-weight:800;font-size:.95rem}
 #cc-main .pm__section-desc{font-size:.86rem;line-height:1.55;color:var(--ink-200)}
 /* opisy kategorii widoczne od razu, bez rozwijania (od razu wiadomo, na co się zgadzasz) */
+/* sekcje w „Ustawieniach cookies”: zwykłe zaokrąglone ramki (biblioteka brała zaokrąglenie przycisków-pigułek, przez co za tekstem pojawiała się elipsa) */
+#cc-main .pm__section,#cc-main .pm__section--toggle{border-radius:14px;overflow:hidden}
 #cc-main .pm__section--toggle .pm__section-desc-wrapper{display:flex;border-radius:0 0 14px 14px}
 #cc-main .pm__section--toggle .pm__section-title{border-radius:14px 14px 0 0;padding-left:18px}
 #cc-main .pm__section--toggle .pm__section-desc{padding:12px 18px 14px}
