@@ -37,7 +37,7 @@ const jsonld: object[] = [
 ];
 if (faq?.faq.length) jsonld.push(faqPage(faq.faq.map((f) => ({ q: f.q, a: f.text }))));
 ---
-<Base title={m.title} description={m.description} current="mat" cta={{ href: cta.href, label: cta.label }} contact="compact" ogImage={`${img}-960.webp`} ogType="article" jsonld={jsonld}>
+<Base title={m.title} description={m.description} current="mat" cta={{ href: cta.href, label: cta.label }} ogImage={`${img}-960.webp`} ogType="article" jsonld={jsonld}>
   <article class="mat" data-mat={m.slug} data-kind={m.kind}>
     <header class="mat__hero">
       <div class="wrap">

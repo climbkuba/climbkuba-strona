@@ -20,7 +20,7 @@ const jsonld = [
   breadcrumbs([{ name: 'ClimbKuba', url: '/' }, { name: mat.ui.crumb, url: '/materialy/' }, { name: h.name, url: `/materialy/${h.id}/` }]),
 ];
 ---
-<Base title={h.title} description={h.description} current="mat" cta={{ href: ctaFor(h.collab).href, label: ctaFor(h.collab).label }} contact="compact" ogImage={`${thumbOf(items[0])}-960.webp`} jsonld={jsonld}>
+<Base title={h.title} description={h.description} current="mat" cta={{ href: ctaFor(h.collab).href, label: ctaFor(h.collab).label }} ogImage={`${thumbOf(items[0])}-960.webp`} jsonld={jsonld}>
   <section class="mhero mhero--sub" data-hero>
     <div class="wrap">
       <div class="mnav" data-h-fade>
