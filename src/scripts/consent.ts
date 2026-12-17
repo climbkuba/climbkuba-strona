@@ -1,5 +1,6 @@
 // Baner cookies (biblioteka vanilla-cookieconsent, MIT). Wybór zapisuje się tylko w przeglądarce odwiedzającego.
-// Osadzenia (Facebook, kalendarz Google, formularz Tally, filmy z YouTube) ładują się dopiero po kliknięciu "Akceptuję".
+// Osadzenia (Facebook, kalendarz Google, formularz Tally, filmy z YouTube) i Google Analytics ładują się dopiero po kliknięciu "Akceptuję".
+// Po wycofaniu zgody cookies Google Analytics (_ga) są usuwane, a strona przeładowuje się bez nich.
 // Link "Ustawienia cookies" w stopce (data-cc="show-consentModal") otwiera baner ponownie.
 import 'vanilla-cookieconsent/dist/cookieconsent.css';
 import * as CookieConsent from 'vanilla-cookieconsent';
@@ -29,7 +30,26 @@ function loadFbSdk() {
   document.body.append(s);
 }
 
+// Google Analytics (przez Google Tag Manager): ładuje się dopiero po kliknięciu "Akceptuję".
+// Kod od właściciela; zgoda obejmuje tylko statystyki, bez reklam.
+const GTM_ID = 'GTM-MHZ7G96W';
+function loadAnalytics() {
+  if (document.getElementById('gtm-js')) return;
+  const w = window as any;
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function () { w.dataLayer.push(arguments); };
+  w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  w.gtag('js', new Date());
+  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+  const s = document.createElement('script');
+  s.id = 'gtm-js';
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.append(s);
+}
+
 function loadEmbeds() {
+  loadAnalytics();
   if (root.classList.contains('embeds-on')) return;
   root.classList.add('embeds-on');
   // Ramki (np. kalendarz Google): adres trafia do strony dopiero teraz
@@ -154,7 +174,17 @@ const sync = () => {
     loadEmbeds();
     if (pendingYt) { const b = pendingYt; pendingYt = null; ytPlay(b); }
   }
-  else if (root.classList.contains('embeds-on')) location.reload();
+  else if (root.classList.contains('embeds-on')) {
+    // Wycofanie zgody: Google Analytics przestaje zapisywać, jego cookies znikają, strona ładuje się od nowa bez niego
+    const w = window as any;
+    if (typeof w.gtag === 'function') w.gtag('consent', 'update', { analytics_storage: 'denied' });
+    const host = location.hostname;
+    const domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+    document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => n.startsWith('_ga')).forEach((n) => {
+      domains.forEach((d) => { document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? `; domain=${d}` : ''}`; });
+    });
+    location.reload();
+  }
 };
 
 // Po wysłaniu formularza Tally pokaż drogę z powrotem na stronę (podstrona zgłoszenia)
@@ -169,7 +199,7 @@ addEventListener('message', (e) => {
 
 CookieConsent.run({
   guiOptions: { consentModal: { layout: 'box', position: 'bottom right', equalWeightButtons: true, flipButtons: false } },
-  categories: { necessary: { enabled: true, readOnly: true }, embeds: {} },
+  categories: { necessary: { enabled: true, readOnly: true }, embeds: { autoClear: { cookies: [{ name: /^_ga/ }] } } },
   onConsent: sync,
   onChange: sync,
   language: {
